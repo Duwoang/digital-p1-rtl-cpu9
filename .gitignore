@@ -1,0 +1,22 @@
+# Simulation
+build/
+work/
+transcript
+*.vcd
+*.fst
+*.wlf
+
+# Quartus (giữ .qpf/.qsf; copy timing summary cần dùng vào results/)
+db/
+incremental_db/
+output_files/
+simulation/
+*.qws
+*.sof
+*.pof
+
+# Editor / OS
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

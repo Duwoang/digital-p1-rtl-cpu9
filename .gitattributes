@@ -1,0 +1,7 @@
+# Ép LF trong repo để script chạy được trong WSL/Linux (tránh lỗi CRLF).
+* text=auto eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
