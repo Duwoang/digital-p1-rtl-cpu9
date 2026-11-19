@@ -9,13 +9,14 @@ D   ?= labs/lab0_smoke
 T   ?= tb_counter4
 RTL := $(wildcard $(D)/rtl/*.sv)
 TBF := $(D)/tb/$(T).sv
-BLD := build/$(subst /,_,$(D))__$(T)
+BLD := $(HOME)/.cache/p1-build/$(subst /,_,$(D))__$(T)
 
 .PHONY: sim lint regress clean
 
 sim:
 ifeq ($(SIM),verilator)
-	verilator --binary --timing -j 0 --Mdir $(BLD) -Icommon --top-module $(T) $(if $(WAVE),--trace -DWAVE=1) $(RTL) $(TBF)
+	mkdir -p $(BLD)
+	verilator --binary --timing -Wno-TIMESCALEMOD -j 0 --Mdir $(BLD) -Icommon --top-module $(T) $(if $(WAVE),--trace -DWAVE=1) $(RTL) $(TBF)
 	$(BLD)/V$(T)
 else ifeq ($(SIM),questa)
 	vlib $(BLD)/work
@@ -32,4 +33,4 @@ regress:
 	bash scripts/regress.sh
 
 clean:
-	rm -rf build wave.vcd
+	rm -rf $(HOME)/.cache/p1-build wave.vcd
