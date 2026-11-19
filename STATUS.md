@@ -2,13 +2,13 @@
 
 **Quy tắc:** chỉ đổi sang `PASS` khi có file log tương ứng trong `results/` (cột Bằng chứng).
 Trạng thái dùng: `PLANNED` → `IN PROGRESS` → `PASS` | `OPEN` (đã làm nhưng chưa đạt, ghi lý do).
-Cập nhật lần cuối: _(ngày)_
+Cập nhật lần cuối: 2026-11-19
 
 ## Gate (theo tài liệu P1 mục 4.9)
 
 | Gate | Nội dung | Trạng thái | Bằng chứng |
 |---|---|---|---|
-| G0 | Scope + toolchain: simulator chạy được, kiểm kê đề GV | PLANNED | — |
+| G0 | Scope + toolchain: simulator chạy được, kiểm kê đề GV | PASS (toolchain) | results/labs_lab0_smoke__tb_counter4.log |
 | G1 | FSM/Datapath: Lab 1–2 | PLANNED | — |
 | G2 | RTL methodology: Soda/Laser mini-system | PLANNED | — |
 | G3 | CPU V1 (Lab 4): V1-T01..T08 | PLANNED | — |

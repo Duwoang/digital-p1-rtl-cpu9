@@ -1,0 +1,8 @@
+PASS T01_reset_q0
+PASS T02_count_3
+PASS T03_hold_3
+PASS T04_rollover_0
+PASS T05a_count_5
+PASS T05b_reset_mid_count
+ALL PASS
+- labs/lab0_smoke/tb/tb_counter4.sv:62: Verilog $finish
