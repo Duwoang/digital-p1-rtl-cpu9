@@ -1,0 +1,17 @@
+PASS T01_reset_y
+PASS T02_add_3_5
+PASS T03_add_FF_01_carry
+PASS T04_add_7F_01
+PASS T05_sub_5_3
+PASS T06_sub_3_5_negative
+PASS T07_sub_0_0
+PASS T08_sub_0_FF
+PASS T09_sub_FF_0
+PASS T10_mul_12_11
+PASS T11_mul_FF_FF
+PASS T12_mul_0_FF
+PASS T13_sel011_zero
+PASS T14_sel111_zero
+PASS T15_random_300_mismatch
+ALL PASS
+- labs/lab1_accum_mult/tb/tb_e4_alu.sv:87: Verilog $finish

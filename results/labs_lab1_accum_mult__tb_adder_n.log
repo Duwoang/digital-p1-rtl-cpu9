@@ -1,0 +1,10 @@
+PASS T01_adder4_exhaustive_mismatch
+PASS T02_adder8_exhaustive_mismatch
+PASS T03_7F_plus_01_sum80
+PASS T03_7F_plus_01_ovf1
+PASS T03_7F_plus_01_carry0
+PASS T04_80_plus_80_sum00
+PASS T04_80_plus_80_ovf1
+PASS T04_80_plus_80_carry1
+ALL PASS
+- labs/lab1_accum_mult/tb/tb_adder_n.sv:71: Verilog $finish

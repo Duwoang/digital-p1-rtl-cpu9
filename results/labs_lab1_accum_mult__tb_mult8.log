@@ -1,0 +1,6 @@
+PASS T01_mult8_exhaustive_mismatch
+PASS T02_12x11_132
+PASS T03_FFxFF
+PASS T04_FFx0
+ALL PASS
+- labs/lab1_accum_mult/tb/tb_mult8.sv:40: Verilog $finish

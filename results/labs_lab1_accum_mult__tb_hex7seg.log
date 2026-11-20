@@ -1,0 +1,18 @@
+PASS T01_hex_0
+PASS T02_hex_1
+PASS T03_hex_2
+PASS T04_hex_3
+PASS T05_hex_4
+PASS T06_hex_5
+PASS T07_hex_6
+PASS T08_hex_7
+PASS T09_hex_8
+PASS T10_hex_9
+PASS T11_hex_a
+PASS T12_hex_b
+PASS T13_hex_c
+PASS T14_hex_d
+PASS T15_hex_e
+PASS T16_hex_f
+ALL PASS
+- labs/lab1_accum_mult/tb/tb_hex7seg.sv:28: Verilog $finish
