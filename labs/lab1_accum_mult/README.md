@@ -6,7 +6,7 @@
   - `alu8` (Exp 4): `sel` 000 add / 001 sub / 010 mul, thanh ghi vào và ra, latency 2 chu kỳ; reset đồng bộ.
   - Khối nền: `fa` → `adder_n` (ripple-carry, overflow = `c[N] ^ c[N-1]`) → `mult8` (array multiplier). Phép trừ dùng `b=~B, cin=1`.
   - `hex7seg`: giải mã 7 đoạn tích cực thấp (chỉ kiểm bảng mã trong sim).
-- **Nguồn:** đề Lab 1 và Pre-Lab 1 (Exp 1–4). Mã khởi tạo có tham khảo công cụ AI; mình đã tự đọc, chạy, kiểm tra và hiểu từng module.
+- **Nguồn:** đề Lab 1 và Pre-Lab 1 (Exp 1–4). Mã khởi tạo có tham khảo công cụ AI; nhưng đã tự đọc, chạy, kiểm tra và hiểu từng module.
 - **Chạy** (WSL, từ gốc repo):
   - `make sim D=labs/lab1_accum_mult T=<tb>` với `<tb>` ∈ `tb_adder_n`, `tb_mult8`, `tb_e1_accum`, `tb_e2_addsub`, `tb_e3_regmult`, `tb_e4_alu`, `tb_hex7seg`
   - thêm `WAVE=1` để xuất `wave.vcd` (đã gitignore), mở bằng `gtkwave wave.vcd`
@@ -23,8 +23,8 @@
 | Exp 3: multiplier có thanh ghi (enable, reset đồng bộ, random) | `tb_e3_regmult` | PASS | `results/labs_lab1_accum_mult__tb_e3_regmult.log`, `docs/wave_e3.png`, `docs/wave_e3_overview.png`, `docs/wave_e3_reset.png` |
 | Exp 4: ALU | `tb_e4_alu` | PASS | `results/labs_lab1_accum_mult__tb_e4_alu.log`, `docs/wave_e4.png` |
 | bảng mã 7 đoạn | `tb_hex7seg` | PASS (chỉ kiểm nhất quán, chưa đối chiếu manual DE10) | `results/labs_lab1_accum_mult__tb_hex7seg.log` |
-| Lint (`make lint`) | — | NOT VERIFIED: đã thêm `split_var` và `lint_off` cho `adder_n`/`mult8`, chưa chạy lại `make lint` sau khi sửa | — |
-| Kiểm tra testbench bắt được lỗi (cố ý phá RTL) | — | NOT RUN | — |
+| Lint (`make lint`) | — | PASS (`verilator --lint-only -Wall`, Verilator 5.020, không có cảnh báo) | `make lint D=labs/lab1_accum_mult` |
+| Kiểm tra testbench bắt được lỗi (cố ý phá RTL) | — | DONE: bỏ `^ c[N-1]` ở `ovf` của `adder_n` → `tb_adder_n` FAIL; bỏ `or negedge rst_n` ở `accum8` → `tb_e1_accum` T12 FAIL. Đã trả code về nguyên bản, `regress.sh` 8/8 | — |
 | RTL Viewer (Quartus) | — | NOT RUN | — |
 | Ghép chân SW/KEY/LEDR/HEX trên DE10 | — | NOT RUN (không có board) | — |
 
