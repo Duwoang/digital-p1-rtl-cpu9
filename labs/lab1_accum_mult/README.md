@@ -41,7 +41,7 @@ Chụp từ GTKWave (`WAVE=1`), đã đối chiếu từng xung với kỳ vọn
 | `docs/wave_e3_reset.png` | Exp 3 (200–305 ns): `rst_n` hạ ở 260 ns nhưng `p_q` còn `003F` đến xung 265 ns mới về 0 (reset đồng bộ) |
 | `docs/wave_e4.png` | Exp 4 (0–220 ns): add, sub (kể cả kết quả âm `FFFE`, `FF01`), mul (`0084`, `FE01`), latency 2 chu kỳ |
 
-**Sơ đồ khối:** [E1/E2](docs/diagram_e1_e2.png), [E3](docs/diagram_e3.png), [E4](docs/diagram_e4.png).
+- **Sơ đồ khối:** [E1/E2](docs/diagram_e1_e2.png), [E3](docs/diagram_e3.png), [E4](docs/diagram_e4.png). Hình tạo bằng công cụ AI theo RTL.
 
 ## ASSUMPTION / OPEN QUESTION
 
