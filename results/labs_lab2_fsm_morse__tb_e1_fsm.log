@@ -1,0 +1,33 @@
+Archive ar -rcs Vtb_e1_fsm__ALL.a Vtb_e1_fsm__ALL.o
+PASS T01_reset_to_A
+PASS T02a_B
+PASS T02b_C
+PASS T02c_D
+PASS T02d_E_z1
+PASS T02e_E_overlap_z1
+PASS T03a_E_to_F
+PASS T03b_G
+PASS T03c_H
+PASS T03d_I_z1
+PASS T03e_I_overlap_z1
+PASS T04a_I_to_B
+PASS T04b_B_to_F
+PASS T04c_F_to_G
+PASS T04d_G_to_B
+PASS T05a_C
+PASS T05b_D
+PASS T05c_D_to_F
+PASS T05d_B_to_D_via_C
+PASS T05e_E_z1
+PASS T05f_E_to_F_z0
+PASS T06a_in_E
+PASS T06b_reset_is_synchronous
+PASS T06c_reset_to_A
+PASS T07_count_restarts_D
+PASS T08a_in_I
+PASS T08b_reset_beats_w
+INFO random: 20000 chu ky, z=1 trong 7950 chu ky
+PASS T09a_random_all_9_states_visited
+PASS T09b_random_z_asserted
+ALL PASS
+- labs/lab2_fsm_morse/tb/tb_e1_fsm.sv:144: Verilog $finish
