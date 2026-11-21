@@ -20,7 +20,7 @@ Cập nhật lần cuối: 2026-11-20
 
 | Lab | Thư mục | Trạng thái | Bằng chứng | Ghi chú |
 |---|---|---|---|---|
-| Lab 1 accumulator + multiplier | labs/lab1_accum_mult | PASS (sim) | results/labs_lab1_accum_mult__tb_*.log | RTL Viewer: NOT RUN. Board: NOT RUN (không có kit). Pre-Lab 1: chưa làm. Assumptions: xem README lab |
+| Lab 1 accumulator + multiplier | labs/lab1_accum_mult | PASS (sim) | results/labs_lab1_accum_mult__tb_*.log | RTL Viewer: NOT RUN. Board: NOT RUN (không có kit). Assumptions: xem README lab |
 | Lab 2 FSM / Morse | labs/lab2_… | PLANNED | — | |
 | Lab 3 FPU 8-bit | labs/lab3_… | PLANNED | — | |
 | Lab 4 → CPU V1 | cpu/ (tag `v1`) | PLANNED | — | |
