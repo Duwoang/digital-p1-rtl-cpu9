@@ -31,7 +31,7 @@ scripts/     regress.sh, new_lab.sh
 
 ## How to run
 
-Requires `make` and Verilator 5 (or Questa via `SIM=questa`).
+Requires `make` and Verilator 5. `SIM=questa` (ModelSim/Questa) is wired in the Makefile but untested.
 
 ```
 make sim D=labs/lab0_smoke T=tb_counter4     # one testbench
@@ -39,6 +39,12 @@ make regress                                 # all testbenches, logs -> results/
 ```
 
 Every testbench prints `PASS <name>` / `FAIL <name>` lines and ends with `ALL PASS` or a fatal error.
+
+## Conventions
+
+- Reset signal: `rst_n` in code written for this repo. Lab 2 keeps `resetn` (the handout's name; it also appears in the saved waveforms).
+- Each lab's `README.md` states what is PASS (with a log in `results/`), what is NOT RUN, and which parts were AI-assisted.
+- A testbench is committed only once its RTL passes, so `make regress` stays all-PASS.
 
 ## Scope and limits
 

@@ -7,9 +7,9 @@ Trạng thái: **IN PROGRESS.** Exp1 đã PASS (mô phỏng); Exp2–4 chưa là
   - **Exp2**: cùng FSM, mã nhị phân 4 bit (Table 3 của Lab), mô tả bằng `enum` + `always_ff` + `always_comb`. Quartus: so sánh User-Encoded và One-Hot trong báo cáo State Machines.
   - **Exp3**: detector bằng hai thanh ghi dịch 4 bit (một cho 1s, một cho 0s) và mạch tổ hợp ra `z`. Câu hỏi của đề: dùng một thanh ghi có đủ không?
   - **Exp4**: Morse encoder cho 8 chữ cái đầu bằng FSM; dot = 0 sáng LEDR0, dash = 1 sáng LEDR1; mỗi LED sáng 0,5 s; KEY1 bắt đầu, KEY0 reset bất đồng bộ.
-- **Nguồn:** đề Lab 2 và Pre-Lab 2. Phương trình và RTL Exp1 tự suy, tự viết, tự chạy và phá thử. 
-- **Hỗ trợ AI:** sơ đồ mạch Exp1 (`docs/diagram_exp1_table1.png`, `docs/diagram_exp1_table2.png`) 
-- **Chạy** (WSL, từ gốc repo): `make sim D=labs/lab2_fsm_morse T=<tb>` với `<tb>` ∈ `tb_e1_fsm`, `tb_e1_fsm0`, `tb_e2_fsm_bin`; thêm `WAVE=1` để xuất `wave.vcd`. Lint: `make lint D=labs/lab2_fsm_morse`.
+- **Nguồn:** đề Lab 2 và Pre-Lab 2. Phương trình và RTL Exp1 tự suy, tự viết, tự chạy và phá thử.
+- **Hỗ trợ AI:** khung RTL (`fsm_binary`, Exp3, Exp4), testbench Exp1/Exp2 và sơ đồ mạch Exp1 (`docs/diagram_e1_table*.png`) do công cụ AI soạn; bản đã điền RTL Exp1 do tự viết, testbench đã tự đọc, chạy và phá thử.
+- **Chạy** (WSL, từ gốc repo): `make sim D=labs/lab2_fsm_morse T=<tb>` với `<tb>` ∈ `tb_e1_fsm`, `tb_e1_fsm0` (`tb_e2_fsm_bin` chỉ thêm vào repo khi Exp2 PASS); thêm `WAVE=1` để xuất `wave.vcd`. Lint: `make lint D=labs/lab2_fsm_morse`.
 
 ## Cấu trúc file
 
@@ -17,13 +17,13 @@ Trạng thái: **IN PROGRESS.** Exp1 đã PASS (mô phỏng); Exp2–4 chưa là
 |---|---|---|
 | 1 (Table 1) | `rtl/fsm_onehot.sv`, `rtl/dff.sv`, `rtl/part1.sv` (ghép chân board) | `tb/tb_e1_fsm.sv` |
 | 1 bước 5 (Table 2) | `rtl/fsm_onehot0.sv` | `tb/tb_e1_fsm0.sv` |
-| 2 | `rtl/fsm_binary.sv` | `tb/tb_e2_fsm_bin.sv` |
+| 2 | `rtl/fsm_binary.sv` (khung) | `tb/tb_e2_fsm_bin.sv` (giữ ở máy, chưa commit) |
 | 3 | `rtl/shift_reg4.sv`, `rtl/seq_detect_sr.sv` | chưa soạn |
 | 4 | `rtl/part4.sv`, `rtl/modulo_counter.sv` | chưa soạn |
 
-`fsm_onehot.sv` và `fsm_onehot0.sv` đã điền; `fsm_binary.sv`, Exp3, Exp4 còn ở dạng khung (`TODO`). Testbench của phần chưa điền sẽ FAIL; chỉ commit log vào `results/` khi đã `ALL PASS`.
+`fsm_onehot.sv` và `fsm_onehot0.sv` đã điền; `fsm_binary.sv`, Exp3, Exp4 còn ở dạng khung (`TODO`). Testbench của phần chưa điền chỉ commit khi RTL tương ứng đã `ALL PASS`, để `make regress` luôn toàn PASS; chỉ commit log vào `results/` khi đã `ALL PASS`.
 
-Sơ đồ mạch Exp1 (9 flip-flop + cổng, vẽ theo [docs/equations.md](docs/equations.md)): [Table 1](docs/diagram_exp1_table1.png), [Table 2](docs/diagram_exp1_table2.png) (đánh dấu 3 hàng đổi so với Table 1).
+Sơ đồ mạch Exp1 (9 flip-flop + cổng, vẽ theo [docs/equations.md](docs/equations.md)): [Table 1](docs/diagram_e1_table1.png), [Table 2](docs/diagram_e1_table2.png) (đánh dấu 3 hàng đổi so với Table 1).
 
 ## Kết quả (mô phỏng Verilator)
 
@@ -31,11 +31,11 @@ Sơ đồ mạch Exp1 (9 flip-flop + cổng, vẽ theo [docs/equations.md](docs/
 |---|---|---|---|
 | Exp1 one-hot Table 1 | `tb_e1_fsm` | PASS | `results/labs_lab2_fsm_morse__tb_e1_fsm.log` |
 | Exp1 one-hot Table 2 (reset toàn 0) | `tb_e1_fsm0` | PASS | `results/labs_lab2_fsm_morse__tb_e1_fsm0.log` |
-| Exp2 nhị phân + enum | `tb_e2_fsm_bin` | chưa chạy | |
+| Exp2 nhị phân + enum | `tb_e2_fsm_bin` (chưa commit) | chưa chạy | |
 | Exp3 hai thanh ghi dịch | chưa có | PLANNED | |
 | Exp4 Morse | chưa có | PLANNED | |
-| Lint (Exp1: `dff`, `fsm_onehot`, `fsm_onehot0`) | `make lint` | PASS (`verilator --lint-only -Wall`, Verilator 5.020, không có cảnh báo) | |
-| Kiểm tra testbench bắt được lỗi (cố ý phá RTL) | `tb_e1_fsm`, `tb_e1_fsm0` | DONE (Exp1): cố ý phá phương trình RTL thì testbench FAIL; đã trả code về nguyên bản | |
+| Lint (Exp1: `dff`, `fsm_onehot`, `fsm_onehot0`) | — | PASS (Verilator 5.020, không có cảnh báo) | lệnh: `verilator --lint-only -Wall -Wno-MULTITOP labs/lab2_fsm_morse/rtl/dff.sv labs/lab2_fsm_morse/rtl/fsm_onehot.sv labs/lab2_fsm_morse/rtl/fsm_onehot0.sv`; `make lint` chưa dùng được vì quét cả khung chưa điền |
+| Kiểm tra testbench bắt được lỗi (cố ý phá RTL) | `tb_e1_fsm`, `tb_e1_fsm0` | DONE: 4 đột biến trên bản sao tạm (bỏ `y[4]` khỏi `d[4]`; bỏ `resetn` khỏi `d[2]`; đổi `~y[0]` thành `y[0]` ở `d[5]` của Table 2; `z = y[4]` ở Table 2), cả 4 đều làm testbench FAIL; RTL gốc không bị sửa | `results/labs_lab2_fsm_morse__mutation_check.log`; chạy lại: `bash scripts/mutation_check_lab2.sh` |
 | Waveform Exp1 | | DONE (xem mục Waveform) | `docs/wave_e1_*.png` |
 | RTL Viewer / báo cáo State Machines (Quartus) | | NOT RUN | |
 | Nạp FPGA, quan sát LED | | NOT RUN (không có board) | |
