@@ -1,7 +1,10 @@
-# Ép LF trong repo để script chạy được trong WSL/Linux (tránh lỗi CRLF).
+# Ép LF mặc định trong repo để script/RTL chạy sạch trong WSL; giữ nguyên bản báo cáo Quartus.
 * text=auto eol=lf
+.gitattributes text eol=lf
 *.sh text eol=lf
-Makefile text eol=lf
+*.rpt -text
+*.summary -text
+results/quartus/*.txt -text
 *.png binary
 *.jpg binary
 *.pdf binary
