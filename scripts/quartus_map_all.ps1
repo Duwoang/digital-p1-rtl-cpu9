@@ -27,7 +27,7 @@ foreach ($j in $jobs) {
   New-Item -ItemType Directory -Force -Path $d | Out-Null
   $tcl = @("project_new $($j.proj) -overwrite",
            "set_global_assignment -name FAMILY `"Cyclone V`"",
-           "set_global_assignment -name DEVICE 5CSEMA5F31C6",
+           "set_global_assignment -name DEVICE 5CSXFC6D6F31C6",
            "set_global_assignment -name TOP_LEVEL_ENTITY $($j.top)")
   foreach ($f in $j.files) { $tcl += "set_global_assignment -name SYSTEMVERILOG_FILE `"$repo/$f`"" }
   if ($j.sm -ne "") { $tcl += "set_global_assignment -name STATE_MACHINE_PROCESSING `"$($j.sm)`"" }

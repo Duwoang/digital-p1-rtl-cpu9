@@ -1,6 +1,6 @@
 # Quartus Prime 18.1: Analysis & Synthesis (Lab 1–3)
 
-Thiết bị: Cyclone V `5CSEMA5F31C6` (DE10-Standard). Chỉ chạy `quartus_map` (Analysis & Synthesis); không chạy Fitter, TimeQuest hay nạp board.
+Thiết bị: Cyclone V `5CSXFC6D6F31C6` (DE10-Standard). Chỉ chạy `quartus_map` (Analysis & Synthesis); không chạy Fitter, TimeQuest hay nạp board.
 Tạo lại: `powershell -ExecutionPolicy Bypass -File scripts\quartus_map_all.ps1` (script do công cụ AI soạn, chạy trên máy cá nhân).
 
 | Lab | Top | State Machine Processing | Thanh ghi | ALUT (logic) | Chân | Kết quả |

@@ -1,4 +1,3 @@
-Archive ar -rcs Vtb_e1_fsm__ALL.a Vtb_e1_fsm__ALL.o
 PASS T01_reset_to_A
 PASS T02a_B
 PASS T02b_C
