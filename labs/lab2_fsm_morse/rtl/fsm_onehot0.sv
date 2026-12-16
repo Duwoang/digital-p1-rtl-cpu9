@@ -21,9 +21,12 @@ module fsm_onehot0 (
   assign d[7] = resetn &  w & y[6];                                  
   assign d[8] = resetn &  w & (y[7] | y[8]);                        
 
-  for (genvar i = 0; i < 9; i++) begin : g_ff
-    dff u_ff (.clk(clk), .d(d[i]), .q(y[i]));
-  end
+  genvar i;
+  generate
+    for (i = 0; i < 9; i++) begin : g_ff
+      dff u_ff (.clk(clk), .d(d[i]), .q(y[i]));
+    end
+  endgenerate
 
   assign z = y[4] | y[8];      
 endmodule

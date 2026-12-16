@@ -20,9 +20,12 @@ module fsm_onehot (
   assign d[8] = resetn &  w & (y[7] | y[8]);
 
   // 9 flip-flop
-  for (genvar i = 0; i < 9; i++) begin : g_ff
-    dff u_ff (.clk(clk), .d(d[i]), .q(y[i]));
-  end
+  genvar i;
+  generate
+    for (i = 0; i < 9; i++) begin : g_ff
+      dff u_ff (.clk(clk), .d(d[i]), .q(y[i]));
+    end
+  endgenerate
 
   // đầu ra Moore
   assign z = y[4] | y[8];

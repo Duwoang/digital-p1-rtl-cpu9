@@ -1,13 +1,14 @@
 # Lab 2: FSM sequence detector + Morse encoder
 
-Trạng thái: **PASS (sim).** Exp1 PASS (mô phỏng). Exp2–4: **PASS (mô phỏng Verilator 5.020)**. Mọi kết quả PASS đều có log trong `results/`.
+Trạng thái: **PASS (sim).** Exp1–4 đều có log trong `results/`.
 
 - **Spec**
   - **Exp1** (Table 1 và Table 2): vào `w`, ra `z`. `z = 1` khi nhận 4 bit 0 hoặc 4 bit 1 liên tiếp, cho phép overlap (5 bit giống nhau cho `z = 1` sau xung thứ 4 và thứ 5). FSM Moore 9 trạng thái A–I (Figure 2 của đề), A là trạng thái đầu. Reset **đồng bộ**, tích cực thấp. Hai mã hóa: one-hot Table 1 (`y8..y0`, A = `000000001`) và one-hot sửa đổi Table 2 (A = toàn 0). Phương trình: [docs/equations.md](docs/equations.md).
   - **Exp2**: cùng FSM, mã nhị phân 4 bit (Table 3 của Lab: A = `0000` … H = `0111`, I = `1000`), mô tả bằng `enum` + `always_ff` + `always_comb`. Hành vi `z` giống hệt Exp1.
   - **Exp3**: detector bằng hai thanh ghi dịch 4 bit (một cho 1s, một cho 0s) và mạch tổ hợp ra `z`. Hành vi `z` giống hệt Exp1, kể cả ngay sau reset.
   - **Exp4**: Morse encoder cho 8 chữ cái đầu (bảng Pre-Lab Ex5: dot = 0, dash = 1, phát LSB trước). Nhấn KEY1 thì phát chữ chọn bởi SW2–0; dot sáng LEDR0, dash sáng LEDR1, mỗi xung sáng 0,5 s; KEY0 reset bất đồng bộ.
-- **Nguồn:** đề Lab 2 và Pre-Lab 2. Phương trình và RTL Exp1 tự suy, tự viết. RTL Exp2–4: hoàn thiện từ khung RTL của Lab. Đã tự chạy và phá thử.
+- **Nguồn:** đề Lab 2 và Pre-Lab 2. Tự làm: suy phương trình Exp1, viết RTL Exp1–4 (Exp2–4 chỉnh tên cổng và hành vi cho khớp testbench), chạy mô phỏng, phá thử, các lựa chọn ASSUMPTION, trả lời câu hỏi của đề.
+- **Hỗ trợ AI:** viết testbench (`tb_e1_fsm`, `tb_e1_fsm0`, `tb_e2_fsm_bin`, `tb_e3_sr`, `tb_e4_morse`); vẽ sơ đồ (`docs/diagram_*.png`) và script vẽ waveform (`scripts/vcd2png.py`).
 - **Chạy** (WSL, từ gốc repo): `make sim D=labs/lab2_fsm_morse T=<tb>` với `<tb>` ∈ `tb_e1_fsm`, `tb_e1_fsm0`, `tb_e2_fsm_bin`, `tb_e3_sr`, `tb_e4_morse`; thêm `WAVE=1` để xuất `wave.vcd`. Lint: `make lint D=labs/lab2_fsm_morse`.
 
 ## Cấu trúc file
@@ -20,7 +21,7 @@ Trạng thái: **PASS (sim).** Exp1 PASS (mô phỏng). Exp2–4: **PASS (mô ph
 | 3 | `rtl/shift_reg4.sv`, `rtl/seq_detect_sr.sv` | `tb/tb_e3_sr.sv` | `docs/diagram_e3.png` |
 | 4 | `rtl/part4.sv`, `rtl/modulo_counter.sv` | `tb/tb_e4_morse.sv` | `docs/diagram_e4_fsm.png`, `docs/diagram_e4_datapath.png` |
 
-Sơ đồ Exp2–4 vẽ bằng TikZ/CircuiTikZ, nguồn ở `docs/diagrams_src/` (cách build: xem README trong đó).
+Sơ đồ vẽ bằng TikZ/CircuiTikZ, nguồn ở `docs/diagrams_src/` (cách build: xem README trong đó).
 
 Testbench nào mà RTL tương ứng chưa `ALL PASS` thì không commit, để `make regress` luôn toàn PASS.
 
@@ -49,19 +50,19 @@ Chỉ đổi ô "Kết quả" sang PASS khi đã có file log tương ứng tron
 | Kiểm tra testbench bắt được lỗi, Exp1 | `tb_e1_fsm`, `tb_e1_fsm0` | DONE: 4 đột biến trên bản sao tạm (bỏ `y[4]` khỏi `d[4]`; bỏ `resetn` khỏi `d[2]`; đổi `~y[0]` thành `y[0]` ở `d[5]` của Table 2; `z = y[4]` ở Table 2), cả 4 đều làm testbench FAIL | `results/labs_lab2_fsm_morse__mutation_check.log`; chạy lại: `bash scripts/mutation_check_lab2.sh` |
 | Kiểm tra testbench bắt được lỗi, Exp2–4 | `tb_e2_fsm_bin`, `tb_e3_sr`, `tb_e4_morse` | DONE (trên bản sao tạm): Exp2 bỏ `state == I` khỏi `z` → 3904 dòng FAIL; Exp3 đổi reset `u_sr0` về `4'b0000` → 761 dòng FAIL (`T01_reset_z0`); Exp4 đổi `size <= 3'd1` thành `size == 3'd0` → 10 dòng FAIL (`T02_A_dot_dash` phát 3 xung thay vì 2) | — |
 | Waveform | | Exp1–4 DONE | `docs/wave_e*.png` |
-| RTL Viewer / báo cáo State Machines (Quartus) | | NOT RUN | |
+| RTL Viewer / báo cáo State Machines (Quartus) | | State Machines Exp2 DONE (`User-Encoded`: 4 registers, 5 logic cells; `One-Hot`: 8 registers, 12 logic cells, Cyclone V); RTL Viewer: gói `.qpf` + `db/` sẵn trong `quartus_results.zip` (GUI) | |
 | Nạp FPGA, quan sát LED | | NOT RUN (không có board) | |
 
 Ghi chú Exp1–3: hai bản Exp1 (Table 1 và Table 2), Exp2 và Exp3 đều dùng chung stimulus ngẫu nhiên và có cùng hành vi nên đều cho `z = 1` trong 7950/20000 chu kỳ.
 
 ## Câu hỏi của đề
 
-- **Exp2, mã hóa:** One-hot (Exp1) dùng **9 flip-flop** (mỗi trạng thái 1 bit, giải mã `next` và `z` đơn giản, ít cổng tổ hợp); mã nhị phân 4 bit (Exp2) dùng **4 flip-flop** (tiết kiệm thanh ghi, nhưng logic giải mã `next` và `z` phức tạp hơn và có 7 mã thừa `1001..1111` cần `default: next = A`). Báo cáo State Machines Quartus (User-Encoded vs One-Hot): **NOT RUN** (chưa chạy tổng hợp Quartus).
+- **Exp2, mã hóa:** One-hot (Exp1) dùng **9 flip-flop** (mỗi trạng thái 1 bit, giải mã `next` và `z` đơn giản, ít cổng tổ hợp); mã nhị phân 4 bit (Exp2) dùng **4 flip-flop** (tiết kiệm thanh ghi, nhưng logic giải mã `next` và `z` phức tạp hơn và có 7 mã thừa `1001..1111` cần `default: next = A`). Báo cáo State Machines Quartus Prime 18.1 (Cyclone V `5CSEMA5F31C6`): `User-Encoded` dùng **4 registers, 5 logic cells**; `One-Hot` tái mã hóa sang modified one-hot 9 trạng thái (A = toàn 0) dùng **8 registers, 12 logic cells**.
 - **Exp3, một thanh ghi dịch có đủ không?** **Có.** Chỉ cần **1 thanh ghi dịch 4 bit** lưu 4 bit `w` gần nhất (`q[3:0]`), kết hợp bộ đếm/cờ `valid` (hoặc 2 flip-flop đếm đủ 4 chu kỳ sau reset) để chặn `z = 1` trước khi nhận đủ 4 bit đầu tiên; khi đã đủ 4 bit thì `z = (&q) | (~|q)` (tất cả bằng 1 hoặc tất cả bằng 0). Dùng 2 thanh ghi như Figure 4 giúp loại bỏ bộ đếm `valid` bằng cách reset hai thanh ghi về hai giá trị ngược pha (`0000` và `1111`).
 
 ## Waveform
 
-Đã đối chiếu từng xung với kỳ vọng trong testbench (`make sim ... WAVE=1`).
+Exp1: chụp từ GTKWave. Exp2–4: vẽ từ VCD (`make sim ... WAVE=1`) bằng `scripts/vcd2png.py`; tạo lại bằng `bash scripts/make_waves.sh`. Đã đối chiếu từng xung với kỳ vọng trong testbench.
 
 | Hình | Nội dung |
 |---|---|
@@ -70,7 +71,7 @@ Ghi chú Exp1–3: hai bản Exp1 (Table 1 và Table 2), Exp2 và Exp3 đều d�
 | `docs/wave_e1_table2_transitions.png` | Exp1 Table 2 (khoảng 90–290 ns): I→B→F→G→B, ngắt chuỗi 0 ở D (D→F), E→F; `z=1` đúng 1 chu kỳ ở E khi không có overlap |
 | `docs/wave_e1_table2_reset.png` | Exp1 Table 2 (khoảng 190–310 ns): đang ở E (`011`, `z=1`), `resetn` xuống ở 280 ns nhưng `y` chỉ về A (`000`) ở xung 285 ns (reset đồng bộ); sau reset đếm lại B→C (`003`, `005`) |
 | `docs/wave_e2.png` | Exp2 (`fsm_binary`, 0–180 ns): reset đồng bộ về `0000` (A); 5 bit 0 đi `0001..0100` (B→C→D→E) với `z=1` ở `0100` trong 2 chu kỳ; 5 bit 1 đi `0101..1000` (F→G→H→I) với `z=1` ở `1000` trong 2 chu kỳ; sau đó I→B→F→G→B |
-| `docs/wave_e3.png` | Exp3 (`seq_detect_sr`, 0–180 ns): sau reset `q1=0000`, `q0=1111` nên `z=0`; sau 4 bit `0` liên tiếp `q0=0000` làm `z=1` (2 chu kỳ); sau 4 bit `1` liên tiếp `q1=1111` làm `z=1` (2 chu kỳ) |
+| `docs/wave_e3.png` | Exp3 (`seq_detect_sr`, 0–180 ns): sau reset `q1=0000`, `q0=1111` nên `z=0`; sau 4 bit `0` liên tiếp `q0=0000` làm `z=1` (2 chu kỳ); sau 4 bit `1` liên tiếp `q1=1111` làm `z=1` (2 chu kỳ). Đoạn 0–5 ns `z=1` là trước cạnh clock đầu tiên: thanh ghi còn giá trị khởi tạo 0 của simulator, reset chưa có tác dụng |
 | `docs/wave_e4.png` | Exp4 (`part4`, 250–500 ns, `SW=000` chữ A): nhấn `KEY[1]=0` ở 270–290 ns → `state` chuyển `IDLE → WAIT`, nạp `data=0010`, `size=2`; tại `tick` phát xung dot (`LEDR=01`) 4 chu kỳ, tắt (`OFF`, `LEDR=00`) 4 chu kỳ, dịch `data=0001`, `size=1`, phát xung dash (`LEDR=10`) 4 chu kỳ rồi về `IDLE` |
 
 Ảnh reset giữa chừng chỉ chụp cho Table 2; Table 1, Exp2 và Exp3 có cùng hành vi reset đồng bộ, được kiểm bằng T06 và T08 trong các testbench tương ứng (log trong `results/`).
