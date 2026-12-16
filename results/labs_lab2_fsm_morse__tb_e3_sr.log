@@ -1,0 +1,21 @@
+Archive ar -rcs Vtb_e3_sr__ALL.a Vtb_e3_sr__ALL.o
+PASS T01_reset_z0
+PASS T02a_one_zero_after_reset_z0
+PASS T02b_two_zeros_z0
+PASS T02c_three_zeros_z0
+PASS T02d_four_zeros_z1
+PASS T02e_five_zeros_overlap_z1
+PASS T03a_one_z0
+PASS T03b_three_z0
+PASS T03c_four_z1
+PASS T03d_five_z1
+PASS T04_alternating_z0
+PASS T05_broken_run_z0
+PASS T06a_z1_before_reset
+PASS T06b_reset_is_synchronous
+PASS T06c_reset_z0
+PASS T07_three_ones_after_reset_z0
+INFO random: 20000 chu ky, z=1 trong 7950 chu ky
+PASS T08_random_z_asserted
+ALL PASS
+- labs/lab2_fsm_morse/tb/tb_e3_sr.sv:131: Verilog $finish

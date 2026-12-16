@@ -20,3 +20,6 @@ simulation/
 *.swp
 .DS_Store
 Thumbs.db
+
+# RTL tham khảo do AI soạn, chỉ để đối chiếu (không commit)
+_ref_ai/

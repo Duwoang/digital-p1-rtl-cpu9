@@ -1,0 +1,18 @@
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{Liberation Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.9]
+\usepackage[american]{circuitikz}
+\usetikzlibrary{calc,positioning,arrows.meta,automata,shapes.geometric,decorations.markings,fit,backgrounds}
+\tikzset{
+  wire/.style={line width=0.9pt},
+  bus/.style={line width=2.2pt},
+  lbl/.style={font=\footnotesize},
+  sig/.style={font=\small},
+  note/.style={font=\scriptsize, text=black!60},
+  blk/.style={draw, line width=0.9pt, fill=blue!4, rounded corners=1.5pt, align=center, font=\small},
+  dot/.style={circle, fill, inner sep=1.3pt},
+}
+% vạch độ rộng bus: \buswidth{tọa độ}{n}
+\newcommand{\buswidth}[2]{\draw[line width=0.7pt] ($(#1)+(-0.09,-0.14)$) -- ($(#1)+(0.09,0.14)$); \node[font=\scriptsize, anchor=south] at ($(#1)+(0,0.12)$) {#2};}
+\newcommand{\vbuswidth}[2]{\draw[line width=0.7pt] ($(#1)+(-0.14,-0.09)$) -- ($(#1)+(0.14,0.09)$); \node[font=\scriptsize, anchor=west] at ($(#1)+(0.12,0)$) {#2};}

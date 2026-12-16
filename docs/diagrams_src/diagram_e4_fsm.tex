@@ -1,0 +1,24 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=2.6mm]}, auto,
+    every state/.style={draw, line width=0.9pt, fill=blue!4, minimum size=1.55cm, inner sep=1pt, align=center, font=\small},
+    every edge/.style={draw, line width=0.8pt},
+    el/.style={font=\footnotesize, align=center}]
+  \node[state, initial, initial text={\footnotesize\shortstack{KEY0$=$0\\(async)}}, initial where=left] (IDLE) at (0,0) {\textbf{IDLE}};
+  \node[state] (WAIT) at (4.4,0) {\textbf{WAIT}};
+  \node[state, fill=orange!12, draw=orange!70!black] (ON) at (8.8,0) {\textbf{ON}\\[-1pt]\scriptsize light\_on};
+  \node[state] (OFF) at (8.8,-3.8) {\textbf{OFF}};
+
+  \path[->] (IDLE) edge[loop below] node[el] {$\overline{\text{start}}$} (IDLE)
+            (IDLE) edge node[el] {start / load\_regs} (WAIT)
+            (WAIT) edge[loop below] node[el] {$\overline{\text{tick}}$} (WAIT)
+            (WAIT) edge node[el] {tick} (ON)
+            (ON)   edge[loop right] node[el] {$\overline{\text{tick}}$} (ON)
+            (ON)   edge[bend left=25] node[el] {tick, size$>$1\\/ shift\_and\_count} (OFF)
+            (OFF)  edge[bend left=25] node[el] {tick} (ON)
+            (OFF)  edge[loop right] node[el] {$\overline{\text{tick}}$} (OFF)
+            (ON)   edge[bend right=32] node[el, swap] {tick, size$=$1 / shift\_and\_count} (IDLE);
+
+\end{tikzpicture}
+\end{document}

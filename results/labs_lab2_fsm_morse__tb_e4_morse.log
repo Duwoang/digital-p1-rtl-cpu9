@@ -1,0 +1,16 @@
+Archive ar -rcs Vtb_e4_morse__ALL.a Vtb_e4_morse__ALL.o
+PASS T01_idle_no_pulse
+PASS T02_A_dot_dash
+PASS T03_B_dash_dot_dot_dot
+PASS T04_C_dash_dot_dash_dot
+PASS T05_D_dash_dot_dot
+PASS T06_E_single_dot
+PASS T07_F_dot_dot_dash_dot
+PASS T08_G_dash_dash_dot
+PASS T09_H_four_dots
+PASS T10_sw_change_ignored
+PASS T11a_async_reset_led_off_immediately
+PASS T11b_idle_after_reset
+PASS T12_A_after_reset
+ALL PASS
+- labs/lab2_fsm_morse/tb/tb_e4_morse.sv:165: Verilog $finish

@@ -1,19 +1,20 @@
-// Pre-Lab Ex4: tạo xung enable 1 chu kỳ clk, lặp lại mỗi MAX chu kỳ.
-// Thời gian thật khai báo bằng tham số: CLOCK_50 = 50 MHz -> 1 s = 50_000_000 chu kỳ. Sim đặt MAX nhỏ (vd 8).
+// Pre-Lab Ex4: tao xung enable 1 chu ky clk, lap lai moi MAX chu ky.
+// Ho tro reset bat dong bo tich cuc thap de dung duoc trong Exp4 (KEY0 async reset).
 module modulo_counter #(
   parameter int MAX = 50_000_000
 ) (
   input  logic clk,
-  input  logic resetn,   // đồng bộ, tích cực thấp
-  output logic tick      // =1 đúng 1 chu kỳ clk mỗi MAX chu kỳ
+  input  logic resetn,
+  output logic tick
 );
-  logic [$clog2(MAX)-1:0] cnt;
+  localparam int W = (MAX > 1) ? $clog2(MAX) : 1;
+  logic [W-1:0] cnt;
 
-  // TODO: đếm 0..MAX-1, reset về 0, tick khi đếm tới MAX-1
-  always_ff @(posedge clk) begin
-    if (!resetn) cnt <= '0;
-    else         cnt <= cnt;
+  always_ff @(posedge clk or negedge resetn) begin
+    if (!resetn)               cnt <= '0;
+    else if (cnt == W'(MAX-1)) cnt <= '0;
+    else                       cnt <= cnt + W'(1);
   end
 
-  assign tick = 1'b0;   // TODO
+  assign tick = (cnt == W'(MAX - 1));
 endmodule
