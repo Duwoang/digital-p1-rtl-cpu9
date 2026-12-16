@@ -1,0 +1,617 @@
+Analysis & Synthesis report for alu8
+Wed Dec 16 10:38:44 2026
+Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 10. Parameter Settings for User Entity Instance: adder_n:u_add
+ 11. Parameter Settings for User Entity Instance: adder_n:u_sub
+ 12. Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[1].u_row
+ 13. Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[2].u_row
+ 14. Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[3].u_row
+ 15. Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[4].u_row
+ 16. Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[5].u_row
+ 17. Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[6].u_row
+ 18. Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[7].u_row
+ 19. Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[7].u_row"
+ 20. Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[6].u_row"
+ 21. Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[5].u_row"
+ 22. Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[4].u_row"
+ 23. Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[3].u_row"
+ 24. Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[2].u_row"
+ 25. Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[1].u_row"
+ 26. Port Connectivity Checks: "adder_n:u_sub"
+ 27. Port Connectivity Checks: "adder_n:u_add"
+ 28. Post-Synthesis Netlist Statistics for Top Partition
+ 29. Elapsed Time Per Partition
+ 30. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2018  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details.
+
+
+
++-------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                  ;
++---------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Wed Dec 16 10:38:44 2026       ;
+; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
+; Revision Name                   ; alu8                                        ;
+; Top-level Entity Name           ; alu8                                        ;
+; Family                          ; Cyclone V                                   ;
+; Logic utilization (in ALMs)     ; N/A                                         ;
+; Total registers                 ; 35                                          ;
+; Total pins                      ; 37                                          ;
+; Total virtual pins              ; 0                                           ;
+; Total block memory bits         ; 0                                           ;
+; Total DSP Blocks                ; 0                                           ;
+; Total HSSI RX PCSs              ; 0                                           ;
+; Total HSSI PMA RX Deserializers ; 0                                           ;
+; Total HSSI TX PCSs              ; 0                                           ;
+; Total HSSI PMA TX Serializers   ; 0                                           ;
+; Total PLLs                      ; 0                                           ;
+; Total DLLs                      ; 0                                           ;
++---------------------------------+---------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSEMA5F31C6       ;                    ;
+; Top-level entity name                                                           ; alu8               ; alu8               ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 14          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 14          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-14        ;   0.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                     ;
++------------------------------------------------------------------------+-----------------+------------------------------+------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path                                       ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                           ; Library ;
++------------------------------------------------------------------------+-----------------+------------------------------+------------------------------------------------------------------------+---------+
+; D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/fa.sv      ; yes             ; User SystemVerilog HDL File  ; D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/fa.sv      ;         ;
+; D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/adder_n.sv ; yes             ; User SystemVerilog HDL File  ; D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/adder_n.sv ;         ;
+; D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/mult8.sv   ; yes             ; User SystemVerilog HDL File  ; D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/mult8.sv   ;         ;
+; D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/alu8.sv    ; yes             ; User SystemVerilog HDL File  ; D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/alu8.sv    ;         ;
++------------------------------------------------------------------------+-----------------+------------------------------+------------------------------------------------------------------------+---------+
+
+
++------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary          ;
++---------------------------------------------+--------+
+; Resource                                    ; Usage  ;
++---------------------------------------------+--------+
+; Estimate of Logic utilization (ALMs needed) ; 126    ;
+;                                             ;        ;
+; Combinational ALUT usage for logic          ; 180    ;
+;     -- 7 input functions                    ; 7      ;
+;     -- 6 input functions                    ; 61     ;
+;     -- 5 input functions                    ; 35     ;
+;     -- 4 input functions                    ; 14     ;
+;     -- <=3 input functions                  ; 63     ;
+;                                             ;        ;
+; Dedicated logic registers                   ; 35     ;
+;                                             ;        ;
+; I/O pins                                    ; 37     ;
+;                                             ;        ;
+; Total DSP Blocks                            ; 0      ;
+;                                             ;        ;
+; Maximum fan-out node                        ; a_q[0] ;
+; Maximum fan-out                             ; 38     ;
+; Total fan-out                               ; 935    ;
+; Average fan-out                             ; 3.24   ;
++---------------------------------------------+--------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                              ;
++--------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------+-------------+--------------+
+; Compilation Hierarchy Node     ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                       ; Entity Name ; Library Name ;
++--------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------+-------------+--------------+
+; |alu8                          ; 180 (28)            ; 35 (35)                   ; 0                 ; 0          ; 37   ; 0            ; |alu8                                                     ; alu8        ; work         ;
+;    |adder_n:u_add|             ; 9 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_add                                       ; adder_n     ; work         ;
+;       |fa:g_fa[1].u_fa|        ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_add|fa:g_fa[1].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[2].u_fa|        ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_add|fa:g_fa[2].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[3].u_fa|        ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_add|fa:g_fa[3].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[4].u_fa|        ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_add|fa:g_fa[4].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[5].u_fa|        ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_add|fa:g_fa[5].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[6].u_fa|        ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_add|fa:g_fa[6].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[7].u_fa|        ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_add|fa:g_fa[7].u_fa                       ; fa          ; work         ;
+;    |adder_n:u_sub|             ; 13 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_sub                                       ; adder_n     ; work         ;
+;       |fa:g_fa[1].u_fa|        ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_sub|fa:g_fa[1].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[2].u_fa|        ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_sub|fa:g_fa[2].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[3].u_fa|        ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_sub|fa:g_fa[3].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[4].u_fa|        ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_sub|fa:g_fa[4].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[5].u_fa|        ; 5 (5)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_sub|fa:g_fa[5].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[6].u_fa|        ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_sub|fa:g_fa[6].u_fa                       ; fa          ; work         ;
+;       |fa:g_fa[7].u_fa|        ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|adder_n:u_sub|fa:g_fa[7].u_fa                       ; fa          ; work         ;
+;    |mult8:u_mul|               ; 130 (37)            ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul                                         ; mult8       ; work         ;
+;       |adder_n:g_row[1].u_row| ; 15 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[1].u_row                  ; adder_n     ; work         ;
+;          |fa:g_fa[2].u_fa|     ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[1].u_row|fa:g_fa[2].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[3].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[1].u_row|fa:g_fa[3].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[4].u_fa|     ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[1].u_row|fa:g_fa[4].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[5].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[1].u_row|fa:g_fa[5].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[6].u_fa|     ; 5 (5)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[1].u_row|fa:g_fa[6].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[7].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[1].u_row|fa:g_fa[7].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[8].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[1].u_row|fa:g_fa[8].u_fa  ; fa          ; work         ;
+;       |adder_n:g_row[2].u_row| ; 18 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[2].u_row                  ; adder_n     ; work         ;
+;          |fa:g_fa[2].u_fa|     ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[2].u_row|fa:g_fa[2].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[3].u_fa|     ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[2].u_row|fa:g_fa[3].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[4].u_fa|     ; 4 (4)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[2].u_row|fa:g_fa[4].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[5].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[2].u_row|fa:g_fa[5].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[6].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[2].u_row|fa:g_fa[6].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[7].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[2].u_row|fa:g_fa[7].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[8].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[2].u_row|fa:g_fa[8].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[9].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[2].u_row|fa:g_fa[9].u_fa  ; fa          ; work         ;
+;       |adder_n:g_row[3].u_row| ; 14 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[3].u_row                  ; adder_n     ; work         ;
+;          |fa:g_fa[10].u_fa|    ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[3].u_row|fa:g_fa[10].u_fa ; fa          ; work         ;
+;          |fa:g_fa[4].u_fa|     ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[3].u_row|fa:g_fa[4].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[5].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[3].u_row|fa:g_fa[5].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[6].u_fa|     ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[3].u_row|fa:g_fa[6].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[7].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[3].u_row|fa:g_fa[7].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[8].u_fa|     ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[3].u_row|fa:g_fa[8].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[9].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[3].u_row|fa:g_fa[9].u_fa  ; fa          ; work         ;
+;       |adder_n:g_row[4].u_row| ; 14 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[4].u_row                  ; adder_n     ; work         ;
+;          |fa:g_fa[10].u_fa|    ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[4].u_row|fa:g_fa[10].u_fa ; fa          ; work         ;
+;          |fa:g_fa[11].u_fa|    ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[4].u_row|fa:g_fa[11].u_fa ; fa          ; work         ;
+;          |fa:g_fa[5].u_fa|     ; 3 (3)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[4].u_row|fa:g_fa[5].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[6].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[4].u_row|fa:g_fa[6].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[7].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[4].u_row|fa:g_fa[7].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[8].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[4].u_row|fa:g_fa[8].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[9].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[4].u_row|fa:g_fa[9].u_fa  ; fa          ; work         ;
+;       |adder_n:g_row[5].u_row| ; 10 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[5].u_row                  ; adder_n     ; work         ;
+;          |fa:g_fa[10].u_fa|    ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[5].u_row|fa:g_fa[10].u_fa ; fa          ; work         ;
+;          |fa:g_fa[11].u_fa|    ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[5].u_row|fa:g_fa[11].u_fa ; fa          ; work         ;
+;          |fa:g_fa[6].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[5].u_row|fa:g_fa[6].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[7].u_fa|     ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[5].u_row|fa:g_fa[7].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[8].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[5].u_row|fa:g_fa[8].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[9].u_fa|     ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[5].u_row|fa:g_fa[9].u_fa  ; fa          ; work         ;
+;       |adder_n:g_row[6].u_row| ; 14 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[6].u_row                  ; adder_n     ; work         ;
+;          |fa:g_fa[10].u_fa|    ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[6].u_row|fa:g_fa[10].u_fa ; fa          ; work         ;
+;          |fa:g_fa[11].u_fa|    ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[6].u_row|fa:g_fa[11].u_fa ; fa          ; work         ;
+;          |fa:g_fa[12].u_fa|    ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[6].u_row|fa:g_fa[12].u_fa ; fa          ; work         ;
+;          |fa:g_fa[13].u_fa|    ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[6].u_row|fa:g_fa[13].u_fa ; fa          ; work         ;
+;          |fa:g_fa[7].u_fa|     ; 5 (5)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[6].u_row|fa:g_fa[7].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[8].u_fa|     ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[6].u_row|fa:g_fa[8].u_fa  ; fa          ; work         ;
+;          |fa:g_fa[9].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[6].u_row|fa:g_fa[9].u_fa  ; fa          ; work         ;
+;       |adder_n:g_row[7].u_row| ; 8 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[7].u_row                  ; adder_n     ; work         ;
+;          |fa:g_fa[10].u_fa|    ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[7].u_row|fa:g_fa[10].u_fa ; fa          ; work         ;
+;          |fa:g_fa[12].u_fa|    ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[7].u_row|fa:g_fa[12].u_fa ; fa          ; work         ;
+;          |fa:g_fa[13].u_fa|    ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[7].u_row|fa:g_fa[13].u_fa ; fa          ; work         ;
+;          |fa:g_fa[14].u_fa|    ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[7].u_row|fa:g_fa[14].u_fa ; fa          ; work         ;
+;          |fa:g_fa[8].u_fa|     ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |alu8|mult8:u_mul|adder_n:g_row[7].u_row|fa:g_fa[8].u_fa  ; fa          ; work         ;
++--------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------+-------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 35    ;
+; Number of registers using Synchronous Clear  ; 21    ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; 6:1                ; 7 bits    ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; Yes        ; |alu8|y_q[9]~reg0          ;
+; 9:1                ; 7 bits    ; 42 LEs        ; 28 LEs               ; 14 LEs                 ; Yes        ; |alu8|y_q[1]~reg0          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+
+
++------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: adder_n:u_add ;
++----------------+-------+-----------------------------------+
+; Parameter Name ; Value ; Type                              ;
++----------------+-------+-----------------------------------+
+; N              ; 8     ; Signed Integer                    ;
++----------------+-------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: adder_n:u_sub ;
++----------------+-------+-----------------------------------+
+; Parameter Name ; Value ; Type                              ;
++----------------+-------+-----------------------------------+
+; N              ; 8     ; Signed Integer                    ;
++----------------+-------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[1].u_row ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; N              ; 16    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[2].u_row ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; N              ; 16    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[3].u_row ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; N              ; 16    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[4].u_row ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; N              ; 16    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[5].u_row ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; N              ; 16    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[6].u_row ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; N              ; 16    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mult8:u_mul|adder_n:g_row[7].u_row ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; N              ; 16    ; Signed Integer                                         ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[7].u_row"                                                    ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[6..0] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[15]   ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin     ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; ovf     ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[6].u_row"                                                      ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; b[15..14] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[5..0]   ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; ovf       ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[5].u_row"                                                      ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; b[15..13] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[4..0]   ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; ovf       ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[4].u_row"                                                      ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; b[15..12] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[3..0]   ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; ovf       ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[3].u_row"                                                      ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; b[15..11] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[2..0]   ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; ovf       ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[2].u_row"                                                      ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; b[15..10] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[1..0]   ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin       ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; ovf       ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "mult8:u_mul|adder_n:g_row[1].u_row"                                                     ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; a[15..8] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[15..9] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b[0]     ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cin      ; Input  ; Info     ; Stuck at GND                                                                        ;
+; cout     ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; ovf      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "adder_n:u_sub"                                                                      ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; cin  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; ovf  ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "adder_n:u_add"                                                                      ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; cin  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; ovf  ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 35                          ;
+;     SCLR              ; 21                          ;
+;     plain             ; 14                          ;
+; arriav_lcell_comb     ; 180                         ;
+;     extend            ; 7                           ;
+;         7 data inputs ; 7                           ;
+;     normal            ; 173                         ;
+;         2 data inputs ; 44                          ;
+;         3 data inputs ; 19                          ;
+;         4 data inputs ; 14                          ;
+;         5 data inputs ; 35                          ;
+;         6 data inputs ; 61                          ;
+; boundary_port         ; 37                          ;
+;                       ;                             ;
+; Max LUT depth         ; 11.00                       ;
+; Average LUT depth     ; 7.28                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+    Info: Copyright (C) 2018  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details.
+    Info: Processing started: Wed Dec 16 10:38:31 2026
+Info: Command: quartus_map alu8
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 14 of the 14 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/project/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/fa.sv
+    Info (12023): Found entity 1: fa File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/fa.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/project/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/adder_n.sv
+    Info (12023): Found entity 1: adder_n File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/adder_n.sv Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/project/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/mult8.sv
+    Info (12023): Found entity 1: mult8 File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/mult8.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/project/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/alu8.sv
+    Info (12023): Found entity 1: alu8 File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/alu8.sv Line: 9
+Info (12127): Elaborating entity "alu8" for the top level hierarchy
+Info (12128): Elaborating entity "adder_n" for hierarchy "adder_n:u_add" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/alu8.sv Line: 27
+Info (12128): Elaborating entity "fa" for hierarchy "adder_n:u_add|fa:g_fa[0].u_fa" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/adder_n.sv Line: 27
+Info (12128): Elaborating entity "mult8" for hierarchy "mult8:u_mul" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/alu8.sv Line: 29
+Info (12128): Elaborating entity "adder_n" for hierarchy "mult8:u_mul|adder_n:g_row[1].u_row" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab1_accum_mult/rtl/mult8.sv Line: 25
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 236 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 21 input pins
+    Info (21059): Implemented 16 output pins
+    Info (21061): Implemented 199 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 4903 megabytes
+    Info: Processing ended: Wed Dec 16 10:38:44 2026
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:25
+
+

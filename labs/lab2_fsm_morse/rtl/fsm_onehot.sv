@@ -23,7 +23,7 @@ module fsm_onehot (
   genvar i;
   generate
     for (i = 0; i < 9; i++) begin : g_ff
-      dff u_ff (.clk(clk), .d(d[i]), .q(y[i]));
+      dff_r u_ff (.clk(clk), .d(d[i]), .q(y[i]));
     end
   endgenerate
 

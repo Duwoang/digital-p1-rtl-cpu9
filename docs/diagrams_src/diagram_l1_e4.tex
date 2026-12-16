@@ -1,0 +1,43 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=2.3mm]}, font=\small]
+  \regblk{RI}{1.6,0.3}{\texttt{a\_q}\\[2pt]\texttt{b\_q}\\[2pt]\texttt{sel\_q}}{1.5cm}{3.4cm}
+  \draw[bus,->] (-0.8,1.3) node[left] {\texttt{a[7:0]}} -- ($(RI.west)+(0,1.0)$);
+  \draw[bus,->] (-0.8,0.3) node[left] {\texttt{b[7:0]}} -- ($(RI.west)+(0,0.0)$);
+  \draw[bus,->] (-0.8,-0.7) node[left] {\texttt{sel[2:0]}} -- ($(RI.west)+(0,-1.0)$);
+  \node[blk, minimum width=2.4cm, minimum height=0.95cm] (A) at (5.6,2.0) {add\\\scriptsize\texttt{adder\_n}, cin$=0$};
+  \node[blk, minimum width=2.4cm, minimum height=0.95cm] (S) at (5.6,0.3) {sub\\\scriptsize\texttt{adder\_n}, $\overline{b}$, cin$=1$};
+  \node[blk, minimum width=2.4cm, minimum height=0.95cm] (P) at (5.6,-1.4) {mul\\\scriptsize\texttt{mult8}};
+  % bus a_q (x=3.3), b_q (x=3.7)
+  \draw[bus] ($(RI.east)+(0,1.0)$) -- (3.3,1.3);
+  \draw[bus] (3.3,2.2) -- (3.3,-1.2);
+  \draw[bus] ($(RI.east)+(0,0.0)$) -- (3.7,0.3);
+  \draw[bus] (3.7,1.8) -- (3.7,-1.6);
+  \foreach \T in {A,S,P} {
+    \draw[bus,->] (3.3,0 |- \T.west) ++(0,0.2) -- ($(\T.west)+(0,0.2)$);
+    \draw[bus,->] (3.7,0 |- \T.west) ++(0,-0.2) -- ($(\T.west)+(0,-0.2)$);
+  }
+  \foreach \y in {1.3,0.5,-1.2} \node[dot] at (3.3,\y) {};
+  \foreach \y in {0.3,0.1,-1.6} \node[dot] at (3.7,\y) {};
+  \node[dot] at (3.3,2.2) {}; \node[dot] at (3.7,1.8) {};
+  % mux (vẽ tay)
+  \draw[line width=0.9pt, fill=orange!8] (8.0,2.6) -- (9.2,1.9) -- (9.2,-1.6) -- (8.0,-2.3) -- cycle;
+  \foreach \T/\c in {A/000,S/001,P/010} {
+    \draw[bus,->] (\T.east) -- (\T.east -| 8.0,0);
+    \node[font=\scriptsize, anchor=west] at ($(\T.east -| 8.0,0)+(0.05,0)$) {\c};
+  }
+  \draw[wire,->] (7.4,-1.8) node[left, font=\scriptsize] {$0$} -- (8.0,-1.8);
+  \node[font=\scriptsize, anchor=west] at (8.05,-1.8) {khác};
+  % sel_q đi vòng dưới
+  \draw[wire,->] ($(RI.east)+(0,-1.0)$) -- (2.9,-0.7) -- (2.9,-2.7) -- (8.95,-2.7) -- (8.95,-1.75);
+  \node[font=\scriptsize, anchor=north] at (5.6,-2.72) {\texttt{sel\_q}};
+  % y_q
+  \regblk{RY}{11.6,0.15}{\texttt{y\_q}}{1.4cm}{1.0cm}
+  \draw[bus,->] (9.2,0.15) -- (RY.west); \buswidth{10.25,0.15}{16}
+  \draw[bus,->] (RY.east) -- ++(1.2,0) node[right] {\texttt{y\_q[15:0]}};
+  % clk
+  \draw[wire] (-0.8,-3.5) node[left] {\texttt{clk}, \texttt{rst\_n}} -- (11.6,-3.5) -- (RY.south);
+  \draw[wire] (1.6,-3.5) -- (RI.south); \node[dot] at (1.6,-3.5) {};
+\end{tikzpicture}
+\end{document}

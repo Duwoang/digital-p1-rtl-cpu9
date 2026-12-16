@@ -1,0 +1,32 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=2.3mm]}, font=\small]
+  \regblk{RA}{3.0,1.3}{\phantom{en}\texttt{a\_q}}{1.5cm}{1.0cm}
+  \regblk{RB}{3.0,-1.3}{\phantom{en}\texttt{b\_q}}{1.5cm}{1.0cm}
+  \node[blk, minimum width=2.0cm, minimum height=2.0cm] (M) at (6.6,0) {\texttt{mult8}};
+  \regblk{RP}{10.0,0}{\texttt{p\_q}}{1.5cm}{1.0cm}
+  % d
+  \draw[bus] (-0.8,0) node[left] {\texttt{d[7:0]}} -- (1.0,0) coordinate (sp); \buswidth{-0.2,0}{8}
+  \node[dot] at (sp) {};
+  \draw[bus,->] (sp) |- ($(RA.west)+(0,0.2)$);
+  \draw[bus,->] (sp) |- ($(RB.west)+(0,0.2)$);
+  \draw[wire,->] (-0.8,1.05) node[left] {\texttt{ea}} -- ($(RA.west)+(0,-0.25)$); \node[font=\scriptsize, anchor=west] at ($(RA.west)+(0.02,-0.25)$) {en};
+  \draw[wire,->] (-0.8,-1.55) node[left] {\texttt{eb}} -- ($(RB.west)+(0,-0.25)$); \node[font=\scriptsize, anchor=west] at ($(RB.west)+(0.02,-0.25)$) {en};
+  % a_q, b_q -> mult8
+  \draw[bus,->] (RA.east) -- ++(0.7,0) coordinate (ta) |- ($(M.west)+(0,0.5)$);
+  \draw[bus,->] (RB.east) -- ++(0.7,0) coordinate (tb) |- ($(M.west)+(0,-0.5)$);
+  \node[dot] at (ta) {}; \node[dot] at (tb) {};
+  \draw[bus,->] (ta) -- ++(0,1.0) -- ++(8.9,0) node[right] {\texttt{a\_q[7:0]}};
+  \draw[bus,->] (tb) -- ++(0,-1.0) -- ++(8.9,0) node[right] {\texttt{b\_q[7:0]}};
+  % mult8 -> p_q
+  \draw[bus,->] (M.east) -- (RP.west); \buswidth{8.4,0}{16}
+  \draw[bus,->] (RP.east) -- ++(1.3,0) node[right] {\texttt{p\_q[15:0]}};
+  % clk
+  \draw[wire] (-0.8,-3.3) node[left] {\texttt{clk}, \texttt{rst\_n}} -- (10.0,-3.3) -- (RP.south);
+  \draw[wire] (3.0,-3.3) -- (RB.south);
+  \node[dot] at (3.0,-3.3) {};
+  \draw[wire] (2.0,-3.3) |- (3.0,0.45) -- (RA.south);
+  \node[dot] at (2.0,-3.3) {};
+\end{tikzpicture}
+\end{document}

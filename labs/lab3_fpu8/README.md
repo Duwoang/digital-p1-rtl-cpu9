@@ -6,7 +6,8 @@ Trạng thái: **PASS (sim).** Mọi kết quả PASS đều có log trong `resu
   - Định dạng 8 bit: `[7]` dấu S, `[6:4]` mũ E (bias 3), `[3:0]` phần lẻ F; giá trị = (−1)^S × 1.F × 2^(E−3). Input là số đã chuẩn hóa.
   - Vào: `a[7:0]`, `b[7:0]`, `s` (0 = cộng, 1 = trừ `a − b`). Ra: `result[7:0]` (đã chuẩn hóa), `z` (kết quả bằng 0), `ov` (tràn trên).
   - Mạch tổ hợp, các khối theo đề: so sánh độ lớn → độ lệch mũ → dịch phải định trị nhỏ → cộng/trừ định trị → chuẩn hóa → dấu → phát hiện 0.
-- **Nguồn:** đề Lab 3 và Pre-Lab 3. RTL tự thiết kế và viết theo sơ đồ khối datapath của đề.
+- **Nguồn:** đề Lab 3 và Pre-Lab 3. Tự làm: thiết kế và viết RTL theo các bước datapath của đề, chọn chính sách bit-level (GUARD, tràn dưới, mã số 0), chạy mô phỏng, phá thử.
+- **Hỗ trợ AI:** viết testbench `tb/tb_fpu8.sv` và bảng vector trong `docs/spec_fpu8.md`; vẽ sơ đồ (`docs/diagram_fpu8.png`) script vẽ waveform (`scripts/vcd2png.py`) và script chạy Quartus (`scripts/quartus_map_all.ps1`).
 - **Chạy** (WSL, từ gốc repo): `make sim D=labs/lab3_fpu8 T=tb_fpu8`; thêm `WAVE=1` để xuất `wave.vcd`. Lint: `make lint D=labs/lab3_fpu8`.
 
 ## Cấu trúc file
@@ -45,11 +46,27 @@ module fpu8_addsub (
 |---|---|---|---|
 | Vector tính tay T01–T08 | `tb_fpu8` | PASS (8/8 vector) | `results/labs_lab3_fpu8__tb_fpu8.log` |
 | Vét cạn 131 072 tổ hợp | `tb_fpu8` | PASS (`ok=97192 zero=512 ov=30720 uf=2648 mismatch=0`) | như trên |
-| Lint | `make lint D=labs/lab3_fpu8` | PASS (0 cảnh báo với `-Wall`) | lệnh ở cột trước |
+| Lint | `make lint D=labs/lab3_fpu8` | PASS (`-Wall`, 0 cảnh báo) | `results/labs_lab3_fpu8__lint.log` |
 | Kiểm tra testbench bắt được lỗi (cố ý phá RTL) | `tb_fpu8` | DONE (trên bản sao tạm): (1) bỏ dịch trái chuẩn hóa ở `fpu8_normalize.sv` → 22 dòng FAIL (`T08_sub_8_1.0625_guard` ra `5e` thay vì `5c` + 20 ca `T09`); (2) ép `ov = 1'b0` ở `fpu8_addsub.sv` → 22 dòng FAIL (`T06_add_15.5_15.5_ov` `ov=0` thay vì `1` + 20 ca `T09`) | — |
 | Waveform | | DONE (`T01..T08` trên `docs/wave_fpu8.png`) | `docs/wave_fpu8.png` |
-| RTL Viewer (Quartus) | | NOT RUN | |
+| Tổng hợp Quartus 18.1 (Analysis & Synthesis, Cyclone V `5CSEMA5F31C6`) | | PASS, 0 lỗi: 0 thanh ghi, 65 ALUT, 27 chân; không có cảnh báo latch, xác nhận mạch thuần tổ hợp | `results/quartus/lab3_fpu8__fpu8_addsub.map.summary` |
+| RTL Viewer (Quartus) | | NOT RUN (chưa chụp ảnh netlist) | |
 | Nạp FPGA, quan sát LED | | NOT RUN (không có board) | |
+
+## Waveform
+
+`docs/wave_fpu8.png`: vẽ từ VCD (`make sim ... WAVE=1`) bằng `scripts/vcd2png.py`, tạo lại bằng `bash scripts/make_waves.sh`. Mỗi vector T01–T08 giữ 1 ns, đã đối chiếu với bảng vector tính tay trong `docs/spec_fpu8.md`.
+
+| Thời điểm | Test | `result` | Cờ |
+|---|---|---|---|
+| 0–1 ns | T01: 1 + 1 | `01000000` (2.0) | |
+| 1–2 ns | T02: 1 − 1 | `00000000` | `z = 1` |
+| 2–3 ns | T03: 0.75 + (−0.75) | `00000000` | `z = 1` |
+| 3–4 ns | T04: −3.375 + 0.75 | `11000101` (−2.625) | |
+| 4–5 ns | T05: 0.75 − (−0.75) | `00111000` (1.5) | |
+| 5–6 ns | T06: 15.5 + 15.5 | `00000000` (không đảm bảo) | `ov = 1` |
+| 6–7 ns | T07: 8 + 1.0625 | `01100010` (9.0, đã cắt) | |
+| 7–8 ns | T08: 8 − 1.0625 | `01011100` (7.0, GUARD = 0) | |
 
 ## ASSUMPTION / OPEN QUESTION
 

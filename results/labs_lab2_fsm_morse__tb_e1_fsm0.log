@@ -30,4 +30,4 @@ INFO random: 20000 chu ky, z=1 trong 7950 chu ky
 PASS T09a_random_all_9_states_visited
 PASS T09b_random_z_asserted
 ALL PASS
-- labs/lab2_fsm_morse/tb/tb_e1_fsm0.sv:144: Verilog $finish
+- common/fsm9_tb_body.svh:151: Verilog $finish

@@ -12,7 +12,7 @@
   % ===== khối 1: fp8_compare =====
   \node[blk, minimum width=10.2cm, minimum height=1.5cm, anchor=north west] (cmp) at (-2.0,0) {};
   \node[align=center] at ($(cmp.center)+(0,0.1)$) {So sánh độ lớn, hoán đổi\\[1pt] $d = E_l - E_n$};
-  \node[mod, anchor=south east] at (cmp.south east) {fp8\_compare};
+  \node[mod, anchor=south east] at (cmp.south east) {fpu8\_compare};
 
 
   \draw[bus,->] (1.0,1.0) node[above] {\texttt{a[7:0]}} -- (1.0,0); \vbuswidth{1.0,0.55}{8}
@@ -22,9 +22,9 @@
   \def\yb{-1.5}
   % ===== khối 4: dịch phải =====
   \node[blk, minimum width=2.0cm, minimum height=0.9cm] (sh) at (\xMn,-3.1) {$M_n \gg d$};
-  \node[mod, anchor=west] at (sh.east) {fp8\_align};
-  \draw[bus,->] (\xMn,\yb) -- (sh.north) node[pos=0.35, left, sl] {$M_n$}; \vbuswidth{\xMn,-2.3}{5}
-  \draw[bus,->] (\xD,\yb) |- (sh.west) node[pos=0.25, left, sl] {$d$}; \vbuswidth{\xD,-2.45}{3}
+  
+  \draw[bus,->] (\xMn,\yb) -- (sh.north) node[pos=0.25, left, sl] {$M_n$}; \vbuswidth{\xMn,-2.0}{5}
+  \draw[bus,->] (\xD,\yb) |- (sh.west) node[pos=0.08, left, sl] {$d$}; \vbuswidth{\xD,-1.95}{3}
 
   % ===== cùng dấu? =====
   \node[draw, line width=0.9pt, fill=blue!4, circle, inner sep=0.5pt, minimum size=0.7cm, font=\scriptsize] (xn) at (-0.95,-3.1) {$=$};
@@ -37,7 +37,10 @@
 
   % ===== khối 5: cộng / trừ =====
   \node[blk, minimum width=3.6cm, minimum height=1.0cm] (add) at (5.1,-5.0) {$M_l \pm M_{al}$};
-  \node[mod, anchor=west] at (add.east) {fp8\_mant\_addsub};
+  \begin{scope}[on background layer]
+    \node[draw=black!45, dashed, line width=0.7pt, rounded corners=3pt, inner xsep=10pt, inner ysep=5pt, fit=(xn)(sh)(add)] (gal) {};
+  \end{scope}
+  \node[mod, anchor=west] at (gal.east) {fpu8\_align\_addsub};
   \draw[bus,->] (sh.south) -- (\xMn,-4.5) node[pos=0.5, left, sl] {$M_{al}$};
   \draw[bus,->] (\xMl,\yb) -- (\xMl,-4.5) node[pos=0.1, right, sl] {$M_l$}; \vbuswidth{\xMl,-3.0}{5}
   \draw[wire,->] (xn.south) |- (add.west) node[pos=0.9, above, sl] {op};
@@ -45,8 +48,8 @@
   % ===== khối 6: chuẩn hóa =====
   \node[blk, minimum width=8.2cm, minimum height=1.0cm, anchor=north west] (nrm) at (0.1,-6.3) {};
   \node[align=center] at (nrm.center) {Chuẩn hóa};
-  \node[mod, anchor=north east] at (nrm.south east) {fp8\_normalize};
-  \draw[bus,->] (add.south) -- (add.south |- nrm.north) node[pos=0.35, left, sl] {sum}; \vbuswidth{5.1,-6.0}{6}
+  \node[mod, anchor=north east] at (nrm.south east) {fpu8\_normalize};
+  \draw[bus,->] (add.south) -- (add.south |- nrm.north) node[pos=0.5, left, sl] {sum}; \vbuswidth{5.1,-6.0}{6}
   \draw[bus,->] (\xEl,\yb) -- (\xEl,-6.3) node[pos=0.06, right, sl] {$E_l$}; \vbuswidth{\xEl,-3.9}{3}
 
   % ===== khối 7–8: dấu, cờ, ghép =====

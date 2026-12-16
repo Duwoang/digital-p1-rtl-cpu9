@@ -16,3 +16,7 @@
 % vạch độ rộng bus: \buswidth{tọa độ}{n}
 \newcommand{\buswidth}[2]{\draw[line width=0.7pt] ($(#1)+(-0.09,-0.14)$) -- ($(#1)+(0.09,0.14)$); \node[font=\scriptsize, anchor=south] at ($(#1)+(0,0.12)$) {#2};}
 \newcommand{\vbuswidth}[2]{\draw[line width=0.7pt] ($(#1)+(-0.14,-0.09)$) -- ($(#1)+(0.14,0.09)$); \node[font=\scriptsize, anchor=west] at ($(#1)+(0.12,0)$) {#2};}
+% thanh ghi: \regblk{name}{pos}{nhãn}{rộng}{cao}
+\newcommand{\regblk}[5]{%
+  \node[draw, line width=0.9pt, fill=green!5, minimum width=#4, minimum height=#5, align=center, font=\small] (#1) at (#2) {#3};
+  \draw[line width=0.8pt] ($(#1.south)+(-0.16,0)$) -- ($(#1.south)+(0,0.22)$) -- ($(#1.south)+(0.16,0)$);}

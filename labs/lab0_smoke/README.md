@@ -19,7 +19,7 @@ Mục đích: xác nhận Verilator + make (WSL2), `common/check.svh` và `scrip
 | T03 | `en=0` → giữ 3 | PASS |
 | T04 | 3 + 13 xung → tràn về 0 | PASS |
 | T05a/b | đếm đến 5, hạ `rst_n` khi `en=1` → 0 | PASS |
-| Lint | `make lint D=labs/lab0_smoke` | NOT RUN |
+| Lint | `make lint D=labs/lab0_smoke` | PASS (`-Wall`, 0 cảnh báo; `results/labs_lab0_smoke__lint.log`) |
 
 Bằng chứng: `results/labs_lab0_smoke__tb_counter4.log`
 

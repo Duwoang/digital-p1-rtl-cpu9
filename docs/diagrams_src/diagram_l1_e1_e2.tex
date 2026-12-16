@@ -1,0 +1,43 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{circuitikz}[>={Stealth[length=2.3mm]}, font=\small]
+  % XOR 8 bit
+  \node[xor port] (X) at (2.6,0.3) {};
+  \node[font=\scriptsize, anchor=south] at ($(X.north)+(0,0.02)$) {$\times 8$};
+  \draw[bus] (-1.4,0.55) node[left] {\texttt{a[7:0]}} -- coordinate[pos=0.35] (ma) (X.in 1);
+  \buswidth{-1.0,0.55}{8}
+  \draw[wire] (-1.4,-1.4) node[left] {\texttt{add\_sub}} -- (0.9,-1.4) coordinate (as);
+  \node[dot] at (as) {};
+  \draw[wire] (as) |- (X.in 2);
+  % adder
+  \node[blk, minimum width=2.0cm, minimum height=2.2cm] (ADD) at (5.6,0.0) {\texttt{adder\_n}\\\scriptsize N $=8$};
+  \draw[bus,->] (X.out) -- ($(ADD.west)+(0,0.3)$) node[pos=0.5, above, font=\scriptsize] {b};
+  \draw[wire,->] (as) -| (ADD.south);
+  \node[font=\scriptsize, anchor=west] at ($(ADD.south)+(0.05,-0.15)$) {cin};
+  % thanh ghi kết quả
+  \regblk{R}{9.6,0.0}{\texttt{s\_q}\\\texttt{c\_q}\\\texttt{v\_q}}{1.6cm}{2.2cm}
+  \draw[bus,->] ($(ADD.east)+(0,0.55)$) -- ($(R.west)+(0,0.55)$) node[pos=0.5, above, font=\scriptsize] {sum};
+  \buswidth{8.2,0.55}{8}
+  \draw[wire,->] ($(ADD.east)+(0,0)$) -- ($(R.west)+(0,0)$) node[pos=0.5, above, font=\scriptsize] {cout};
+  \draw[wire,->] ($(ADD.east)+(0,-0.55)$) -- ($(R.west)+(0,-0.55)$) node[pos=0.5, above, font=\scriptsize] {ovf};
+  % ra
+  \draw[bus,->] ($(R.east)+(0,0.55)$) -- ++(1.6,0) node[right] {\texttt{s\_q[7:0]}};
+  \draw[wire,->] ($(R.east)+(0,0)$) -- ++(1.6,0) node[right] {\texttt{c\_q}};
+  \draw[wire,->] ($(R.east)+(0,-0.55)$) -- ++(1.6,0) node[right] {\texttt{v\_q}};
+  % hồi tiếp s_q -> a của adder
+  \draw[bus,->] ($(R.east)+(0.6,0.55)$) |- (8.0,2.1) -| (4.1,0.75) -- ($(ADD.west)+(0,0.75)$);
+  \node[dot] at ($(R.east)+(0.6,0.55)$) {};
+  \node[font=\scriptsize, anchor=south] at (6.0,2.1) {a $=$ \texttt{s\_q}};
+  % a_q
+  \regblk{RA}{9.6,3.4}{\texttt{a\_q}}{1.6cm}{0.9cm}
+  \node[dot] at (ma) {};
+  \draw[bus,->] (ma) |- (RA.west);
+  \draw[bus,->] (RA.east) -- ++(1.6,0) node[right] {\texttt{a\_q[7:0]}};
+  % clk, rst_n
+  \draw[wire] (-1.4,-2.3) node[left] {\texttt{clk}, \texttt{rst\_n}} -- (9.6,-2.3) -- (R.south);
+  \draw[wire] (8.5,-2.3) |- (9.6,2.65) -- (RA.south);
+  
+  \node[dot] at (8.5,-2.3) {};
+\end{circuitikz}
+\end{document}
