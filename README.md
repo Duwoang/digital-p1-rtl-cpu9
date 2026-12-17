@@ -61,3 +61,4 @@ bash scripts/mutation_check_cpu.sh                         # fault-injection che
 
 - F. Vahid, *Digital Design* (chapters 3–5): FSM, datapath components, RTL design.
 - Course Pre-Labs and Labs 1–6 (HCMUT); handouts are not redistributed here. Parts derived from lab templates are marked in each lab's README.
+- Labs 4–6 follow the course adaptation of the Intel FPGA University Program processor exercises (simple processor → enhanced processor). Code given in the handouts (`regn`, `dec3to8`, the ROM template) is marked as such in the source comments; everything else was written for this repository.
