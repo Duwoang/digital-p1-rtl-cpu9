@@ -1,4 +1,4 @@
-// fpu9_align_addsub — căn chỉnh định trị nhỏ (GUARD = 0) và cộng/trừ độ lớn 5 bit.
+// fpu9_align_addsub: aligns the smaller mantissa (GUARD = 0) and adds/subtracts the 5-bit magnitudes.
 module fpu9_align_addsub (
   input  logic       sb,
   input  logic [4:0] mb,

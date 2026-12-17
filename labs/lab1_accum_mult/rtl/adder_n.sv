@@ -1,10 +1,10 @@
-// adder_n — ripple-carry adder N bit từ N full adder.
-// ovf (signed 2's complement) = carry vào MSB XOR carry ra khỏi MSB (cách "so sánh carry" trong Lab 1).
-// Phép trừ A-B: nối b = ~B và cin = 1. Khi đó cout = 1 nghĩa là KHÔNG mượn (A >= B, unsigned).
+// adder_n: N-bit ripple-carry adder built from N full adders.
+// ovf (signed two's complement) = carry into the MSB XOR carry out of the MSB (the "carry comparison" method of Lab 1).
+// Subtraction A-B: connect b = ~B and cin = 1. Then cout = 1 means NO borrow (A >= B, unsigned).
 //
-// Lint: Verilator coi vector carry `c` là một biến duy nhất nên báo UNOPTFLAT giả (không có vòng thật)
-// -> dùng split_var. Khi dùng trong mult8, hàng đầu có phần cao luôn bằng 0 nên báo UNUSEDSIGNAL/UNDRIVEN
-// (không ảnh hưởng chức năng) -> tắt hai cảnh báo này cho riêng module này.
+// Lint: Verilator treats the carry vector `c` as a single variable and reports a false UNOPTFLAT (no real loop)
+// -> split_var is used. Inside mult8 the first row's upper part is always 0, which triggers UNUSEDSIGNAL/UNDRIVEN
+// (no functional effect) -> these two warnings are disabled for this module only.
 
 // verilator lint_off UNUSEDSIGNAL
 // verilator lint_off UNDRIVEN

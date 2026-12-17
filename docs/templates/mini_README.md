@@ -1,8 +1,8 @@
 # {{TITLE}}
 
-- **Spec (5 dòng):** input / output / clock / reset / hành vi biên
-- **Nguồn:** (Vahid ch./slide, Pre-Lab/Lab số, trang) — tự thiết kế hay theo mẫu? Ghi rõ phần nào là của mình.
-- **Sơ đồ:** docs/... (ảnh FSM / block diagram vẽ tay)
-- **Chạy:** `make sim D={{DIR}} T=<tên_tb>`
-- **Kết quả:** link log trong `results/` (để trống nếu chưa chạy — không ghi PASS khi chưa có log)
-- **Giới hạn / chưa làm:**
+- **Spec (5 lines):** inputs / outputs / clock / reset / boundary behavior
+- **Source:** (Vahid chapter/slide, Pre-Lab/Lab number, page). Own design or from a template? State which parts are yours.
+- **Diagrams:** docs/... (FSM / block diagram)
+- **Run:** `make sim D={{DIR}} T=<tb_name>`
+- **Result:** link to the log in `results/` (leave empty until it has been run; never write PASS without a log)
+- **Limits / not done:**

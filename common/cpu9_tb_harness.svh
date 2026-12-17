@@ -1,18 +1,18 @@
-// cpu9_tb_harness.svh — phần dùng chung của tb_v2_proc (Lab 5) và tb_v3_proc (Lab 6).
-// `include TRONG thân module TB, sau `int errors = 0;` và sau `import cpu9_isa::*;`.
+// cpu9_tb_harness.svh: shared part of tb_v2_proc (Lab 5) and tb_v3_proc (Lab 6).
+// `include it INSIDE the TB module body, after `int errors = 0;` and after `import cpu9_isa::*;`.
 //
-// Mô hình timing bộ nhớ (khớp ram128x9 đồng bộ):
-//   - Nếu ADDRin bật ở chu kỳ k-1, thanh ghi ADDR mang giá trị mới từ chu kỳ k;
-//     cạnh lên kết thúc chu kỳ k chốt `addr_q <= ADDR` vào RAM → `DIN = mem[addr_q]`
-//     ổn định trong chu kỳ k+1 để CPU chốt ở cạnh lên kết thúc k+1 (T2: IRin, T5: mvi/ld).
-//   - Khi `W === 1'b1`, cạnh lên ghi `mem[ADDR] <= DOUT`.
-//   - Địa chỉ `HALT_ADDR = 9'h1FF` dùng làm điểm kết thúc chương trình (`run_prog`).
-//     Mọi lần ghi ngoài `[wr_lo..wr_hi]` và khác `HALT_ADDR` bị báo FAIL (`unexpected_write`).
+// Memory timing model (matches the synchronous ram128x9):
+//   - If ADDRin is asserted in cycle k-1, the ADDR register holds the new value from cycle k;
+//     the rising edge ending cycle k latches `addr_q <= ADDR` into the RAM → `DIN = mem[addr_q]`
+//     is stable in cycle k+1, so the CPU latches it at the rising edge ending k+1 (T2: IRin, T5: mvi/ld).
+//   - When `W === 1'b1`, the rising edge writes `mem[ADDR] <= DOUT`.
+//   - Address `HALT_ADDR = 9'h1FF` marks the end of a program (`run_prog`).
+//     Any write outside `[wr_lo..wr_hi]` and other than `HALT_ADDR` is reported as FAIL (`unexpected_write`).
 //
-// Bảng latency (chu kỳ, tính từ T0 tới cạnh kết thúc step cuối):
-//   LAT_FETCH = 3 (T0..T2: ADDRin, chờ RAM, IRin)
-//   LAT_SHORT = 1 (T3: mv, mvnz, opcode 111 NOP ở V2) -> tổng 4 chu kỳ
-//   LAT_LONG  = 3 (T3..T5: mvi, add, sub, ld, st, addf ở V3) -> tổng 6 chu kỳ
+// Latency table (cycles, from T0 to the edge ending the last step):
+//   LAT_FETCH = 3 (T0..T2: ADDRin, wait for RAM, IRin)
+//   LAT_SHORT = 1 (T3: mv, mvnz, opcode 111 NOP in V2) -> 4 cycles in total
+//   LAT_LONG  = 3 (T3..T5: mvi, add, sub, ld, st, addf in V3) -> 6 cycles in total
 
   logic       Clock  = 1'b0;
   logic       Resetn = 1'b0;
@@ -34,7 +34,7 @@
   int         wr_lo, wr_hi, bad_writes, n_writes;
   int         last_cycles, clean_cycles;
 
-  // Thống kê phủ lệnh từ ISS (nhóm coverage)
+  // Instruction coverage counters from the ISS (coverage group)
   int cov_op [8];
   int cov_rx_r7 = 0, cov_rx_eq_ry = 0, cov_mvnz_taken = 0, cov_mvnz_not = 0;
 
@@ -45,7 +45,7 @@
       end else if (int'(ADDR) < wr_lo || int'(ADDR) > wr_hi) begin
         bad_writes++;
         if (bad_writes <= 5)
-          $display("FAIL unexpected_write addr=%h data=%h (cho phép %h..%h) @%0t", ADDR, DOUT, wr_lo, wr_hi, $time);
+          $display("FAIL unexpected_write addr=%h data=%h (allowed %h..%h) @%0t", ADDR, DOUT, wr_lo, wr_hi, $time);
       end
       mem[ADDR] <= DOUT;
     end
@@ -54,7 +54,7 @@
 
   assign DIN = mem[addr_q];
 
-  // ---------------- assembler nhỏ ----------------
+  // ---------------- small assembler ----------------
   int ap;
 
   task automatic asm_clear();
@@ -78,8 +78,8 @@
     I(OP_ST, r, r);
   endtask
 
-  // ---------------- ISS độc lập cho V2/V3 ----------------
-  // Mô phỏng từng lệnh trên bản sao bộ nhớ init_mem, đối chiếu toàn bộ 512 từ + tổng số chu kỳ.
+  // ---------------- independent ISS for V2/V3 ----------------
+  // Executes each instruction on a copy of init_mem and compares all 512 words + the total cycle count.
   task automatic iss_check(input string name, input int dut_cycles, input bit has_fpu = 1'b0);
     logic [8:0] imem [0:511];
     logic [8:0] ir_r [0:7];
@@ -145,7 +145,7 @@
           end
           iss_cyc += LAT_SHORT;
         end
-        default: begin // OP_ADDF ở V3 / op 111 NOP ở V2
+        default: begin // OP_ADDF in V3 / op 111 NOP in V2
 `ifdef HAS_FPU9
           if (has_fpu) begin
             void'(fpu9_cpu_result(ir_r[rx], ir_r[ry], f_res));
@@ -165,7 +165,7 @@
     end
 
     `CHECK({name, "_iss_halted"}, 1'b1, iss_halt)
-    // run_prog dừng ở negedge trong T5 (1 chu kỳ trước cạnh lên kết thúc st HALT)
+    // run_prog stops at the negedge inside T5 (1 cycle before the rising edge that ends the HALT st)
     `CHECK({name, "_iss_cycles"}, (iss_cyc - 1), dut_cycles)
     mism = 0;
     for (int i = 0; i < 512; i++) begin
@@ -189,7 +189,7 @@
                cov_op[6], cov_mvnz_taken, cov_mvnz_not, cov_op[7], cov_rx_r7, cov_rx_eq_ry);
   endtask
 
-  // ---------------- chạy một chương trình ----------------
+  // ---------------- run one program ----------------
   task automatic run_prog(input string name, input logic [8:0] lo, input logic [8:0] hi,
                           input int max_cycles = 5000, input int idle_cycles = 0, input int reset_at = 0);
     int c;
@@ -231,7 +231,7 @@
     last_cycles = c;
     `CHECK({name, "_reached_halt"}, 1'b1, halted)
     `CHECK({name, "_no_unexpected_write"}, 0, bad_writes)
-    $display("INFO %s: %0d chu kỳ tới HALT, %0d lần ghi", name, c, n_writes);
+    $display("INFO %s: %0d cycles to HALT, %0d writes", name, c, n_writes);
     Run = 1'b0;
   endtask
 
@@ -239,10 +239,10 @@
     `CHECK(name, exp, mem[a])
   endtask
 
-  // ---------------- các chương trình V2 ----------------
-  // Tính tay cho prog_v1_regress:
+  // ---------------- V2 programs ----------------
+  // Hand calculation for prog_v1_regress:
   //   R0 = 5; R1 = 3 - 5 = -2 = 9'h1FE; R2 = 5 + 3 = 8;
-  //   R3 = 0x1FF + 1 = 9'h000 (tràn 9 bit); R4 = 1; R5 = a_mv57 + 1 (PC kế tiếp).
+  //   R3 = 0x1FF + 1 = 9'h000 (9-bit overflow); R4 = 1; R5 = a_mv57 + 1 (next PC).
   task automatic prog_v1_regress(input string tag, input int reset_at = 0, input int idle_cycles = 0, input bit has_fpu = 1'b0);
     int a_mv57;
     asm_clear();
@@ -274,7 +274,7 @@
     iss_check({tag, "_v1_regress"}, last_cycles, has_fpu);
   endtask
 
-  // Tính tay cho prog_ldst: mem[040]=0AB -> R4=0AB; mem[041]=155 -> R5=155; mem[050]=0F0 -> R6=0F0 (Rx==Ry).
+  // Hand calculation for prog_ldst: mem[040]=0AB -> R4=0AB; mem[041]=155 -> R5=155; mem[050]=0F0 -> R6=0F0 (Rx==Ry).
   task automatic prog_ldst(input string tag, input bit has_fpu = 1'b0);
     asm_clear();
     mem[9'h050] = 9'h0F0;
@@ -302,8 +302,8 @@
     iss_check({tag, "_ldst"}, last_cycles, has_fpu);
   endtask
 
-  // Tính tay cho prog_mvnz: lặp 5 lần (R0=5); ở vòng cuối R2=0 -> G=0 nên mvnz R3,R1 giữ 077;
-  // sau đó add R2,R1 làm G=1 != 0 nên mvnz R4,R1 chép 001.
+  // Hand calculation for prog_mvnz: 5 iterations (R0=5); in the last one R2=0 -> G=0, so mvnz R3,R1 keeps 077;
+  // then add R2,R1 makes G=1 != 0, so mvnz R4,R1 copies 001.
   task automatic prog_mvnz(input string tag, input bit has_fpu = 1'b0);
     asm_clear();
     MVI(0, 0);
@@ -329,7 +329,7 @@
     iss_check({tag, "_mvnz"}, last_cycles, has_fpu);
   endtask
 
-  // Tính tay cho prog_jump: mvi R7,#l1 nhảy qua bẫy 1EE; mv R7,R2 nhảy qua bẫy 1DD -> R0=011, R1=022, R3=033.
+  // Hand calculation for prog_jump: mvi R7,#l1 jumps over trap 1EE; mv R7,R2 jumps over trap 1DD -> R0=011, R1=022, R3=033.
   task automatic prog_jump(input string tag, input bit has_fpu = 1'b0);
     int p1, p2, l1, l2;
     asm_clear();
@@ -356,7 +356,7 @@
     iss_check({tag, "_jump"}, last_cycles, has_fpu);
   endtask
 
-  // Địa chỉ biên: ld từ 000, st/ld tại 1FE; ở V2 kiểm thêm opcode 111 là NOP
+  // Boundary addresses: ld from 000, st/ld at 1FE; in V2 also checks that opcode 111 is a NOP
   task automatic prog_boundary(input string tag, input bit has_fpu = 1'b0);
     logic [8:0] word0;
     asm_clear();
@@ -364,9 +364,9 @@
     MVI(1, 9'h1FE);
     MVI(2, 9'h15A);
     I(OP_ST, 2, 1);           // mem[1FE] = 15A
-    I(OP_LD, 3, 0);           // R3 = mem[000] (mã lệnh mvi R0,#0)
+    I(OP_LD, 3, 0);           // R3 = mem[000] (the opcode word of mvi R0,#0)
     I(OP_LD, 4, 1);           // R4 = mem[1FE] = 15A
-    if (!has_fpu) I(OP_ADDF, 4, 0);  // ở V2: opcode 111 phải là NOP (R4 giữ 15A)
+    if (!has_fpu) I(OP_ADDF, 4, 0);  // in V2: opcode 111 must be a NOP (R4 keeps 15A)
     MVI(6, 9'h100);  I(OP_ST, 3, 6);
     MVI(6, 9'h101);  I(OP_ST, 4, 6);
     HALT(6);

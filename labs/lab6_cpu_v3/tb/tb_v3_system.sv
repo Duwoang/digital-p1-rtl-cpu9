@@ -1,9 +1,9 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Lab 6: kiểm top_sys (chép từ Lab 5) với proc V3, chạy mem/addf_demo.hex:
-// R0 = 1.0, mỗi vòng R0 <- R0 +f 0.75 rồi xuất ra LEDR.
-// Kỳ vọng (tính tay): 1.75 = 07C, 2.5 = 084, 3.25 = 08A, 4.0 = 090, 4.75 = 093, 5.5 = 096.
+// Lab 6: checks top_sys (copied from Lab 5) with proc V3, running mem/addf_demo.hex:
+// R0 = 1.0; each loop R0 <- R0 +f 0.75, then output to LEDR.
+// Expected (hand-calculated): 1.75 = 07C, 2.5 = 084, 3.25 = 08A, 4.0 = 090, 4.75 = 093, 5.5 = 096.
 module tb_v3_system;
   parameter string INIT_FILE = "labs/lab6_cpu_v3/mem/addf_demo.hex";
 

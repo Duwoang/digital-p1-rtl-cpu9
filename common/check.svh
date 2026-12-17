@@ -1,10 +1,10 @@
-// check.svh — macro kiểm tra dùng chung cho mọi testbench (P1 → P5, M1).
-// Quy ước đầu ra (scripts/regress.sh và M1 sau này dựa vào đây):
-//   mỗi phép kiểm  -> "PASS <tên>"  hoặc  "FAIL <tên> exp=.. got=.. @<time>"
-//   kết thúc TB    -> "ALL PASS" (rồi $finish)  hoặc  $fatal(1, "<n> FAIL")
-// Yêu cầu: TB khai báo `int errors = 0;` ở scope module và gọi `TB_DONE` ở cuối.
-// Lưu ý: CHECK dùng được như một câu lệnh độc lập; đừng đặt ngay sau `if (...)` không có begin/end.
-// Dùng === để X/Z bị coi là sai (tránh false pass).
+// check.svh: shared check macros for every testbench (P1 → P5, M1).
+// Output convention (scripts/regress.sh, and later M1, rely on it):
+//   each check     -> "PASS <name>"  or  "FAIL <name> exp=.. got=.. @<time>"
+//   end of the TB  -> "ALL PASS" (then $finish)  or  $fatal(1, "<n> FAIL")
+// Requirement: the TB declares `int errors = 0;` at module scope and calls `TB_DONE` at the end.
+// Note: CHECK is a standalone statement; do not put it right after an `if (...)` without begin/end.
+// Uses === so that X/Z count as a mismatch (avoids false passes).
 `ifndef CHECK_SVH
 `define CHECK_SVH
 

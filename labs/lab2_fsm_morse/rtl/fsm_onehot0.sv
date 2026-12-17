@@ -1,17 +1,17 @@
-// Exp1 bước 5, Table 2: one-hot sửa đổi, reset về TOÀN 0 (A = 000000000).
-// y0 = 1 ở mọi trạng thái khác A ("đã rời A"), nên A nhận ra bằng ~y0.
-// So với Table 1 chỉ đổi 3 phương trình: y0+, y1+, y5+ (xem docs/equations.md).
+// Exp1 step 5, Table 2: modified one-hot, reset to ALL ZEROS (A = 000000000).
+// y0 = 1 in every state other than A ("has left A"), so A is detected as ~y0.
+// Compared with Table 1, only 3 equations change: y0+, y1+, y5+ (see docs/equations.md).
 
 module fsm_onehot0 (
   input  logic       clk,
-  input  logic       resetn,   // reset ĐỒNG BỘ, tích cực thấp (SW0 trên board)
-  input  logic       w,        // dữ liệu vào (SW1)
-  output logic [8:0] y,        // trạng thái hiện tại theo Table 2
+  input  logic       resetn,   // SYNCHRONOUS active-low reset (SW0 on the board)
+  input  logic       w,        // data input (SW1)
+  output logic [8:0] y,        // current state, Table 2 encoding
   output logic       z         // LEDR9
 );
-  logic [8:0] d;               // đầu vào D của từng flip-flop = trạng thái kế tiếp
+  logic [8:0] d;               // D input of each flip-flop = next state
 
-  assign d[0] = resetn;                                              // mọi trạng thái kế tiếp (trừ reset) có y0 = 1
+  assign d[0] = resetn;                                              // every next state (except reset) has y0 = 1
   assign d[1] = resetn & ~w & (~y[0] | y[5] | y[6] | y[7] | y[8]);   
   assign d[2] = resetn & ~w & y[1];                                  
   assign d[3] = resetn & ~w & y[2];                                  

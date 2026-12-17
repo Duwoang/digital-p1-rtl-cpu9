@@ -21,15 +21,15 @@
   \foreach \y in {1.3,0.5,-1.2} \node[dot] at (3.3,\y) {};
   \foreach \y in {0.3,0.1,-1.6} \node[dot] at (3.7,\y) {};
   \node[dot] at (3.3,2.2) {}; \node[dot] at (3.7,1.8) {};
-  % mux (vẽ tay)
+  % mux (drawn by hand)
   \draw[line width=0.9pt, fill=orange!8] (8.0,2.6) -- (9.2,1.9) -- (9.2,-1.6) -- (8.0,-2.3) -- cycle;
   \foreach \T/\c in {A/000,S/001,P/010} {
     \draw[bus,->] (\T.east) -- (\T.east -| 8.0,0);
     \node[font=\scriptsize, anchor=west] at ($(\T.east -| 8.0,0)+(0.05,0)$) {\c};
   }
   \draw[wire,->] (7.4,-1.8) node[left, font=\scriptsize] {$0$} -- (8.0,-1.8);
-  \node[font=\scriptsize, anchor=west] at (8.05,-1.8) {khác};
-  % sel_q đi vòng dưới
+  \node[font=\scriptsize, anchor=west] at (8.05,-1.8) {other};
+  % sel_q routed underneath
   \draw[wire,->] ($(RI.east)+(0,-1.0)$) -- (2.9,-0.7) -- (2.9,-2.7) -- (8.95,-2.7) -- (8.95,-1.75);
   \node[font=\scriptsize, anchor=north] at (5.6,-2.72) {\texttt{sel\_q}};
   % y_q

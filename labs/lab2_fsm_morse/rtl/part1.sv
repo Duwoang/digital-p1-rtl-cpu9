@@ -1,6 +1,6 @@
-// Lớp bọc theo đề Lab 2 Exp1 (ghép chân DE10-Standard): SW0 = resetn, SW1 = w, KEY0 = clk bấm tay,
-// LEDR8..LEDR0 = y8..y0, LEDR9 = z. Chỉ để ghép chân; mô phỏng dùng thẳng fsm_onehot.
-// Lưu ý: KEY của DE10 tích cực thấp (nhả nút -> cạnh lên). Chưa chạy trên board (không có kit).
+// Wrapper per the Lab 2 Exp1 handout (DE10-Standard pin mapping): SW0 = resetn, SW1 = w, KEY0 = manual clk,
+// LEDR8..LEDR0 = y8..y0, LEDR9 = z. Pin mapping only; simulation uses fsm_onehot directly.
+// Note: DE10 KEYs are active-low (releasing the button gives a rising edge). Not run on a board (no kit).
 /* verilator lint_off UNUSEDSIGNAL */
 module part1 (
   input  logic [9:0] SW,

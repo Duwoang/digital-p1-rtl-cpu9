@@ -59,7 +59,7 @@ module proc (
           incr_PC = 1'b1;
         end
       end
-      T1: ; // chờ RAM chốt ADDR
+      T1: ; // wait for the RAM to latch ADDR
       T2: begin
         IRin = 1'b1;
       end
@@ -93,7 +93,7 @@ module proc (
       end
       T4: begin
         case (I)
-          OP_MVI, OP_LD: ; // chờ RAM chốt ADDR
+          OP_MVI, OP_LD: ; // wait for the RAM to latch ADDR
           OP_ADD: begin
             Rout = Yreg;
             Gin  = 1'b1;
@@ -121,7 +121,7 @@ module proc (
             Gout = 1'b1;
             Rin  = Xreg;
           end
-          OP_ST: ; // RAM ghi ở cạnh lên cuối T5; W_D = 0 đưa W về 0
+          OP_ST: ; // the RAM writes at the rising edge ending T5; W_D = 0 returns W to 0
           default: ;
         endcase
       end

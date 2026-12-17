@@ -1,12 +1,12 @@
-// fpu9_model.svh — model tham chiếu cho FPU 9 bit của Lab 6, dùng chung bởi tb_fpu9 và tb_v3_proc.
-// `include TRONG thân module TB, SAU khi khai báo các parameter chính sách:
+// fpu9_model.svh: reference model of the Lab 6 9-bit FPU, shared by tb_fpu9 and tb_v3_proc.
+// `include it INSIDE the TB module body, AFTER declaring the policy parameters:
 //   GUARD (int), UF_FLUSH (bit), ZERO_CODE (logic [8:0]), E_MAX (int).
-// Định dạng (Lab 6): [8] = S, [7:4] = E (bias 7), [3:0] = F; giá trị = (-1)^S * 1.F * 2^(E-7).
-// Tổng quát hóa từ model của tb_fpu8 (Lab 3): tính bằng số nguyên trên định trị 5 bit, KHÔNG chép RTL.
-//   - Chọn toán hạng có độ lớn {E, M} lớn hơn; dịch phải toán hạng nhỏ (GUARD bit giữ thêm).
-//   - Cùng dấu thì cộng, khác dấu thì trừ độ lớn; chuẩn hóa; cắt (truncate) phần lẻ.
-//   - Kết quả 0 -> C_ZERO; mũ > E_MAX -> C_OV; mũ < 0 -> C_UF.
-// CHÍNH SÁCH LÀ ASSUMPTION (đề Lab 6 không quy định): phải khớp RTL và ghi trong README Lab 6.
+// Format (Lab 6): [8] = S, [7:4] = E (bias 7), [3:0] = F; value = (-1)^S * 1.F * 2^(E-7).
+// Generalized from the tb_fpu8 model (Lab 3): integer arithmetic on the 5-bit mantissa, NOT a copy of the RTL.
+//   - Pick the operand with the larger magnitude {E, M}; shift the smaller one right (GUARD keeps extra bits).
+//   - Same signs add, different signs subtract magnitudes; normalize; truncate the fraction.
+//   - Result 0 -> C_ZERO; exponent > E_MAX -> C_OV; exponent < 0 -> C_UF.
+// THE POLICY IS AN ASSUMPTION (the Lab 6 handout does not specify it): it must match the RTL and the Lab 6 README.
 
   typedef enum logic [1:0] {C_OK, C_ZERO, C_OV, C_UF} cls_t;
 
@@ -39,8 +39,8 @@
     return C_OK;
   endfunction
 
-  // Giá trị CPU sẽ ghi vào Rx cho addf (không có cờ z/ov đi ra ngoài CPU).
-  // Nếu CHECK_OV_CPU = 1 thì tràn trên trả về OV_CODE (9'h000) và kiểm như giá trị hợp lệ.
+  // Value the CPU writes into Rx for addf (no z/ov flags leave the CPU).
+  // If CHECK_OV_CPU = 1, overflow returns OV_CODE (9'h000) and is checked like a normal value.
   function automatic bit fpu9_cpu_result(input logic [8:0] x, input logic [8:0] y, output logic [8:0] r);
     cls_t c;
     c = fpu9_model(x, y, 1'b0, r);

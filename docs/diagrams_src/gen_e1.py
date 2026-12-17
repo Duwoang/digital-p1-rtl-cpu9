@@ -1,4 +1,4 @@
-# Sinh diagram_e1_table1.tex / diagram_e1_table2.tex từ phương trình trong labs/lab2_fsm_morse/docs/equations.md
+# Generates diagram_e1_table1.tex / diagram_e1_table2.tex from the equations in labs/lab2_fsm_morse/docs/equations.md
 def rows(table):
     nA = '\\overline{y_0}' if table == 2 else 'y_0'
     R = []

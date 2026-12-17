@@ -1,11 +1,11 @@
-// alu8 — Lab 1 Exp 4: ALU có thanh ghi vào/ra. Sel: 000 add, 001 sub, 010 mul (Table 1).
-// Đầu vào a, b 8 bit unsigned; kết quả y_q 16 bit.
-// ASSUMPTION (đề không nêu định dạng kết quả):
+// alu8: Lab 1 Exp 4: ALU with input/output registers. Sel: 000 add, 001 sub, 010 mul (Table 1).
+// Inputs a, b are 8-bit unsigned; result y_q is 16 bits.
+// ASSUMPTION (the handout does not specify the result format):
 //   add: {7'b0, carry, sum8}            (0..510)
-//   sub: (a - b) mod 2^16, tức 16-bit bù hai của a-b (a<b -> phần cao = FF)
+//   sub: (a - b) mod 2^16, i.e. the 16-bit two's complement of a-b (a<b -> upper byte = FF)
 //   mul: a*b 16 bit
-//   sel khác (011..111): y = 0
-// Reset đồng bộ tích cực thấp (đề không nêu cho Exp 4, chọn giống Exp 3). Latency: 2 chu kỳ.
+//   other sel (011..111): y = 0
+// Synchronous active-low reset (not specified for Exp 4; same choice as Exp 3). Latency: 2 cycles.
 module alu8 (
   input  logic        clk,
   input  logic        rst_n,

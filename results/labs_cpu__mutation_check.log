@@ -3,17 +3,17 @@ BASELINE labs/lab5_cpu_v2/tb_v2_proc: ALL PASS
 BASELINE labs/lab5_cpu_v2/tb_v2_system: ALL PASS
 BASELINE labs/lab6_cpu_v3/tb_fpu9: ALL PASS
 BASELINE labs/lab6_cpu_v3/tb_v3_proc: ALL PASS
-MUTANT [opcode] L4 sub dung AddSub=0 (labs/lab4_cpu_v1/proc.sv, tb_e1_proc): bi bat, 5 dong FAIL
-MUTANT [opcode] L5 mvnz luon thuc hien (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 10 dong FAIL
-MUTANT [bus] L4 mvi tat DINout (labs/lab4_cpu_v1/proc.sv, tb_e1_proc): bi bat, 33 dong FAIL
-MUTANT [bus] L6 addf chon nham Gout=10 (labs/lab6_cpu_v3/proc.sv, tb_v3_proc): bi bat, 34 dong FAIL
-MUTANT [timing] L5 bo T1 cho fetch RAM (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 95 dong FAIL
-MUTANT [timing] L4 add nham Done o T2 (labs/lab4_cpu_v1/proc.sv, tb_e1_proc): bi bat, 36 dong FAIL
-MUTANT [memory] L5 bo giai ma A8A7 RAM (labs/lab5_cpu_v2/top_sys.sv, tb_v2_system): bi bat, 6 dong FAIL
-MUTANT [memory] L5 st lay nham Ry vao DOUT (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 79 dong FAIL
-MUTANT [fpu] L6 fpu9 tat co ov (labs/lab6_cpu_v3/fpu9_addsub.sv, tb_fpu9): bi bat, 22 dong FAIL
-MUTANT [fpu] L6 fpu9 bo chuan hoa trai (labs/lab6_cpu_v3/fpu9_normalize.sv, tb_fpu9): bi bat, 22 dong FAIL
-MUTANT [reset] L5 bo reset FSM Tstep_Q (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 2 dong FAIL
-MUTANT [reset] L5 bo reset FF W (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 24 dong FAIL
-EQUIV_CHECK [timing] L5 st bo T5 (T4->T0) (labs/lab5_cpu_v2/proc.sv, tb_v2_proc+sys): dat ky vong (8 dong _iss_cycles lech, 512 tu & tb_v2_system van PASS)
-== 12/12 loi co y bi bat (6 lop loi) + 1 ca kiem tuong duong A7 (st bo T5) dat ==
+MUTANT [opcode] L4 sub uses AddSub=0 (labs/lab4_cpu_v1/proc.sv, tb_e1_proc): caught, 5 FAIL lines
+MUTANT [opcode] L5 mvnz always taken (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): caught, 10 FAIL lines
+MUTANT [bus] L4 mvi without DINout (labs/lab4_cpu_v1/proc.sv, tb_e1_proc): caught, 33 FAIL lines
+MUTANT [bus] L6 addf selects Gout=10 (labs/lab6_cpu_v3/proc.sv, tb_v3_proc): caught, 34 FAIL lines
+MUTANT [timing] L5 fetch skips RAM wait T1 (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): caught, 95 FAIL lines
+MUTANT [timing] L4 add asserts Done in T2 (labs/lab4_cpu_v1/proc.sv, tb_e1_proc): caught, 36 FAIL lines
+MUTANT [memory] L5 RAM without A8A7 decode (labs/lab5_cpu_v2/top_sys.sv, tb_v2_system): caught, 6 FAIL lines
+MUTANT [memory] L5 st puts Ry into DOUT (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): caught, 79 FAIL lines
+MUTANT [fpu] L6 fpu9 ov flag stuck at 0 (labs/lab6_cpu_v3/fpu9_addsub.sv, tb_fpu9): caught, 22 FAIL lines
+MUTANT [fpu] L6 fpu9 no left normalize (labs/lab6_cpu_v3/fpu9_normalize.sv, tb_fpu9): caught, 22 FAIL lines
+MUTANT [reset] L5 Tstep_Q FSM not reset (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): caught, 2 FAIL lines
+MUTANT [reset] L5 W flip-flop reset to 1 (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): caught, 24 FAIL lines
+EQUIV_CHECK [timing] L5 st without T5 (T4->T0) (labs/lab5_cpu_v2/proc.sv, tb_v2_proc+sys): as expected (8 _iss_cycles lines differ, all 512 words & tb_v2_system still PASS)
+== 12/12 intentional bugs caught (6 fault classes) + 1 equivalence check A7 (st without T5) as expected ==

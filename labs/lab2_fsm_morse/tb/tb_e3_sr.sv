@@ -1,13 +1,13 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Exp3: kiểm seq_detect_sr (hai thanh ghi dịch 4 bit + mạch tổ hợp ra z).
-// Yêu cầu: z giống HỆT FSM Exp1 (cùng model run-length), kể cả ngay sau reset:
-//   z = 1 khi 4 bit gần nhất (tính từ sau reset) giống nhau. Ngay sau reset z phải = 0.
-//   -> nếu cả hai thanh ghi reset về 0000 thì z = 1 ngay sau reset và T01 FAIL (README, OPEN 5).
-// Ngoài z, kiểm thêm: sau >= 4 xung không reset, q1 và q0 đều bằng 4 bit w gần nhất
-// (q[0] = bit mới nhất, q[3] = bit cũ nhất), không phụ thuộc giá trị reset bạn chọn.
-// Quy ước thời gian: đổi input ngay sau negedge, kiểm tại negedge kế tiếp.
+// Exp3: checks seq_detect_sr (two 4-bit shift registers + combinational logic for z).
+// Requirement: z must be IDENTICAL to the Exp1 FSM (same run-length model), including right after reset:
+//   z = 1 when the last 4 bits (counted from reset) are equal. Right after reset z must be 0.
+//   -> if both registers reset to 0000, z = 1 right after reset and T01 FAILs (README, OPEN 5).
+// Besides z, also checks: after >= 4 pulses without reset, q1 and q0 both equal the last 4 bits of w
+// (q[0] = newest bit, q[3] = oldest bit), regardless of the reset value you choose.
+// Timing convention: change inputs right after a negedge, check at the next negedge.
 module tb_e3_sr;
   logic       clk    = 1'b0;
   logic       resetn = 1'b0;
@@ -32,11 +32,11 @@ module tb_e3_sr;
     $fatal(1, "TIMEOUT");
   end
 
-  // ---------------- model tham chiếu (giống Exp1) ----------------
-  int         run   = 0;        // số bit giống nhau liên tiếp, bão hòa ở 4
+  // ---------------- reference model (same as Exp1) ----------------
+  int         run   = 0;        // number of equal consecutive bits, saturating at 4
   logic       last  = 1'b0;
-  int         valid = 0;        // số xung không reset liên tiếp (bão hòa ở 4)
-  logic [3:0] hist  = '0;       // 4 bit w gần nhất, hist[0] = mới nhất
+  int         valid = 0;        // number of consecutive pulses without reset (saturating at 4)
+  logic [3:0] hist  = '0;       // last 4 bits of w, hist[0] = newest
   int         z_high = 0;
 
   task automatic model_update(input logic rn, input logic wi);
@@ -76,13 +76,13 @@ module tb_e3_sr;
   endtask
 
   initial begin
-    // T01: reset, z phải = 0 (khác FSM thì Exp3 không thay được Exp1)
+    // T01: reset, z must be 0 (otherwise Exp3 cannot replace Exp1)
     resetn = 1'b0; w = 1'b0;
     repeat (2) @(negedge clk);
     model_update(1'b0, 1'b0);
     chk("T01_reset_z0", 1'b0);
 
-    // T02: 1 bit 0 ngay sau reset chưa đủ 4 -> z = 0 (bắt lỗi thanh ghi "0s" reset về 0000)
+    // T02: a single 0 right after reset is not 4 bits yet -> z = 0 (catches a "0s" register reset to 0000)
     step(1, 0); chk("T02a_one_zero_after_reset_z0", 1'b0);
     step(1, 0); chk("T02b_two_zeros_z0",            1'b0);
     step(1, 0); chk("T02c_three_zeros_z0",          1'b0);
@@ -96,15 +96,15 @@ module tb_e3_sr;
     step(1, 1); chk("T03c_four_z1",   1'b1);
     step(1, 1); chk("T03d_five_z1",   1'b1);
 
-    // T04: xen kẽ không bao giờ lên 1
+    // T04: alternating bits never raise z
     step(1, 0); step(1, 1); step(1, 0); step(1, 1);
     chk("T04_alternating_z0", 1'b0);
 
-    // T05: ngắt chuỗi ở bit thứ 3
+    // T05: break the run at the 3rd bit
     step(1, 1); step(1, 1); step(1, 0); step(1, 1);
     chk("T05_broken_run_z0", 1'b0);
 
-    // T06: reset đồng bộ khi z = 1: chưa đổi trước posedge, về 0 sau posedge
+    // T06: synchronous reset while z = 1: unchanged before the posedge, 0 after the posedge
     step(1, 0); step(1, 0); step(1, 0); step(1, 0);
     chk("T06a_z1_before_reset", 1'b1);
     resetn = 1'b0; w = 1'b0; #1;
@@ -113,11 +113,11 @@ module tb_e3_sr;
     model_update(1'b0, 1'b0);
     chk("T06c_reset_z0", 1'b0);
 
-    // T07: sau reset, 3 bit 1 chưa đủ (bắt lỗi thanh ghi "1s" reset về 1111)
+    // T07: after reset, three 1s are not enough (catches a "1s" register reset to 1111)
     step(1, 1); step(1, 1); step(1, 1);
     chk("T07_three_ones_after_reset_z0", 1'b0);
 
-    // T08: ngẫu nhiên, 75% giữ bit cũ, ~1/64 chu kỳ có reset
+    // T08: random, 75% keep the previous bit, ~1/64 of the cycles have a reset
     z_high = 0;
     for (int i = 0; i < 20000; i++) begin
       logic rn, wi;

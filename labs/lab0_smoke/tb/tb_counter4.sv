@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Quy ước thời gian: đổi input tại negedge, kiểm output tại negedge (sau posedge) -> không race.
+// Timing convention: change inputs at negedge, check outputs at negedge (after the posedge) -> no races.
 module tb_counter4;
   logic       clk = 1'b0;
   logic       rst_n = 1'b0;
@@ -20,7 +20,7 @@ module tb_counter4;
   end
 `endif
 
-  // Watchdog: TB treo thì báo lỗi thay vì chạy mãi.
+  // Watchdog: report an error if the TB hangs instead of running forever.
   initial begin
     #20000;
     $fatal(1, "TIMEOUT");
@@ -32,25 +32,25 @@ module tb_counter4;
     @(negedge clk);
     `CHECK("T01_reset_q0", 4'd0, q);
 
-    // T02: en=1, đếm 3 xung -> 3
+    // T02: en=1, count 3 pulses -> 3
     rst_n = 1'b1; en = 1'b1;
     repeat (3) @(posedge clk);
     @(negedge clk);
     `CHECK("T02_count_3", 4'd3, q);
 
-    // T03: en=0 -> giữ nguyên
+    // T03: en=0 -> hold
     en = 1'b0;
     repeat (2) @(posedge clk);
     @(negedge clk);
     `CHECK("T03_hold_3", 4'd3, q);
 
-    // T04: biên — 3 + 13 = 16 -> tràn về 0
+    // T04: boundary: 3 + 13 = 16 -> wraps to 0
     en = 1'b1;
     repeat (13) @(posedge clk);
     @(negedge clk);
     `CHECK("T04_rollover_0", 4'd0, q);
 
-    // T05: reset giữa chừng
+    // T05: reset midway
     repeat (5) @(posedge clk);
     @(negedge clk);
     `CHECK("T05a_count_5", 4'd5, q);

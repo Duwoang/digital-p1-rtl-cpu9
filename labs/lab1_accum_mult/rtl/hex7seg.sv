@@ -1,5 +1,5 @@
-// hex7seg — giải mã 4 bit -> 7 đoạn, tích cực THẤP, seg = {g,f,e,d,c,b,a} (kiểu HEX của DE10-Standard).
-// Chỉ để xem trên board nếu có; không có board thì chỉ kiểm bảng mã trong sim.
+// hex7seg: 4-bit -> 7-segment decoder, active-LOW, seg = {g,f,e,d,c,b,a} (DE10-Standard HEX style).
+// Only for display on a board; without a board, only the code table is checked in simulation.
 module hex7seg (
   input  logic [3:0] d,
   output logic [6:0] seg

@@ -1,5 +1,5 @@
-// mult8 — multiplier 8x8 -> 16 bit dạng array: 8 tổng riêng (A AND b[i]) << i cộng dồn bằng adder_n.
-// Tổ hợp thuần (không có clock). Pre-Lab 1 Ex.2 / Lab 1 Exp 3.
+// mult8: 8x8 -> 16-bit array multiplier: 8 partial products (A AND b[i]) << i accumulated with adder_n.
+// Purely combinational (no clock). Pre-Lab 1 Ex. 2 / Lab 1 Exp 3.
 module mult8 (
   input  logic [7:0]  a,
   input  logic [7:0]  b,

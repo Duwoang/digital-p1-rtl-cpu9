@@ -1,21 +1,21 @@
-; led_count.asm — hiển thị bộ đếm lên LEDR (cùng ý tưởng với chương trình MIF ở Lab 5 Figure 3).
-; Tạo lại:  python3 scripts/asm9.py labs/lab5_cpu_v2/mem/led_count.asm --mif labs/lab5_cpu_v2/mem/led_count.mif --depth 128
-; DELAY nhỏ cho mô phỏng. Khi nạp board ở 50 MHz cần trễ cỡ vài trăm ms: một vòng trễ 9 bit chưa đủ,
-; phải lồng thêm vòng ngoài (bài tập: tự viết bản led_count_board.asm).
+; led_count.asm: shows a counter on LEDR (same idea as the MIF program in Lab 5 Figure 3).
+; Regenerate:  python3 scripts/asm9.py labs/lab5_cpu_v2/mem/led_count.asm --mif labs/lab5_cpu_v2/mem/led_count.mif --depth 128
+; DELAY is small for simulation. On the board at 50 MHz the delay must be a few hundred ms: one 9-bit delay loop is not enough,
+; an outer loop is needed (exercise: write led_count_board.asm yourself).
 .equ DELAY, 3
-.equ LEDS, 0x080          ; A8A7 = 01 -> thanh ghi LED (mọi địa chỉ 080..0FF đều là LED)
-; Dùng địa chỉ LED = LEDS+main (A6..A0 = địa chỉ nhãn main): nếu top_sys quên giải mã A8A7 khi ghi RAM,
-; lệnh st sẽ ghi đè chính lệnh ở "main" -> chương trình hỏng -> tb_v2_system báo FAIL.
+.equ LEDS, 0x080          ; A8A7 = 01 -> LED register (every address 080..0FF is the LED)
+; The LED address is LEDS+main (A6..A0 = address of label main): if top_sys forgot to decode A8A7 on RAM writes,
+; the st would overwrite the instruction at "main" -> the program breaks -> tb_v2_system reports FAIL.
 
-        mvi  R0,#0        ; bộ đếm
+        mvi  R0,#0        ; counter
         mvi  R1,#1
         mvi  R6,#LEDS+main
-        mvi  R4,#0x07F    ; một địa chỉ RAM (A8A7 = 00)
+        mvi  R4,#0x07F    ; a RAM address (A8A7 = 00)
 main:   st   R0,[R6]      ; LEDR <- R0
-        st   R4,[R4]      ; ghi RAM[7F] <- 7F: nếu giải mã A8A7 sai, LEDR sẽ hiện 07F và TB báo FAIL
+        st   R4,[R4]      ; write RAM[7F] <- 7F: if the A8A7 decode is wrong, LEDR shows 07F and the TB reports FAIL
         mvi  R2,#DELAY
-        mv   R5,R7        ; R5 = địa chỉ "wait"
+        mv   R5,R7        ; R5 = address of "wait"
 wait:   sub  R2,R1
-        mvnz R7,R5        ; lặp tới khi R2 = 0
+        mvnz R7,R5        ; loop until R2 = 0
         add  R0,R1
         mvi  R7,#main

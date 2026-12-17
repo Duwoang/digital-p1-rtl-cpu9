@@ -1,30 +1,30 @@
-# Lab 3: Bộ cộng/trừ số thực dấu phẩy động 8-bit (`fpu8_addsub`)
+# Lab 3: 8-bit Floating-Point Adder/Subtractor (`fpu8_addsub`)
 
-Thiết kế khối FPU 8-bit thuần tổ hợp làm tiền đề trực tiếp cho `fpu9_addsub` tích hợp vào CPU V3 ở Lab 6.
+A purely combinational 8-bit FPU block, the direct predecessor of the `fpu9_addsub` integrated into CPU V3 in Lab 6.
 
-## Thiết kế
+## Design
 
-- Cấu trúc 4 module ([diagram_fpu8.png](docs/diagram_fpu8.png), spec chi tiết tại [docs/spec_fpu8.md](docs/spec_fpu8.md)): `rtl/fpu8_compare.sv` (hoán đổi độ lớn) → `rtl/fpu8_align_addsub.sv` (dịch phải + cộng/trừ định trị) → `rtl/fpu8_normalize.sv` (chuẩn hóa + mũ có dấu 5-bit) → `rtl/fpu8_addsub.sv` (gộp kết quả, cờ `z`, `ov`).
-- Định dạng 8 bit: `[7]` S, `[6:4]` E (bias 3), `[3:0]` F (`1.F × 2^(E−3)`).
-- **Điều rút ra:** chốt dứt điểm chính sách bit-level (`GUARD=0`, truncate, `UF_FLUSH=1`, `ov` khi `E > 6`) trước khi viết RTL; kiểm tra mạch `always_comb` tổng hợp `0` reg và `0` cảnh báo latch.
+- Four modules ([diagram_fpu8.png](docs/diagram_fpu8.png), detailed spec in [docs/spec_fpu8.md](docs/spec_fpu8.md)): `rtl/fpu8_compare.sv` (magnitude compare + swap) → `rtl/fpu8_align_addsub.sv` (right shift + mantissa add/sub) → `rtl/fpu8_normalize.sv` (normalization + 5-bit signed exponent) → `rtl/fpu8_addsub.sv` (result assembly, flags `z`, `ov`).
+- 8-bit format: `[7]` S, `[6:4]` E (bias 3), `[3:0]` F (`1.F × 2^(E−3)`).
+- **Takeaway:** lock the bit-level policies (`GUARD=0`, truncation, `UF_FLUSH=1`, `ov` when `E > 6`) before writing RTL; check that the `always_comb` logic synthesizes to `0` registers and `0` latch warnings.
 
-## Kiểm chứng
+## Verification
 
-| TB | Kiểm gì | Log |
+| TB | What it checks | Log |
 |---|---|---|
-| `tb_fpu8` | `8` vector tính tay (`T01–T08`) + vét cạn `131,072` tổ hợp (`256×256×2`) so với model nguyên | `results/labs_lab3_fpu8__tb_fpu8.log` |
+| `tb_fpu8` | `8` hand-computed vectors (`T01–T08`) + exhaustive `131,072` combinations (`256×256×2`) against an integer model | `results/labs_lab3_fpu8__tb_fpu8.log` |
 
-Phá thử (trên bản sao tạm): bỏ chuẩn hóa trái ở `fpu8_normalize.sv` → `22` dòng FAIL; ép `ov = 0` → `22` dòng FAIL.
+Mutation checks (on a temporary copy): removing the left normalization in `fpu8_normalize.sv` → `22` FAIL lines; forcing `ov = 0` → `22` FAIL lines.
 
-## Kết quả
+## Results
 
-- **Sim & Lint:** `tb_fpu8` PASS (`ok=97192 zero=512 ov=30720 uf=2648 mismatch=0`); `make lint D=labs/lab3_fpu8` PASS (`0` cảnh báo).
-- **Waveform:** [docs/wave_fpu8.png](docs/wave_fpu8.png) (chi tiết từng vector tại [docs/notes_and_waves.md](docs/notes_and_waves.md)).
-- **Quartus (`5CSXFC6D6F31C6`):** `0` thanh ghi, `65` ALUT, `27` chân, `0` lỗi (`results/quartus/lab3_fpu8__fpu8_addsub.map.summary`).
+- **Sim & lint:** `tb_fpu8` PASS (`ok=97192 zero=512 ov=30720 uf=2648 mismatch=0`); `make lint D=labs/lab3_fpu8` PASS (`0` warnings).
+- **Waveform:** [docs/wave_fpu8.png](docs/wave_fpu8.png) (per-vector details in [docs/notes_and_waves.md](docs/notes_and_waves.md)).
+- **Quartus (`5CSXFC6D6F31C6`):** `0` registers, `65` ALUTs, `27` pins, `0` errors (`results/quartus/lab3_fpu8__fpu8_addsub.map.summary`).
 
-## Giả định & Giới hạn
+## Assumptions & limits
 
-- Chính sách `GUARD = 0`, `UF_FLUSH = 1`, `ZERO_CODE = 8'h00` ghi chi tiết trong [docs/spec_fpu8.md](docs/spec_fpu8.md) và [docs/notes_and_waves.md](docs/notes_and_waves.md).
-- Chỉ mô phỏng chức năng (Verilator) và Quartus A&S; không theo IEEE 754 (không subnormal/NaN/∞), chưa chụp RTL Viewer, chưa chạy board.
+- The `GUARD = 0`, `UF_FLUSH = 1`, `ZERO_CODE = 8'h00` policies are detailed in [docs/spec_fpu8.md](docs/spec_fpu8.md) and [docs/notes_and_waves.md](docs/notes_and_waves.md).
+- Functional simulation (Verilator) and Quartus A&S only; not IEEE 754 (no subnormals/NaN/∞), no RTL Viewer capture, no board run.
 
-Hỗ trợ AI: testbench và hạ tầng kiểm thử (bản đầu), script tự động, sơ đồ. RTL, các quyết định thiết kế và việc đọc kết quả do tôi thực hiện; mọi kết quả được tôi chạy lại.
+AI assistance: testbench and test infrastructure (first version), automation scripts, diagrams. The RTL, design decisions and interpretation of results are mine; I re-ran every result myself.

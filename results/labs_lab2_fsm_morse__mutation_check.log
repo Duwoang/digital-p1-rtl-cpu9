@@ -1,7 +1,7 @@
 BASELINE tb_e1_fsm: ALL PASS
 BASELINE tb_e1_fsm0: ALL PASS
-MUTANT M1 bỏ y[4] khỏi d[4] (fsm_onehot.sv, tb_e1_fsm): bị bắt, 15784 dòng FAIL
-MUTANT M2 bỏ resetn khỏi d[2] (fsm_onehot.sv, tb_e1_fsm): bị bắt, 70 dòng FAIL
-MUTANT M3 ~y[0] -> y[0] ở d[5] (T2) (fsm_onehot0.sv, tb_e1_fsm0): bị bắt, 7256 dòng FAIL
-MUTANT M4 z = y[4] (T2) (fsm_onehot0.sv, tb_e1_fsm0): bị bắt, 3904 dòng FAIL
-== 4/4 đột biến bị bắt ==
+MUTANT M1 drop y[4] from d[4] (fsm_onehot.sv, tb_e1_fsm): caught, 15784 FAIL lines
+MUTANT M2 drop resetn from d[2] (fsm_onehot.sv, tb_e1_fsm): caught, 70 FAIL lines
+MUTANT M3 ~y[0] -> y[0] in d[5] (T2) (fsm_onehot0.sv, tb_e1_fsm0): caught, 7256 FAIL lines
+MUTANT M4 z = y[4] (T2) (fsm_onehot0.sv, tb_e1_fsm0): caught, 3904 FAIL lines
+== 4/4 mutants caught ==

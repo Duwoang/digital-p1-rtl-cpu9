@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Lab 1 Exp 3 — reg_mult8: nạp A (ea), nạp B (eb), rồi chờ p_q.
-// Latency: a_q/b_q nạp ở posedge 1-2, p_q có A*B sau posedge 3. Reset ĐỒNG BỘ (kiểm có chủ đích).
+// Lab 1 Exp 3: reg_mult8: load A (ea), load B (eb), then wait for p_q.
+// Latency: a_q/b_q load at posedge 1-2, p_q holds A*B after posedge 3. SYNCHRONOUS reset (checked on purpose).
 module tb_e3_regmult;
   logic        clk = 1'b0;
   logic        rst_n = 1'b0;
@@ -32,7 +32,7 @@ module tb_e3_regmult;
   string       n;
   logic [15:0] e;
 
-  // Nạp A rồi B; sau đó để d = 5A với ea=eb=0 để chứng minh enable thật sự chặn ghi. Gọi khi đang ở negedge.
+  // Load A then B; then set d = 5A with ea=eb=0 to prove the enables really block writes. Call while at a negedge.
   task automatic mul(input logic [7:0] av, input logic [7:0] bv, input string name);
     d = av; ea = 1'b1; eb = 1'b0;
     @(posedge clk); @(negedge clk);
@@ -56,15 +56,15 @@ module tb_e3_regmult;
     n = "T01_reset_p"; `CHECK(n, 16'h0000, p_q)
     rst_n = 1'b1;
 
-    mul(8'd12,  8'd11,  "T02_12x11");       // ví dụ 132 trong Pre-Lab 1
+    mul(8'd12,  8'd11,  "T02_12x11");       // the 132 example in Pre-Lab 1
     mul(8'd0,   8'd0,   "T03_0x0");
     mul(8'd1,   8'd1,   "T04_1x1");
-    mul(8'hFF,  8'hFF,  "T05_FFxFF");       // lớn nhất: FE01
+    mul(8'hFF,  8'hFF,  "T05_FFxFF");       // largest: FE01
     mul(8'hFF,  8'd0,   "T06_FFx0");
-    mul(8'd128, 8'd2,   "T07_128x2");       // = 256, cần bit 8
+    mul(8'd128, 8'd2,   "T07_128x2");       // = 256, needs bit 8
     mul(8'hAB,  8'hCD,  "T08_ABxCD");       // = 88EF
 
-    // Reset ĐỒNG BỘ: hạ rst_n tại negedge; 1ns sau giá trị phải CÒN NGUYÊN, chỉ xóa sau posedge.
+    // SYNCHRONOUS reset: drop rst_n at negedge; 1 ns later the value must STILL be there, cleared only after the posedge.
     mul(8'd7, 8'd9, "T09_pre_reset_7x9");
     rst_n = 1'b0;
     #1;
@@ -76,7 +76,7 @@ module tb_e3_regmult;
     n = "T11_sync_reset_p"; `CHECK(n, 16'h0000, p_q)
     rst_n = 1'b1;
 
-    // Random 100 cặp
+    // Random 100 pairs
     mism = 0;
     for (int i = 0; i < 100; i++) begin
       ra = 8'($urandom);

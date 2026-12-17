@@ -19,19 +19,19 @@
   \node[state] (H) at (8.4,-2.6) {\st{H}{0111}{0}};
   \node[state, hit] (I) at (11.2,-2.6) {\st{I}{1000}{1}};
 
-  % nhánh 0
+  % branch 0
   \path[->] (A) edge node[w0] {0} (B)
             (B) edge node[w0] {0} (C)
             (C) edge node[w0] {0} (D)
             (D) edge node[w0] {0} (E)
             (E) edge[loop right] node[w0] {0} (E);
-  % nhánh 1
+  % branch 1
   \path[->] (A) edge node[w1, swap] {1} (F)
             (F) edge node[w1, swap] {1} (G)
             (G) edge node[w1, swap] {1} (H)
             (H) edge node[w1, swap] {1} (I)
             (I) edge[loop right] node[w1] {1} (I);
-  % đổi nhánh: B,C,D,E --1--> F (xanh) ; F,G,H,I --0--> B (đỏ). Nhãn đặt trên cạnh, sát trạng thái nguồn.
+  % branch switch: B,C,D,E --1--> F (green) ; F,G,H,I --0--> B (red). Labels sit on the edge, next to the source state.
   \tikzset{onl/.style={font=\footnotesize, fill=white, inner sep=1.2pt, pos=#1}}
   \path[->, draw=blue!65!black]
             (B) edge[bend right=14] node[onl=0.22, text=blue!65!black] {1} (F)

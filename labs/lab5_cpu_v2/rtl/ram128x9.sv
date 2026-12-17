@@ -1,11 +1,11 @@
-// ram128x9 — model RAM đồng bộ 128 x 9, MỘT port, ngõ ra KHÔNG registered.
-// Hành vi giống IP "RAM: 1-PORT" của Quartus với cấu hình Lab 5 yêu cầu: address/data/wren được chốt ở
-// cạnh lên clock; q = mem[địa chỉ đã chốt] (đọc tổ hợp sau thanh ghi địa chỉ). Ghi rồi đọc cùng địa chỉ
-// ở chu kỳ sau thấy dữ liệu mới.
+// ram128x9: synchronous 128 x 9 RAM model, SINGLE port, output NOT registered.
+// Behaves like the Quartus "RAM: 1-PORT" IP configured as Lab 5 requires: address/data/wren are latched on the
+// rising clock edge; q = mem[latched address] (combinational read after the address register). A read of the same
+// address in the cycle after a write returns the new data.
 //
-// Dùng cho mô phỏng Verilator. Trên Quartus, đề yêu cầu tạo RAM bằng IP Catalog (1-PORT, 9 bit x 128,
-// bỏ chọn "q output port" registered) với file .mif; khi đó bỏ file này khỏi project Quartus và đặt IP
-// cùng tên port. Ghi chú sự thay thế này trong README (ASSUMPTION A4).
+// Used for both Verilator and Quartus. The handout asks for the RAM to be generated with the IP Catalog (1-PORT, 9 bits x 128,
+// "q output port" not registered) with a .mif file; to do that, remove this file from the Quartus project and give the IP
+// the same port names. This substitution is documented in the README (ASSUMPTION A4).
 module ram128x9 #(
 `ifdef VERILATOR
   parameter string INIT_FILE = ""

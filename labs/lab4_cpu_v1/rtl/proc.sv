@@ -67,7 +67,7 @@ module proc (
             Rout = Xreg;
             Ain  = 1'b1;
           end
-          default: Done = 1'b1;  // opcode chưa dùng (100..111): coi như NOP, nhả Done ngay ở T1
+          default: Done = 1'b1;  // unused opcode (100..111): treated as NOP, Done asserted right in T1
         endcase
       end
       T2: begin

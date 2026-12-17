@@ -1,22 +1,22 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Lab 3: kiểm fpu8_addsub (cộng/trừ số thực dấu phẩy động 8 bit, mạch tổ hợp).
-// Định dạng: a[7] = dấu, a[6:4] = mũ E (bias 3), a[3:0] = phần lẻ F; giá trị = (-1)^S * 1.F * 2^(E-3).
-// Hai lớp kiểm:
-//   T01..T08: giá trị tính tay (bằng chứng độc lập với model).
-//   T09: vét cạn 256 x 256 x 2 = 131072 tổ hợp, so với model bên dưới.
-// Model tính bằng số nguyên trên phần định trị 5 bit (1.F), KHÔNG chép cấu trúc RTL.
+// Lab 3: checks fpu8_addsub (8-bit floating-point add/subtract, combinational).
+// Format: a[7] = sign, a[6:4] = exponent E (bias 3), a[3:0] = fraction F; value = (-1)^S * 1.F * 2^(E-3).
+// Two layers of checks:
+//   T01..T08: hand-calculated values (evidence independent of the model).
+//   T09: exhaustive 256 x 256 x 2 = 131072 combinations against the model below.
+// The model uses integer arithmetic on the 5-bit mantissa (1.F) and does NOT copy the RTL structure.
 //
-// CÁC CHÍNH SÁCH PHẢI KHỚP VỚI RTL CỦA BẠN (ghi lại trong README, mục ASSUMPTION):
-//   GUARD     : số bit giữ thêm khi dịch phải toán hạng nhỏ. 0 = bit dịch ra bị mất (thiết kế phổ biến của Lab).
-//               >= 6 = giữ hết, tương đương "cộng chính xác rồi cắt".
-//   Làm tròn  : cắt (truncate) về phía 0 trên độ lớn. Không làm tròn.
-//   Zero      : z = 1, result = ZERO_CODE. Lưu ý 8'h00 vốn là mã của +0.125, chỉ chân z phân biệt.
-//   Overflow  : mũ sau chuẩn hóa > 6 -> ov = 1, result không kiểm (đề không quy định).
-//   Underflow : mũ sau chuẩn hóa < 0 -> UF_FLUSH = 1: coi như 0 (z = 1, result = ZERO_CODE, ov = 0);
-//               UF_FLUSH = 0: chỉ kiểm ov = 0, không kiểm result và z.
-// Đổi các tham số này bằng -G khi biên dịch hoặc sửa trực tiếp, KHÔNG sửa model để "cho PASS".
+// THESE POLICIES MUST MATCH YOUR RTL (documented in the README, ASSUMPTION section):
+//   GUARD     : extra bits kept when shifting the smaller operand right. 0 = shifted-out bits are lost (the usual lab design).
+//               >= 6 = keep everything, equivalent to "exact add, then truncate".
+//   Rounding  : truncate toward 0 on the magnitude. No rounding.
+//   Zero      : z = 1, result = ZERO_CODE. Note that 8'h00 is also the code of +0.125; only the z pin tells them apart.
+//   Overflow  : exponent after normalization > 6 -> ov = 1, result not checked (not specified by the handout).
+//   Underflow : exponent after normalization < 0 -> UF_FLUSH = 1: treated as 0 (z = 1, result = ZERO_CODE, ov = 0);
+//               UF_FLUSH = 0: only ov = 0 is checked, not result and z.
+// Change these parameters with -G at compile time or edit them here; do NOT edit the model just to make it PASS.
 module tb_fpu8;
   parameter int         GUARD     = 0;
   parameter bit         UF_FLUSH  = 1;
@@ -42,19 +42,19 @@ module tb_fpu8;
     $fatal(1, "TIMEOUT");
   end
 
-  // ---------------- model tham chiếu ----------------
+  // ---------------- reference model ----------------
   typedef enum logic [1:0] {C_OK, C_ZERO, C_OV, C_UF} cls_t;
 
-  // Trả về loại kết quả; nếu C_OK thì r là mã 8 bit kỳ vọng.
+  // Returns the result class; if C_OK, r is the expected 8-bit code.
   function automatic cls_t model(input logic [7:0] x, input logic [7:0] y, input logic sub,
                                  output logic [7:0] r);
-    int sx, ex, mx, sy, ey, my;            // dấu, mũ, định trị 1.F nhân 16 (16..31)
-    int sb, eb, mb, ss, es, ms, d;         // lớn / nhỏ
+    int sx, ex, mx, sy, ey, my;            // sign, exponent, mantissa 1.F times 16 (16..31)
+    int sb, eb, mb, ss, es, ms, d;         // larger / smaller
     longint big, sml, sum;
     int p, e_out, f_out;
     sx = int'(x[7]); ex = int'(x[6:4]); mx = 16 + int'(x[3:0]);
     sy = int'(y[7]) ^ int'(sub); ey = int'(y[6:4]); my = 16 + int'(y[3:0]);
-    // chọn toán hạng có độ lớn lớn hơn (so mũ trước, rồi định trị)
+    // pick the operand with the larger magnitude (compare exponents first, then mantissas)
     if (ex > ey || (ex == ey && mx >= my)) begin
       sb = sx; eb = ex; mb = mx; ss = sy; es = ey; ms = my;
     end else begin
@@ -62,12 +62,12 @@ module tb_fpu8;
     end
     d   = eb - es;
     big = longint'(mb) << GUARD;
-    sml = (longint'(ms) << GUARD) >> d;     // bit dịch ra ngoài GUARD bị mất
+    sml = (longint'(ms) << GUARD) >> d;     // bits shifted beyond GUARD are lost
     sum = (sb == ss) ? big + sml : big - sml;
     r   = 'x;
     if (sum == 0) return C_ZERO;
     p = 0;
-    for (int i = 0; i < 64; i++) if (sum[i]) p = i;   // vị trí bit 1 cao nhất
+    for (int i = 0; i < 64; i++) if (sum[i]) p = i;   // position of the highest 1 bit
     e_out = eb + (p - (4 + GUARD));
     f_out = (p >= 4) ? int'((sum >> (p - 4)) & 15) : int'((sum << (4 - p)) & 15);
     if (e_out > 6) return C_OV;
@@ -76,7 +76,7 @@ module tb_fpu8;
     return C_OK;
   endfunction
 
-  // So DUT với một loại kết quả và mã kỳ vọng. Trả 1 nếu khớp.
+  // Compare the DUT with a result class and the expected code. Returns 1 on match.
   function automatic bit match(input cls_t c, input logic [7:0] r);
     case (c)
       C_OK:   return (result === r) && (z === 1'b0) && (ov === 1'b0);
@@ -88,7 +88,7 @@ module tb_fpu8;
     endcase
   endfunction
 
-  // Ca tính tay: áp input, chờ tổ hợp ổn định, kiểm result/z/ov.
+  // Hand-calculated case: apply inputs, wait for the logic to settle, check result/z/ov.
   task automatic hand(input string name, input logic [7:0] av, input logic [7:0] bv, input logic sv,
                       input logic [7:0] er, input logic ez, input logic eov, input bit check_r = 1);
     a = av; b = bv; s = sv; #1;
@@ -107,7 +107,7 @@ module tb_fpu8;
   cls_t c;
 
   initial begin
-    // T01..T08: tính tay (xem docs/spec_fpu8.md mục "Vector tính tay")
+    // T01..T08: hand-calculated (see docs/spec_fpu8.md, "Hand-calculated vectors")
     hand("T01_add_1_1_eq_2",          8'h30, 8'h30, 1'b0, 8'h40, 1'b0, 1'b0);
     hand("T02_sub_1_1_zero",          8'h30, 8'h30, 1'b1, ZERO_CODE, 1'b1, 1'b0);
     hand("T03_add_0.75_neg0.75_zero", 8'h28, 8'hA8, 1'b0, ZERO_CODE, 1'b1, 1'b0);
@@ -115,10 +115,10 @@ module tb_fpu8;
     hand("T05_sub_0.75_neg0.75",      8'h28, 8'hA8, 1'b1, 8'h38, 1'b0, 1'b0);   // = 1.5
     hand("T06_add_15.5_15.5_ov",      8'h6F, 8'h6F, 1'b0, 8'h00, 1'b0, 1'b1, 0);
     hand("T07_add_8_1.0625_trunc",    8'h60, 8'h31, 1'b0, 8'h62, 1'b0, 1'b0);   // 9.0625 -> 9.0
-    // T08 phụ thuộc GUARD: 8 - 1.0625 = 6.9375; GUARD=0 ra 7.0 (5C), giữ đủ bit ra 6.75 (5B)
+    // T08 depends on GUARD: 8 - 1.0625 = 6.9375; GUARD=0 gives 7.0 (5C), keeping all bits gives 6.75 (5B)
     hand("T08_sub_8_1.0625_guard",    8'h60, 8'h31, 1'b1, (GUARD == 0) ? 8'h5C : 8'h5B, 1'b0, 1'b0);
 
-    // T09: vét cạn so với model
+    // T09: exhaustive against the model
     mism = 0; shown = 0;
     foreach (n_cls[i]) n_cls[i] = 0;
     for (int i = 0; i < 256; i++)

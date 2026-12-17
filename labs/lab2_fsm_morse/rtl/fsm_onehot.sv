@@ -2,12 +2,12 @@
 
 module fsm_onehot (
   input  logic       clk,
-  input  logic       resetn,   // reset ĐỒNG BỘ, tích cực thấp (SW0 trên board)
-  input  logic       w,        // dữ liệu vào (SW1)
-  output logic [8:0] y,        // trạng thái hiện tại: y[0]=A, y[1]=B, ..., y[8]=I
+  input  logic       resetn,   // SYNCHRONOUS active-low reset (SW0 on the board)
+  input  logic       w,        // data input (SW1)
+  output logic [8:0] y,        // current state: y[0]=A, y[1]=B, ..., y[8]=I
   output logic       z         // LEDR9
 );
-  logic [8:0] d;               // đầu vào D của từng flip-flop = trạng thái kế tiếp
+  logic [8:0] d;               // D input of each flip-flop = next state
 
   assign d[0] = ~resetn;
   assign d[1] = resetn & ~w & (y[0] | y[5] | y[6] | y[7] | y[8]);
@@ -27,6 +27,6 @@ module fsm_onehot (
     end
   endgenerate
 
-  // đầu ra Moore
+  // Moore output
   assign z = y[4] | y[8];
 endmodule

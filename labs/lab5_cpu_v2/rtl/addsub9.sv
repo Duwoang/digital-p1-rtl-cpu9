@@ -1,4 +1,4 @@
-// addsub9 — bộ cộng/trừ 9 bit cho datapath CPU (dùng lại từ Lab 4).
+// addsub9: 9-bit adder/subtractor for the CPU datapath (reused from Lab 4).
 module addsub9 (
   input  logic [8:0] A,
   input  logic [8:0] B,

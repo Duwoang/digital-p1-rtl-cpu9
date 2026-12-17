@@ -1,7 +1,7 @@
-// dec3to8 — giải mã 3 -> 8 có enable: Y[i] = 1 khi W = i (Y[0] ứng với R0).
-// Đề Lab 4 cho code dùng `output [0:7] Y` với hằng 8'b10000000 cho W = 000. Ở đây đổi sang [7:0]
-// (Verilator cảnh báo ASCRANGE với [0:7]); Ý NGHĨA CHỈ SỐ GIỮ NGUYÊN: Y[i] vẫn là Ri. Hằng số vì vậy
-// viết ngược lại (W = 000 -> 8'b00000001). Đã sửa thêm cú pháp port / bỏ `reg Y` của code gốc.
+// dec3to8: 3 -> 8 decoder with enable: Y[i] = 1 when W = i (Y[0] corresponds to R0).
+// The Lab 4 handout code uses `output [0:7] Y` with the constant 8'b10000000 for W = 000. Here it is changed to [7:0]
+// (Verilator warns ASCRANGE on [0:7]); THE INDEX MEANING IS UNCHANGED: Y[i] is still Ri. The constants are therefore
+// written reversed (W = 000 -> 8'b00000001). The port syntax was also fixed and the original `reg Y` removed.
 module dec3to8 (
   input  logic [2:0] W,
   input  logic       En,

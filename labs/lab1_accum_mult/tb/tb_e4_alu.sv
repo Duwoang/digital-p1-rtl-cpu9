@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Lab 1 Exp 4 — alu8, Sel: 000 add, 001 sub, 010 mul. Latency 2 chu kỳ (thanh ghi vào rồi thanh ghi ra).
-// Định dạng kết quả là ASSUMPTION (xem alu8.sv); đối chiếu lại với đề/GV.
+// Lab 1 Exp 4: alu8, Sel: 000 add, 001 sub, 010 mul. Latency 2 cycles (input register, then output register).
+// The result format is an ASSUMPTION (see alu8.sv); confirm it against the handout/instructor.
 module tb_e4_alu;
   logic        clk = 1'b0;
   logic        rst_n = 1'b0;
@@ -29,7 +29,7 @@ module tb_e4_alu;
 
   string n;
 
-  // Gọi khi đang ở negedge.
+  // Call while at a negedge.
   task automatic op(input logic [7:0] av, input logic [7:0] bv, input logic [2:0] sv,
                     input logic [15:0] ey, input string name);
     a = av; b = bv; sel = sv;
@@ -63,7 +63,7 @@ module tb_e4_alu;
     op(8'hAB,  8'hCD,  3'b011, 16'h0000,   "T13_sel011_zero");
     op(8'hAB,  8'hCD,  3'b111, 16'h0000,   "T14_sel111_zero");
 
-    // Random 300 phép với model
+    // Random 300 operations against the model
     mism = 0;
     for (int i = 0; i < 300; i++) begin
       ra = 8'($urandom);

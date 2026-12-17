@@ -1,13 +1,13 @@
-// Phần chung của 3 testbench FSM 9 trạng thái (Lab 2 Exp1 Table 1, Exp1 Table 2, Exp2).
-// File gọi (tb_e1_fsm, tb_e1_fsm0, tb_e2_fsm_bin) khai báo trước khi `include:
-//   localparam int YW                              độ rộng mã trạng thái y
-//   function automatic logic [YW-1:0] code_of(int s)  mã của trạng thái s (0 = A ... 8 = I) theo bảng của đề
-//   `define FSM_DUT <tên module>
-// Quy ước thời gian: đổi input ngay sau negedge, kiểm output tại negedge kế tiếp (sau đúng 1 posedge).
-// Hai lớp kiểm:
-//   T01..T08: chuỗi trạng thái tính tay (A, B, ..., I), đổi ra mã bằng code_of (bảng của đề).
-//   T09: 20000 chu kỳ ngẫu nhiên so với model. Model KHÔNG dùng bảng chuyển trạng thái: chỉ đếm độ dài
-//        chuỗi bit giống nhau liên tiếp (bão hòa ở 4), nên không sai chung kiểu với RTL.
+// Shared body of the 3 testbenches for the 9-state FSM (Lab 2 Exp1 Table 1, Exp1 Table 2, Exp2).
+// The including file (tb_e1_fsm, tb_e1_fsm0, tb_e2_fsm_bin) declares before the `include:
+//   localparam int YW                              width of the state code y
+//   function automatic logic [YW-1:0] code_of(int s)  code of state s (0 = A ... 8 = I) per the handout table
+//   `define FSM_DUT <module name>
+// Timing convention: change inputs right after a negedge, check outputs at the next negedge (after exactly 1 posedge).
+// Two layers of checks:
+//   T01..T08: hand-derived state sequences (A, B, ..., I), converted to codes with code_of (handout table).
+//   T09: 20000 random cycles against a model. The model does NOT use the state table: it only counts the length
+//        of the current run of equal bits (saturating at 4), so it cannot share a bug with the RTL.
 
   localparam int A = 0, B = 1, C = 2, D = 3, E = 4, F = 5, G = 6, H = 7, I = 8;
 
@@ -34,13 +34,13 @@
     $fatal(1, "TIMEOUT");
   end
 
-  // ---------------- model tham chiếu ----------------
-  int         run    = 0;       // 0: chưa nhận bit nào (A); 1..4: số bit giống nhau liên tiếp
-  logic       last   = 1'b0;    // bit của chuỗi hiện tại
-  logic [8:0] seen   = '0;      // các trạng thái đã đi qua (theo model)
+  // ---------------- reference model ----------------
+  int         run    = 0;       // 0: no bit received yet (A); 1..4: number of equal consecutive bits
+  logic       last   = 1'b0;    // bit value of the current run
+  logic [8:0] seen   = '0;      // states visited so far (per the model)
   int         z_high = 0;
 
-  // trạng thái theo model: A khi chưa có bit; B..E cho chuỗi 0; F..I cho chuỗi 1
+  // state according to the model: A before any bit; B..E for a run of 0s; F..I for a run of 1s
   function automatic int model_state(input int r, input logic l);
     if (r == 0)  return A;
     else if (!l) return r;          // B..E
@@ -54,7 +54,7 @@
     else                   begin run = 1; last = wi; end
   endtask
 
-  // Một xung clock: áp input, đợi negedge kế tiếp, cập nhật model và so DUT với model.
+  // One clock pulse: apply the input, wait for the next negedge, update the model and compare DUT vs model.
   task automatic step(input logic rn, input logic wi);
     int s;
     resetn = rn;
@@ -70,7 +70,7 @@
     end
   endtask
 
-  // Kiểm với trạng thái tính tay (bằng chứng độc lập với model).
+  // Check against the hand-derived state (evidence independent of the model).
   task automatic chk(input string name, input int s, input logic ze);
     if (y !== code_of(s) || z !== ze) begin
       $display("FAIL %s exp y=%b z=%b got y=%b z=%b @%0t", name, code_of(s), ze, y, z, $time);
@@ -81,33 +81,33 @@
   endtask
 
   initial begin
-    // reset ban đầu: giữ resetn=0 qua 2 xung
+    // initial reset: hold resetn=0 for 2 pulses
     resetn = 1'b0; w = 1'b0;
     repeat (2) @(negedge clk);
     model_update(1'b0, 1'b0);
     chk("T01_reset_to_A", A, 1'b0);
 
-    // T02: 5 bit 0 -> B C D E E ; z = 0 0 0 1 1 (overlap ở xung thứ 5)
+    // T02: five 0s -> B C D E E ; z = 0 0 0 1 1 (overlap on the 5th pulse)
     step(1, 0); chk("T02a_B",             B, 1'b0);
     step(1, 0); chk("T02b_C",             C, 1'b0);
     step(1, 0); chk("T02c_D",             D, 1'b0);
     step(1, 0); chk("T02d_E_z1",          E, 1'b1);
     step(1, 0); chk("T02e_E_overlap_z1",  E, 1'b1);
 
-    // T03: 5 bit 1 -> F G H I I ; z = 0 0 0 1 1 (đang ở E, w=1 chuyển sang F)
+    // T03: five 1s -> F G H I I ; z = 0 0 0 1 1 (from E, w=1 goes to F)
     step(1, 1); chk("T03a_E_to_F",        F, 1'b0);
     step(1, 1); chk("T03b_G",             G, 1'b0);
     step(1, 1); chk("T03c_H",             H, 1'b0);
     step(1, 1); chk("T03d_I_z1",          I, 1'b1);
     step(1, 1); chk("T03e_I_overlap_z1",  I, 1'b1);
 
-    // T04: thoát khỏi I / chuyển qua lại B-F
+    // T04: leave I / switch back and forth between B and F
     step(1, 0); chk("T04a_I_to_B",        B, 1'b0);
     step(1, 1); chk("T04b_B_to_F",        F, 1'b0);
     step(1, 1); chk("T04c_F_to_G",        G, 1'b0);
     step(1, 0); chk("T04d_G_to_B",        B, 1'b0);
 
-    // T05: ngắt chuỗi giữa chừng: D->F và E->F
+    // T05: break a run midway: D->F and E->F
     step(1, 0); chk("T05a_C",             C, 1'b0);
     step(1, 0); chk("T05b_D",             D, 1'b0);
     step(1, 1); chk("T05c_D_to_F",        F, 1'b0);
@@ -116,26 +116,26 @@
     step(1, 0); chk("T05e_E_z1",          E, 1'b1);
     step(1, 1); chk("T05f_E_to_F_z0",     F, 1'b0);
 
-    // T06: reset đồng bộ: hạ resetn khi đang ở E -> chưa có tác dụng trước xung clock
+    // T06: synchronous reset: lowering resetn while in E has no effect before the clock edge
     step(1, 0); step(1, 0); step(1, 0); step(1, 0);   // F->B->C->D->E
     chk("T06a_in_E",                      E, 1'b1);
     resetn = 1'b0; w = 1'b0; #1;
-    chk("T06b_reset_is_synchronous",      E, 1'b1);   // chưa đổi trước posedge
+    chk("T06b_reset_is_synchronous",      E, 1'b1);   // unchanged before the posedge
     @(negedge clk);
     model_update(1'b0, 1'b0);
     chk("T06c_reset_to_A",                A, 1'b0);
 
-    // T07: sau reset đếm lại từ đầu: 3 bit 0 mới chỉ tới D, chưa tới E
+    // T07: after reset counting restarts: three new 0s only reach D, not E
     step(1, 0); step(1, 0); step(1, 0);
     chk("T07_count_restarts_D",           D, 1'b0);
 
-    // T08: reset ưu tiên hơn w
+    // T08: reset has priority over w
     step(1, 1); step(1, 1); step(1, 1); step(1, 1);   // D->F->G->H->I
     chk("T08a_in_I",                      I, 1'b1);
     step(0, 1);
     chk("T08b_reset_beats_w",             A, 1'b0);
 
-    // T09: ngẫu nhiên, 75% giữ bit cũ để tạo chuỗi dài, ~1/64 chu kỳ có reset
+    // T09: random, 75% keep the previous bit to make long runs, ~1/64 of the cycles have a reset
     seen   = '0;
     z_high = 0;
     for (int i = 0; i < 20000; i++) begin

@@ -1,8 +1,8 @@
-# Exp1: phương trình flip-flop (tự suy từ state diagram của đề)
+# Exp 1: flip-flop equations (derived by hand from the handout's state diagram)
 
-Ký hiệu: `~` là đảo, `&` là AND, `|` là OR, `w` là đầu vào, `Resetn` là reset đồng bộ tích cực thấp (SW0).
-Tên bit theo đề: `y0 = A, y1 = B, ..., y8 = I`. Phương trình là đầu vào D của từng flip-flop (`y_k+` là giá trị kế tiếp).
-Nguồn: tự suy; công cụ AI chỉ dùng để đối chiếu bảng chuyển trạng thái.
+Notation: `~` is NOT, `&` is AND, `|` is OR, `w` is the input, `Resetn` is the synchronous active-low reset (SW0).
+Bit names follow the handout: `y0 = A, y1 = B, ..., y8 = I`. Each equation is the D input of one flip-flop (`y_k+` is the next value).
+Source: derived by hand; AI tools were only used to cross-check the state transition table.
 
 ## Table 1: one-hot (A = `000000001`)
 
@@ -19,19 +19,19 @@ y8+ = Resetn &  w & (y7 | y8)
 z   = y4 | y8
 ```
 
-## Table 2: one-hot sửa đổi (A = `000000000`, y0 = 1 ở mọi trạng thái khác A)
+## Table 2: modified one-hot (A = `000000000`, y0 = 1 in every state other than A)
 
-Chỉ 3 phương trình đổi; các phương trình còn lại giữ nguyên như Table 1.
+Only 3 equations change; the rest are the same as Table 1.
 
 ```
 y0+ = Resetn
 y1+ = Resetn & ~w & (~y0 | y5 | y6 | y7 | y8)
 y5+ = Resetn &  w & (~y0 | y1 | y2 | y3 | y4)
-z   = y4 | y8        (y4 chỉ lên 1 ở E, y8 chỉ lên 1 ở I nên không cần thêm y0)
+z   = y4 | y8        (y4 is 1 only in E and y8 only in I, so y0 is not needed)
 ```
 
-## Khác nhau giữa hai bảng
+## Differences between the two tables
 
-- Table 1: state "đang ở A" là `y0`; trạng thái kế tiếp không bao giờ là A trừ khi reset nên `y0+ = ~Resetn`.
-- Table 2: state "đang ở A" là `~y0`; mọi trạng thái kế tiếp (trừ lúc reset) có `y0 = 1` nên `y0+ = Resetn`.
-- Table 1 phải reset để vào trạng thái hợp lệ (toàn 0 không phải trạng thái nào). Table 2 thì toàn 0 chính là A.
+- Table 1: "in state A" is `y0`; the next state is never A except on reset, so `y0+ = ~Resetn`.
+- Table 2: "in state A" is `~y0`; every next state (except on reset) has `y0 = 1`, so `y0+ = Resetn`.
+- Table 1 needs a reset to reach a valid state (all zeros is not a state). In Table 2, all zeros is state A.

@@ -1,5 +1,5 @@
-// addsub9 — bộ cộng/trừ 9 bit cho datapath CPU (Lab 4, Figure 1).
-// AddSub = 0: Sum = A + B ; AddSub = 1: Sum = A - B (bù 2, lấy 9 bit thấp).
+// addsub9: 9-bit adder/subtractor for the CPU datapath (Lab 4, Figure 1).
+// AddSub = 0: Sum = A + B ; AddSub = 1: Sum = A - B (two's complement, low 9 bits).
 module addsub9 (
   input  logic [8:0] A,
   input  logic [8:0] B,

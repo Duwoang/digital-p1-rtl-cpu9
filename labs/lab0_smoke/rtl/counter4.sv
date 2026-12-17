@@ -1,7 +1,7 @@
-// counter4 — module nhỏ nhất để kiểm tra toolchain (G0). Không thuộc Lab nào.
+// counter4: smallest module, used to check the toolchain (G0). Not part of any lab.
 module counter4 (
   input  logic       clk,
-  input  logic       rst_n,   // reset đồng bộ, tích cực thấp
+  input  logic       rst_n,   // synchronous active-low reset
   input  logic       en,
   output logic [3:0] q
 );

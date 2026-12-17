@@ -1,7 +1,7 @@
-﻿# Chạy Quartus Analysis & Synthesis (quartus_map) cho Lab 1–6 (kèm Fit + STA 50 MHz cho Lab 5–6),
-# chép báo cáo vào results/quartus/.
-# Dùng (PowerShell, từ gốc repo):  powershell -ExecutionPolicy Bypass -File scripts\quartus_map_all.ps1
-# Cần Quartus Prime 18.1 Lite; sửa $qbin nếu cài ở chỗ khác. Project tạm đặt trong %TEMP%\p1_quartus.
+﻿# Runs Quartus Analysis & Synthesis (quartus_map) for Labs 1–6 (plus Fit + 50 MHz STA for Labs 5–6)
+# and copies the reports to results/quartus/.
+# Usage (PowerShell, from the repository root):  powershell -ExecutionPolicy Bypass -File scripts\quartus_map_all.ps1
+# Requires Quartus Prime 18.1 Lite; edit $qbin if it is installed elsewhere. Temporary projects go to %TEMP%\p1_quartus.
 $ErrorActionPreference = "Stop"
 $repo = (Resolve-Path "$PSScriptRoot\..").Path -replace '\\','/'
 $qbin = "C:\intelFPGA_lite\18.1\quartus\bin64"
@@ -25,9 +25,9 @@ $jobs = @(
   @{ dir="lab3_fpu8";           proj="fpu8_addsub";       top="fpu8_addsub";   sm="";             sdc=""; sta=$false; files=@("$L3/fpu8_compare.sv","$L3/fpu8_align_addsub.sv","$L3/fpu8_normalize.sv","$L3/fpu8_addsub.sv") },
   @{ dir="lab4_proc";           proj="proc";              top="proc";          sm="";             sdc=""; sta=$false; files=@("$L4/dec3to8.sv","$L4/regn.sv","$L4/addsub9.sv","$L4/proc.sv") },
   @{ dir="lab4_top_e2";         proj="top_e2";            top="top_e2";        sm="";             sdc=""; sta=$false; files=@("$L4/dec3to8.sv","$L4/regn.sv","$L4/addsub9.sv","$L4/proc.sv","$L4/counter5.sv","$L4/rom32x9.sv","$L4/top_e2.sv") },
-  @{ dir="lab5_top_sys";        proj="top_sys_v2";        top="top_sys";       sm="";             sdc="labs/lab5_cpu_v2/quartus/top_sys.sdc"; sta=$true; files=@("$L5/dec3to8.sv","$L5/regn.sv","$L5/addsub9.sv","$L5/pc_count.sv","$L5/proc.sv","$L5/sync2.sv","$L5/ram128x9.sv","$L5/top_sys.sv") },
+  @{ dir="lab5_top_sys";        proj="top_sys_v2";        top="top_sys";       sm="";             sdc="constraints/top_sys_50mhz.sdc"; sta=$true; files=@("$L5/dec3to8.sv","$L5/regn.sv","$L5/addsub9.sv","$L5/pc_count.sv","$L5/proc.sv","$L5/sync2.sv","$L5/ram128x9.sv","$L5/top_sys.sv") },
   @{ dir="lab6_fpu9";           proj="fpu9_addsub";       top="fpu9_addsub";   sm="";             sdc=""; sta=$false; files=@("$L6/fpu9_compare.sv","$L6/fpu9_align_addsub.sv","$L6/fpu9_normalize.sv","$L6/fpu9_addsub.sv") },
-  @{ dir="lab6_top_sys";        proj="top_sys_v3";        top="top_sys";       sm="";             sdc="labs/lab5_cpu_v2/quartus/top_sys.sdc"; sta=$true; files=@("$L6/dec3to8.sv","$L6/regn.sv","$L6/addsub9.sv","$L6/pc_count.sv","$L6/fpu9_compare.sv","$L6/fpu9_align_addsub.sv","$L6/fpu9_normalize.sv","$L6/fpu9_addsub.sv","$L6/proc.sv","$L6/sync2.sv","$L6/ram128x9.sv","$L6/top_sys.sv") }
+  @{ dir="lab6_top_sys";        proj="top_sys_v3";        top="top_sys";       sm="";             sdc="constraints/top_sys_50mhz.sdc"; sta=$true; files=@("$L6/dec3to8.sv","$L6/regn.sv","$L6/addsub9.sv","$L6/pc_count.sv","$L6/fpu9_compare.sv","$L6/fpu9_align_addsub.sv","$L6/fpu9_normalize.sv","$L6/fpu9_addsub.sv","$L6/proc.sv","$L6/sync2.sv","$L6/ram128x9.sv","$L6/top_sys.sv") }
 )
 
 foreach ($j in $jobs) {
@@ -70,4 +70,4 @@ foreach ($j in $jobs) {
   Pop-Location
   Write-Host "OK: $($j.dir)"
 }
-Write-Host "Báo cáo ở results/quartus/. Mở RTL Viewer: mở $base\<dir>\<proj>.qpf trong Quartus, Tools > Netlist Viewers > RTL Viewer."
+Write-Host "Reports are in results/quartus/. RTL Viewer: open $base\<dir>\<proj>.qpf in Quartus, Tools > Netlist Viewers > RTL Viewer."

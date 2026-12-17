@@ -1,10 +1,10 @@
-# Bảng micro-operation CPU V3 (bổ sung cho `addf`)
+# CPU V3 micro-operation table (additions for `addf`)
 
-Giữ nguyên toàn bộ fetch (`T0..T2`) và các lệnh V2 (`mv`, `mvi`, `add`, `sub`, `ld`, `st`, `mvnz`).
-Mở rộng `Gout` thành 2 bit (`10` = chọn `G`, `01` = chọn `GF`) và bổ sung thanh ghi `AF`, `GF` cho `fpu9_addsub`:
+The fetch (`T0..T2`) and all V2 instructions (`mv`, `mvi`, `add`, `sub`, `ld`, `st`, `mvnz`) are unchanged.
+`Gout` is widened to 2 bits (`10` = select `G`, `01` = select `GF`), and registers `AF`, `GF` are added for `fpu9_addsub`:
 
-| Lệnh | T3 | T4 | T5 |
+| Instruction | T3 | T4 | T5 |
 |---|---|---|---|
 | `addf Rx,Ry` | `Rout = Xreg`, `AFin = 1` | `Rout = Yreg`, `GFin = 1` (`s = 0`) | `Gout = 2'b01`, `Rin = Xreg` |
 
-Ghi chú: `addf` chỉ cập nhật `GF`, không đụng `G`, nên `mvnz` sau `addf` vẫn xét kết quả `G` của `add`/`sub` trước đó.
+Note: `addf` only updates `GF` and leaves `G` untouched, so an `mvnz` after `addf` still tests the `G` result of the previous `add`/`sub`.

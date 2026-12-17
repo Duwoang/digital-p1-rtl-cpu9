@@ -2,17 +2,17 @@
 `include "check.svh"
 `include "cpu9_isa.svh"
 
-// Lab 4 Exp2: kiểm top_e2 = proc + counter5 + rom32x9, hai clock MClock / PClock như Figure 3.
+// Lab 4 Exp2: checks top_e2 = proc + counter5 + rom32x9, with two clocks MClock / PClock as in Figure 3.
 //
-// TB đóng vai người bấm nút trên board (ASSUMPTION A3 trong README):
-//   1. Reset: Resetn = 0, phát 1 xung MClock và 1 xung PClock (để reset đồng bộ cũng có hiệu lực), thả Resetn.
-//   2. Mỗi từ của chương trình: 1 xung MClock -> counter tăng, thanh ghi địa chỉ ROM chốt -> DIN = từ kế tiếp.
-//      Sau k xung MClock kể từ reset, DIN = rom[k-1].
-//   3. Lệnh: Run = 1, 1 xung PClock (IR <- DIN), Run = 0. mvi: thêm 1 xung MClock để đưa immediate ra DIN.
-//      Sau đó phát xung PClock cho tới khi Done = 1, rồi thêm 1 xung PClock để FSM về T0.
-// Giá trị kỳ vọng: TB đọc CÙNG file .hex với ROM và chạy một bộ mô phỏng lệnh (ISS) nhỏ bên dưới.
-// Thanh ghi chưa được nạp thì không kiểm giá trị (in INFO), chỉ kiểm số chu kỳ.
-// Chương trình dừng ở từ 9'h1FF (= addf R7,R7, không thuộc V1) hoặc khi hết 32 từ.
+// The TB plays the person pressing buttons on the board (ASSUMPTION A3 in the README):
+//   1. Reset: Resetn = 0, one MClock pulse and one PClock pulse (so a synchronous reset also takes effect), release Resetn.
+//   2. Each program word: 1 MClock pulse -> the counter increments, the ROM address register latches -> DIN = next word.
+//      After k MClock pulses since reset, DIN = rom[k-1].
+//   3. Instruction: Run = 1, 1 PClock pulse (IR <- DIN), Run = 0. mvi: one more MClock pulse to put the immediate on DIN.
+//      Then PClock pulses until Done = 1, plus one more PClock pulse so the FSM returns to T0.
+// Expected values: the TB reads the SAME .hex file as the ROM and runs a small instruction-set simulator (ISS) below.
+// Registers that were never loaded are not value-checked (INFO is printed); only the cycle count is checked.
+// The program stops at word 9'h1FF (= addf R7,R7, not part of V1) or after 32 words.
 module tb_e2_system;
   import cpu9_isa::*;
 
@@ -102,7 +102,7 @@ module tb_e2_system;
         steps++;
       end
 
-      // ISS: giá trị kỳ vọng của Rx
+      // ISS: expected value of Rx
       case (op)
         OP_MV:   begin exp = val[ry];           ok = vld[ry];            end
         OP_MVI:  begin exp = imm;               ok = 1'b1;               end
@@ -122,16 +122,16 @@ module tb_e2_system;
         `CHECK({name, "_bus"}, exp, BusWires)
         n_checked++;
       end else begin
-        $display("INFO %s: đọc thanh ghi chưa nạp, bỏ qua giá trị", name);
+        $display("INFO %s: reads a register that was never loaded, value not checked", name);
       end
       val[rx] = exp;
       vld[rx] = ok;
       n_instr++;
 
-      ppulse();                       // về T0
+      ppulse();                       // back to T0
     end
 
-    $display("INFO đã chạy %0d lệnh, kiểm giá trị %0d lệnh", n_instr, n_checked);
+    $display("INFO executed %0d instructions, value-checked %0d", n_instr, n_checked);
     `CHECK("E2_program_not_empty", 1'b1, n_instr > 0)
     `CHECK("E2_values_checked", 1'b1, n_checked > 0)
     `TB_DONE

@@ -1,10 +1,10 @@
-# P1 — mô phỏng. Chạy trong WSL2 hoặc Git Bash (cần make).
-#   make sim D=labs/lab0_smoke T=tb_counter4            # chạy 1 testbench
-#   make sim D=labs/lab0_smoke T=tb_counter4 WAVE=1     # xuất wave.vcd (Verilator)
-#   make sim D=<lab> T=<tb> XRAND=1 SEED=1              # khởi tạo thanh ghi ngẫu nhiên (+verilator+rand+reset+2)
-#   make regress                                        # chạy mọi tb_*.sv, ghi log vào results/
-#   make lint D=labs/lab0_smoke                         # lint RTL bằng Verilator
-#   make sim SIM=questa ...                             # dùng vlog/vsim nếu có (Quartus-bundled)
+# P1 simulation. Run in WSL2 or Git Bash (requires make).
+#   make sim D=labs/lab0_smoke T=tb_counter4            # run one testbench
+#   make sim D=labs/lab0_smoke T=tb_counter4 WAVE=1     # dump wave.vcd (Verilator)
+#   make sim D=<lab> T=<tb> XRAND=1 SEED=1              # random register initialization (+verilator+rand+reset+2)
+#   make regress                                        # run every tb_*.sv, logs to results/
+#   make lint D=labs/lab0_smoke                         # lint the RTL with Verilator
+#   make sim SIM=questa ...                             # use vlog/vsim if available (Quartus-bundled)
 SIM ?= verilator
 D   ?= labs/lab0_smoke
 T   ?= tb_counter4
@@ -24,7 +24,7 @@ else ifeq ($(SIM),questa)
 	vlog -sv -work $(BLD)/work +incdir+common $(RTL) $(TBF)
 	vsim -c -work $(BLD)/work $(T) -do "run -all; quit -f"
 else
-	$(error SIM phải là verilator hoặc questa)
+	$(error SIM must be verilator or questa)
 endif
 
 lint:

@@ -1,8 +1,8 @@
-// reg_mult8 — Lab 1 Exp 3: multiplier có thanh ghi vào/ra (Figure 2).
-//   d : dữ liệu vào (SW7-0); ea/eb : enable thanh ghi A / B (SW9 / SW8).
-//   Reset: ĐỒNG BỘ, tích cực thấp (KEY0) — khác Exp 1/2, theo đúng đề.
-//   P = A_q * B_q được đăng ký -> p_q cập nhật SAU a_q/b_q một chu kỳ (latency 2 kể từ lúc nạp).
-// Phần chọn LEDR (hiện A hay B) và HEX3-0 là ghép chân board -> không thuộc module này.
+// reg_mult8: Lab 1 Exp 3: multiplier with input/output registers (Figure 2).
+//   d : data input (SW7-0); ea/eb : enable for registers A / B (SW9 / SW8).
+//   Reset: SYNCHRONOUS, active-low (KEY0), unlike Exp 1/2, as the handout specifies.
+//   P = A_q * B_q is registered -> p_q updates one cycle AFTER a_q/b_q (latency 2 from loading).
+// LEDR selection (show A or B) and HEX3-0 are board wiring -> not part of this module.
 module reg_mult8 (
   input  logic        clk,
   input  logic        rst_n,

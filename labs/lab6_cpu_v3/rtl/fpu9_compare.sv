@@ -1,4 +1,4 @@
-// fpu9_compare — tách trường và so sánh độ lớn {E, M} cho FPU 9 bit ([8]=S, [7:4]=E, [3:0]=F).
+// fpu9_compare: field extraction and magnitude compare {E, M} for the 9-bit FPU ([8]=S, [7:4]=E, [3:0]=F).
 module fpu9_compare (
   input  logic [8:0] a,
   input  logic [8:0] b,

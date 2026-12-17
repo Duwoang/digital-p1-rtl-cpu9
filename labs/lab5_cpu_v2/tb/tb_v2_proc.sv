@@ -2,9 +2,9 @@
 `include "check.svh"
 `include "cpu9_isa.svh"
 
-// Lab 5: kiểm proc V2 (fetch từ bộ nhớ, PC = R7, ld/st/mvnz) theo kiểu HỘP ĐEN qua DIN/ADDR/DOUT/W.
-// Bao gồm: V2-T01..T09 (run_v2_suite), đối chiếu ISS toàn bộ 512 từ + số chu kỳ,
-// địa chỉ biên (000, 1FE), opcode 111 = NOP, và chạy chéo prog_e2.hex của Lab 4.
+// Lab 5: checks proc V2 (fetch from memory, PC = R7, ld/st/mvnz) as a BLACK BOX through DIN/ADDR/DOUT/W.
+// Includes: V2-T01..T09 (run_v2_suite), ISS comparison of all 512 words + cycle count,
+// boundary addresses (000, 1FE), opcode 111 = NOP, and a cross-run of the Lab 4 prog_e2.hex.
 module tb_v2_proc;
   import cpu9_isa::*;
   int errors = 0;
@@ -25,8 +25,8 @@ module tb_v2_proc;
     $fatal(1, "TIMEOUT");
   end
 
-  // Chạy chéo prog_e2.hex (Lab 4): vá mvi R7,#0x0FF (tại từ 10..11) thành NOP vì R7 là PC ở V2,
-  // nối thêm st R0..R6 ra vùng 120..126 + HALT rồi đối chiếu toàn bộ với ISS.
+  // Cross-run of prog_e2.hex (Lab 4): patch mvi R7,#0x0FF (words 10..11) into NOPs because R7 is the PC in V2,
+  // append st R0..R6 to addresses 120..126 + HALT, then compare everything with the ISS.
   task automatic prog_cross_v1();
     asm_clear();
     $readmemh("labs/lab4_cpu_v1/mem/prog_e2.hex", mem, 0, 25);

@@ -1,23 +1,23 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Exp4: kiểm part4 (Morse encoder 8 chữ cái đầu) Ở MỨC CHÂN: chỉ nhìn LEDR, không nhìn tên trạng thái,
-// nên dùng được với mọi cách vẽ FSM. HALF_SEC đặt nhỏ để sim nhanh (1 "nửa giây" = HALF_SEC chu kỳ).
-// Hợp đồng kiểm (phải khớp README, mục ASSUMPTION):
-//   - Nhấn KEY1 (tích cực thấp) -> phát ĐỦ morse_length ký hiệu của chữ theo SW (chữ E: 1 xung).
-//   - Ký hiệu đầu tiên là bit LSB của morse_code (bảng Pre-Lab Ex5). dot -> LEDR0, dash -> LEDR1.
-//   - Mỗi xung sáng đúng HALF_SEC chu kỳ; giữa hai xung tắt đúng HALF_SEC chu kỳ (chu kỳ 1 s).
-//     Cho phép lệch TOL chu kỳ (mặc định 0).
-//   - Không bao giờ sáng cả hai LED. Không tự phát khi chưa nhấn KEY1.
-//   - SW đổi sau khi đã nhấn KEY1 không làm đổi chữ đang phát (mã đã nạp vào thanh ghi dịch).
-//   - KEY0 là reset BẤT ĐỒNG BỘ: LED tắt ngay, không chờ cạnh clock; sau reset về nghỉ.
+// Exp4: checks part4 (Morse encoder for the first 8 letters) AT PIN LEVEL: only LEDR is observed, not state names,
+// so it works with any FSM design. HALF_SEC is small for fast simulation (1 "half second" = HALF_SEC cycles).
+// Check contract (must match the README, ASSUMPTION section):
+//   - Pressing KEY1 (active-low) -> emits ALL morse_length symbols of the letter selected by SW (letter E: 1 pulse).
+//   - The first symbol is the LSB of morse_code (Pre-Lab Ex5 table). dot -> LEDR0, dash -> LEDR1.
+//   - Each pulse is on for exactly HALF_SEC cycles; the gap between pulses is exactly HALF_SEC cycles (1 s period).
+//     A deviation of TOL cycles is allowed (default 0).
+//   - Both LEDs are never on together. Nothing is emitted before KEY1 is pressed.
+//   - Changing SW after KEY1 was pressed does not change the letter being sent (the code is loaded into the shift register).
+//   - KEY0 is an ASYNCHRONOUS reset: the LEDs turn off immediately, without waiting for a clock edge; then idle.
 module tb_e4_morse;
-  localparam int HALF = 4;     // giá trị HALF_SEC dùng trong sim
+  localparam int HALF = 4;     // HALF_SEC value used in simulation
   parameter  int TOL  = 0;
 
   logic       clk = 1'b0;
   logic [2:0] SW  = 3'b000;
-  logic [1:0] KEY = 2'b10;     // KEY0 = 0: đang reset; KEY1 = 1: không nhấn
+  logic [1:0] KEY = 2'b10;     // KEY0 = 0: in reset; KEY1 = 1: not pressed
   logic [1:0] LEDR;
   int         errors = 0;
 
@@ -37,7 +37,7 @@ module tb_e4_morse;
     $fatal(1, "TIMEOUT");
   end
 
-  // Bảng Pre-Lab Ex5 (dot = 0, dash = 1, gửi LSB trước): độc lập với RTL của bạn.
+  // Pre-Lab Ex5 table (dot = 0, dash = 1, LSB sent first): independent of your RTL.
   function automatic logic [3:0] code_of(input logic [2:0] sw);
     case (sw)
       3'd0: return 4'b0010;  3'd1: return 4'b0001;  3'd2: return 4'b0101;  3'd3: return 4'b0001;
@@ -51,10 +51,10 @@ module tb_e4_morse;
     endcase
   endfunction
 
-  // ---------------- monitor: ghi lại từng xung LED, lấy mẫu ở negedge ----------------
+  // ---------------- monitor: records each LED pulse, sampled at negedge ----------------
   int   p_led [$];             // 0 = dot (LEDR0), 1 = dash (LEDR1)
-  int   p_len [$];             // số chu kỳ sáng
-  int   p_gap [$];             // số chu kỳ tắt ngay trước xung này
+  int   p_len [$];             // number of cycles on
+  int   p_gap [$];             // number of cycles off right before this pulse
   int   on_cnt = 0, off_cnt = 0, cur_led = -1;
   bit   mon_en = 1'b0;
 
@@ -82,14 +82,14 @@ module tb_e4_morse;
     cur_led = -1; on_cnt = 0; off_cnt = 0;
   endtask
 
-  // Nhấn KEY1 hai chu kỳ rồi nhả. Gọi khi đang ở negedge.
+  // Press KEY1 for two cycles, then release. Call while at a negedge.
   task automatic press_start();
     KEY[1] = 1'b0;
     repeat (2) @(negedge clk);
     KEY[1] = 1'b1;
   endtask
 
-  // Phát một chữ và kiểm chuỗi xung. sw_after: giá trị SW đổi sang ngay sau khi nhả KEY1.
+  // Send one letter and check the pulse train. sw_after: the SW value set right after releasing KEY1.
   task automatic send_and_check(input string name, input logic [2:0] sw, input logic [2:0] sw_after);
     int n, budget, bad;
     logic [3:0] code;
@@ -99,9 +99,9 @@ module tb_e4_morse;
     clear_mon(); mon_en = 1'b1;
     press_start();
     SW = sw_after;
-    budget = (n + 3) * 2 * HALF + 8;          // đủ cho n xung + chờ tick đầu
+    budget = (n + 3) * 2 * HALF + 8;          // enough for n pulses + waiting for the first tick
     repeat (budget) @(negedge clk);
-    repeat (4 * HALF) @(negedge clk);         // im lặng thêm: bắt xung thừa
+    repeat (4 * HALF) @(negedge clk);         // extra silence: catches extra pulses
     mon_en = 1'b0;
     bad = 0;
     if (p_led.size() != n) begin
@@ -123,7 +123,7 @@ module tb_e4_morse;
   endtask
 
   initial begin
-    // T01: reset rồi nhả, không nhấn KEY1 -> không được sáng
+    // T01: reset then release, KEY1 not pressed -> no LED may turn on
     KEY = 2'b10;
     repeat (3) @(negedge clk);
     KEY[0] = 1'b1;
@@ -132,7 +132,7 @@ module tb_e4_morse;
     mon_en = 1'b0;
     `CHECK("T01_idle_no_pulse", 0, p_led.size())
 
-    // T02..T09: đủ 8 chữ A..H
+    // T02..T09: all 8 letters A..H
     send_and_check("T02_A_dot_dash",        3'd0, 3'd0);
     send_and_check("T03_B_dash_dot_dot_dot",3'd1, 3'd1);
     send_and_check("T04_C_dash_dot_dash_dot",3'd2, 3'd2);
@@ -142,14 +142,14 @@ module tb_e4_morse;
     send_and_check("T08_G_dash_dash_dot",   3'd6, 3'd6);
     send_and_check("T09_H_four_dots",       3'd7, 3'd7);
 
-    // T10: đổi SW ngay sau khi nhấn -> vẫn phát chữ cũ (C), không phát chữ mới (E)
+    // T10: change SW right after the press -> still sends the old letter (C), not the new one (E)
     send_and_check("T10_sw_change_ignored", 3'd2, 3'd4);
 
-    // T11: reset bất đồng bộ giữa lúc đang sáng
+    // T11: asynchronous reset while an LED is on
     SW = 3'd7; @(negedge clk);
     press_start();
     wait (LEDR != 2'b00);
-    @(posedge clk); #2;                        // giữa hai cạnh clock
+    @(posedge clk); #2;                        // between two clock edges
     KEY[0] = 1'b0; #1;
     `CHECK("T11a_async_reset_led_off_immediately", 2'b00, LEDR)
     @(negedge clk); @(negedge clk);
@@ -159,7 +159,7 @@ module tb_e4_morse;
     mon_en = 1'b0;
     `CHECK("T11b_idle_after_reset", 0, p_led.size())
 
-    // T12: sau reset vẫn phát lại bình thường
+    // T12: after reset, sending works normally again
     send_and_check("T12_A_after_reset", 3'd0, 3'd0);
 
     `TB_DONE

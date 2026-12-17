@@ -1,4 +1,4 @@
-// sync2 — bộ đồng bộ 2 FF cho tín hiệu Run bất đồng bộ (SW9).
+// sync2: 2-FF synchronizer for the asynchronous Run input (SW9).
 module sync2 (
   input  logic Clock,
   input  logic Resetn,

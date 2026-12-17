@@ -35,7 +35,7 @@ PASS E2_i16_mv_R4_R4_steps
 PASS E2_i16_mv_R4_R4_bus
 PASS E2_i17_mv_R5_R5_steps
 PASS E2_i17_mv_R5_R5_bus
-INFO đã chạy 18 lệnh, kiểm giá trị 18 lệnh
+INFO executed 18 instructions, value-checked 18
 PASS E2_program_not_empty
 PASS E2_values_checked
 ALL PASS

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Vẽ waveform (PNG) từ file VCD do `make sim ... WAVE=1` sinh ra.
+"""Draws a waveform (PNG) from the VCD file produced by `make sim ... WAVE=1`.
 
-Dùng:
+Usage:
   python3 scripts/vcd2png.py wave.vcd out.png T0 T1 SIG [SIG ...]
-  SIG = "<đường dẫn tín hiệu>[|<nhãn>[|<enum>]]"  (nhớ đặt trong dấu nháy)
-    đường dẫn: phần cuối của tên phân cấp trong VCD, vd tb_e4_morse.dut.state
-    enum: ánh xạ giá trị -> tên, vd 0=IDLE,1=WAIT,2=ON,3=OFF
-  T0, T1: khoảng thời gian cần vẽ (ns).
-Giá trị bus in dạng nhị phân. Cần matplotlib (pip install matplotlib).
+  SIG = "<signal path>[|<label>[|<enum>]]"  (remember to quote it)
+    path: the tail of the hierarchical name in the VCD, e.g. tb_e4_morse.dut.state
+    enum: value -> name map, e.g. 0=IDLE,1=WAIT,2=ON,3=OFF
+  T0, T1: time window to plot (ns).
+Bus values are printed in binary. Requires matplotlib (pip install matplotlib).
 """
 import re
 import sys
@@ -21,7 +21,7 @@ UNIT_PS = {"s": 1e12, "ms": 1e9, "us": 1e6, "ns": 1e3, "ps": 1, "fs": 1e-3}
 
 
 def parse_vcd(path, keys):
-    """Trả về {key: (width, [(t_ns, value_str), ...])} cho các tín hiệu có tên kết thúc bằng key."""
+    """Returns {key: (width, [(t_ns, value_str), ...])} for signals whose names end with key."""
     codes, data, scope, ts = {}, {}, [], 1.0
     with open(path) as f:
         lines = iter(f)
@@ -62,7 +62,7 @@ def parse_vcd(path, keys):
                 data[k][1].append((t, v))
     missing = [k for k in keys if k not in data]
     if missing:
-        sys.exit("Không tìm thấy tín hiệu trong VCD: " + ", ".join(missing))
+        sys.exit("Signals not found in the VCD: " + ", ".join(missing))
     return data
 
 

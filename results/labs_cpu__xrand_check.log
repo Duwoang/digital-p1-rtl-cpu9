@@ -16,4 +16,4 @@ PASS labs/lab6_cpu_v3/tb_v3_proc (XRAND=1, +verilator+rand+reset+2, seed=3)
 PASS labs/lab6_cpu_v3/tb_v3_system (XRAND=1, +verilator+rand+reset+2, seed=1)
 PASS labs/lab6_cpu_v3/tb_v3_system (XRAND=1, +verilator+rand+reset+2, seed=2)
 PASS labs/lab6_cpu_v3/tb_v3_system (XRAND=1, +verilator+rand+reset+2, seed=3)
-== 18/18 XRAND PASS (3 seed x 6 TB) ==
+== 18/18 XRAND PASS (3 seeds x 6 TBs) ==

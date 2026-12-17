@@ -2,13 +2,13 @@
 `include "check.svh"
 `include "cpu9_isa.svh"
 
-// Lab 6: kiểm proc V3 = V2 + FPU 9 bit + lệnh addf Rx,Ry (Rx <- Rx +f Ry).
-//   V3-T07: chạy lại toàn bộ bộ V2 (regression, common/cpu9_tb_harness.svh).
-//   V3-T06: addf với vector tính tay + vector ngẫu nhiên (seed cố định), kỳ vọng từ fpu9_model.svh.
-//           Cặp nào rơi vào tràn trên (kết quả không xác định theo chính sách) thì bỏ qua và in INFO.
-//   addf Rx,Rx; add/sub sau addf vẫn đúng (Gout chọn đúng nguồn).
-//   mvnz sau addf: ASSUMPTION MVNZ_G_ONLY = 1 nghĩa là mvnz chỉ xét G của add/sub, KHÔNG xét kết quả FPU.
-//   Nếu bạn chọn khác, đặt MVNZ_G_ONLY = 0 (TB bỏ kiểm điểm này) và ghi lý do trong README.
+// Lab 6: checks proc V3 = V2 + 9-bit FPU + the addf Rx,Ry instruction (Rx <- Rx +f Ry).
+//   V3-T07: reruns the whole V2 suite (regression, common/cpu9_tb_harness.svh).
+//   V3-T06: addf with hand-calculated vectors + random vectors (fixed seed), expectations from fpu9_model.svh.
+//           Pairs that overflow (result undefined by the policy) are skipped with an INFO line.
+//   addf Rx,Rx; add/sub after addf are still correct (Gout selects the right source).
+//   mvnz after addf: ASSUMPTION MVNZ_G_ONLY = 1 means mvnz only looks at the add/sub G, NOT at the FPU result.
+//   If you choose otherwise, set MVNZ_G_ONLY = 0 (the TB skips this check) and explain why in the README.
 module tb_v3_proc;
   import cpu9_isa::*;
   parameter int         GUARD       = 0;
@@ -40,7 +40,7 @@ module tb_v3_proc;
     $fatal(1, "TIMEOUT");
   end
 
-  // addf cho danh sách cặp (a, b): mem[100 + k] = a +f b
+  // addf over a list of pairs (a, b): mem[100 + k] = a +f b
   logic [8:0] pa [$], pb [$];
 
   task automatic prog_addf_vectors(input string tag);
@@ -55,7 +55,7 @@ module tb_v3_proc;
       I(OP_ADD,  6, 5);
     end
     HALT(6);
-    if (ap > 9'h100) $fatal(1, "chương trình addf quá dài (%0d từ), giảm N_RANDOM", ap);
+    if (ap > 9'h100) $fatal(1, "addf program too long (%0d words), reduce N_RANDOM", ap);
     run_prog({tag, "_addf_vectors"}, 9'h100, 9'(256 + pa.size() - 1));
     foreach (pa[k]) begin
       logic [8:0] r;
@@ -71,14 +71,14 @@ module tb_v3_proc;
     MVI(2, 9'h070);
     I(OP_ADDF, 2, 2);         // 1.0 + 1.0 = 2.0 (080)
     MVI(3, 9'h003);
-    I(OP_ADD,  3, 3);         // 6: Gout phải chọn bộ cộng nguyên, không phải FPU
+    I(OP_ADD,  3, 3);         // 6: Gout must select the integer adder, not the FPU
     MVI(4, 9'h001);
     I(OP_SUB,  4, 4);         // R4 = 0, G = 0
     MVI(1, 9'h078);
     MVI(0, 9'h070);
-    I(OP_ADDF, 1, 0);         // 1.5 + 1.0 = 2.5 (084), kết quả FPU khác 0
+    I(OP_ADDF, 1, 0);         // 1.5 + 1.0 = 2.5 (084), nonzero FPU result
     MVI(0, 9'h0AA);
-    I(OP_MVNZ, 0, 3);         // MVNZ_G_ONLY: G = 0 -> không thực hiện, R0 giữ 0AA
+    I(OP_MVNZ, 0, 3);         // MVNZ_G_ONLY: G = 0 -> not taken, R0 keeps 0AA
     MVI(6, 9'h100);  I(OP_ST, 2, 6);
     MVI(6, 9'h101);  I(OP_ST, 3, 6);
     MVI(6, 9'h102);  I(OP_ST, 1, 6);
@@ -94,14 +94,14 @@ module tb_v3_proc;
   endtask
 
   initial begin
-    // vector tính tay (giống tb_fpu9 T01, T03, T04, T07, T08 và 0.75 + 0.75)
+    // hand-calculated vectors (same as tb_fpu9 T01, T03, T04, T07, T08 and 0.75 + 0.75)
     pa.push_back(9'h070); pb.push_back(9'h070);   // 1 + 1 = 2          -> 080
     pa.push_back(9'h068); pb.push_back(9'h168);   // 0.75 + -0.75 = 0   -> ZERO_CODE
     pa.push_back(9'h18B); pb.push_back(9'h068);   // -3.375 + 0.75      -> 185
     pa.push_back(9'h0A0); pb.push_back(9'h071);   // 8 + 1.0625         -> 0A2
     pa.push_back(9'h0A0); pb.push_back(9'h171);   // 8 + -1.0625        -> 09C (GUARD = 0)
     pa.push_back(9'h068); pb.push_back(9'h068);   // 0.75 + 0.75 = 1.5  -> 078
-    pa.push_back(9'h0EF); pb.push_back(9'h0EF);   // tràn trên          -> không kiểm
+    pa.push_back(9'h0EF); pb.push_back(9'h0EF);   // overflow             -> not checked
     for (int k = 0; k < N_RANDOM; k++) begin
       pa.push_back(9'($urandom));
       pb.push_back(9'($urandom));

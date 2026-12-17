@@ -1,20 +1,20 @@
-# Nguồn sơ đồ (TikZ / CircuiTikZ)
+# Diagram sources (TikZ / CircuiTikZ)
 
-Build một hình (cần TeX Live có `xelatex`, `circuitikz`, font Liberation Sans; `pdftoppm` từ poppler-utils):
+Build one figure (requires TeX Live with `xelatex`, `circuitikz`, the Liberation Sans font, and `pdftoppm` from poppler-utils):
 
 ```bash
 cd docs/diagrams_src
 xelatex diagram_e3.tex && pdftoppm -png -r 170 -singlefile diagram_e3.pdf diagram_e3
 ```
 
-Rồi chép PNG vào `labs/<lab>/docs/` theo bảng dưới. `common.tex` chứa style chung.
-`fsm_style.tex` chứa style sơ đồ trạng thái của Control FSM (Lab 4–6).
+Then copy the PNG to `labs/<lab>/docs/` as listed below. `common.tex` holds the shared styles;
+`fsm_style.tex` holds the state-diagram style for the control FSM (Labs 4–6).
 
-Quy ước chung cho mọi hình: thanh ghi = khối xanh lá có tam giác clock; khối tổ hợp = khối bo góc mang tên module; bus = nét đậm kèm vạch độ rộng; tín hiệu điều khiển = nhãn vàng nối theo tên (đúng tên trong RTL); FSM chỉ ghi điều kiện chuyển trên cung, tín hiệu ra theo từng step nằm ở `docs/microops_v*.md`. Không có chú thích văn xuôi trong hình.
-`diagram_e1_table*.tex` sinh tự động: `python3 gen_e1.py` (từ phương trình trong `labs/lab2_fsm_morse/docs/equations.md`).
-File `.pdf` là vector, chèn vào báo cáo sẽ nét hơn PNG.
+Conventions for every figure: register = green block with a clock triangle; combinational block = rounded block labeled with its module name; bus = thick line with a width tick; control signal = yellow label connected by name (the exact RTL name); FSM diagrams show only transition conditions on the arcs, and the per-step outputs are listed in `docs/microops_v*.md`. No prose annotations inside figures.
+`diagram_e1_table*.tex` are generated: `python3 gen_e1.py` (from the equations in `labs/lab2_fsm_morse/docs/equations.md`).
+The `.pdf` files are vector graphics and look sharper than the PNGs in a report.
 
-| Nguồn | Ảnh |
+| Source | Image |
 |---|---|
 | `diagram_l1_e1_e2.tex` | `labs/lab1_accum_mult/docs/diagram_e1_e2.png` |
 | `diagram_l1_e3.tex` | `labs/lab1_accum_mult/docs/diagram_e3.png` |

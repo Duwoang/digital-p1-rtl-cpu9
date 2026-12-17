@@ -1,6 +1,6 @@
-// regn — thanh ghi n bit có enable (code cho sẵn trong đề Lab 4, đã sửa cú pháp: ',' giữa các port,
-// bỏ khai báo `reg` trùng, always_ff viết thường). Không có reset: nội dung sau reset là không xác định,
-// đúng như đề. Chương trình phải nạp giá trị (mvi) trước khi đọc một thanh ghi.
+// regn: n-bit register with enable (code given in the Lab 4 handout, syntax fixed: ',' between ports,
+// duplicate `reg` declaration removed, lowercase always_ff). No reset: the content after reset is undefined,
+// exactly as in the handout. A program must load a value (mvi) before reading a register.
 module regn #(
   parameter int n = 9
 ) (

@@ -1,30 +1,30 @@
 # Lab 5: CPU V2 (`PC`, `ld`, `st`, `mvnz`) + RAM + LED
 
-Nâng cấp V1 thành CPU dùng bộ nhớ hợp nhất: `R7` làm `PC`, đọc/ghi RAM đồng bộ `128×9`, đồng bộ `Run` qua `sync2` và xuất `LEDR`.
+Upgrades V1 into a CPU with a unified memory: `R7` acts as the `PC`, a synchronous `128×9` RAM is read and written, `Run` is synchronized through `sync2`, and results are shown on `LEDR`.
 
-## Thiết kế
+## Design
 
-- **CPU V2 (`rtl/proc.sv`, `rtl/pc_count.sv`, `rtl/addsub9.sv`):** thêm `ADDR`, `DOUT`, FF `W` và bước `T1` chờ RAM registered chốt địa chỉ fetch; **Hệ thống (`rtl/top_sys.sv`, `rtl/ram128x9.sv`, `rtl/sync2.sv`):** giải mã `A8A7 = 00` (RAM) / `01` (`LEDR`).
-- Sơ đồ & micro-op: [diagram_v2_datapath.png](docs/diagram_v2_datapath.png), [diagram_v2_fsm.png](docs/diagram_v2_fsm.png), [diagram_v2_system.png](docs/diagram_v2_system.png), [microops_v2.md](docs/microops_v2.md).
-- **Điều rút ra:** độ trễ 1 chu kỳ của RAM registered bắt buộc fetch phải qua 3 nhịp (`T0..T2`); nhớ đặt `W` bằng FF để glitch không ghi nhầm RAM và dùng `sync2` tránh metastability cho `Run`.
+- **CPU V2 (`rtl/proc.sv`, `rtl/pc_count.sv`, `rtl/addsub9.sv`):** adds `ADDR`, `DOUT`, the `W` flip-flop, and a `T1` step that waits for the registered RAM to latch the fetch address; **System (`rtl/top_sys.sv`, `rtl/ram128x9.sv`, `rtl/sync2.sv`):** address decode `A8A7 = 00` (RAM) / `01` (`LEDR`).
+- Diagrams & micro-ops: [diagram_v2_datapath.png](docs/diagram_v2_datapath.png), [diagram_v2_fsm.png](docs/diagram_v2_fsm.png), [diagram_v2_system.png](docs/diagram_v2_system.png), [microops_v2.md](docs/microops_v2.md).
+- **Takeaway:** the 1-cycle latency of a registered RAM forces the fetch to take 3 steps (`T0..T2`); `W` must be a flip-flop so that glitches cannot write the RAM by mistake, and `sync2` protects `Run` against metastability.
 
-## Kiểm chứng
+## Verification
 
-| TB | Kiểm gì | Log |
+| TB | What it checks | Log |
 |---|---|---|
-| `tb_v2_proc` | Bộ V2-T01..T09 + địa chỉ biên `000`/`1FE` + opcode `111` (NOP, nhãn `op111`) + `rst`/`idle` + chạy chéo `prog_e2.hex`; mỗi bài đối chiếu **ISS 512 từ + chu kỳ** (`LAT_FETCH=3`, `LAT_SHORT=1`, `LAT_LONG=3`) | `results/labs_lab5_cpu_v2__tb_v2_proc.log` |
-| `tb_v2_system` | `top_sys` chạy `mem/led_count.hex` (`LEDR` `0..6`, `Run=0` giữ `LEDR`, kiểm white-box RAM `07F`) | `results/labs_lab5_cpu_v2__tb_v2_system.log` |
+| `tb_v2_proc` | V2-T01..T09 suite + boundary addresses `000`/`1FE` + opcode `111` (NOP, label `op111`) + `rst`/`idle` + cross-run of `prog_e2.hex`; every program is checked against an **ISS over all 512 words + cycle counts** (`LAT_FETCH=3`, `LAT_SHORT=1`, `LAT_LONG=3`) | `results/labs_lab5_cpu_v2__tb_v2_proc.log` |
+| `tb_v2_system` | `top_sys` running `mem/led_count.hex` (`LEDR` `0..6`, `Run=0` holds `LEDR`, white-box check of RAM word `07F`) | `results/labs_lab5_cpu_v2__tb_v2_system.log` |
 
-Bổ sung: `XRAND=1` (`+verilator+rand+reset+2`, seed `1..3`) cho cả `tb_v2_proc` & `tb_v2_system` (`6/6` PASS, [xrand log](../../results/labs_cpu__xrand_check.log)); phá thử `6/6` lỗi cố ý Lab 5 bị bắt + `1` ca kiểm tương đương A7 (`st` bỏ `T5`) đạt ([mutation log](../../results/labs_cpu__mutation_check.log)).
+Additionally: `XRAND=1` (`+verilator+rand+reset+2`, seeds `1..3`) for both `tb_v2_proc` & `tb_v2_system` (`6/6` PASS, [xrand log](../../results/labs_cpu__xrand_check.log)); `6/6` intentional Lab 5 bugs caught + `1` equivalence check A7 (`st` without `T5`) as expected ([mutation log](../../results/labs_cpu__mutation_check.log)).
 
-## Kết quả
+## Results
 
-- **Sim & Lint:** `2/2` TB PASS; `make lint` `0` cảnh báo; waveform [wave_v2_proc.png](docs/wave_v2_proc.png), [wave_v2_system.png](docs/wave_v2_system.png).
-- **Quartus STA (`5CSXFC6D6F31C6`, `CLOCK_50 = 20 ns`):** **`Fmax = 119.69 MHz`** (Slow 85C), setup xấu nhất **`+11.645 ns`** (Slow 85C), hold xấu nhất **`+0.155 ns`** (Fast 0C); `135` reg (`Tstep_Q` one-hot `6` FF), `1,152` mem bits, `12` pins ([lab5 sta.summary](../../results/quartus/lab5_top_sys__top_sys_v2.sta.summary)).
+- **Sim & lint:** `2/2` TBs PASS; `make lint` `0` warnings; waveforms [wave_v2_proc.png](docs/wave_v2_proc.png), [wave_v2_system.png](docs/wave_v2_system.png).
+- **Quartus STA (`5CSXFC6D6F31C6`, `CLOCK_50 = 20 ns`):** **`Fmax = 119.69 MHz`** (Slow 85C), worst setup **`+11.645 ns`** (Slow 85C), worst hold **`+0.155 ns`** (Fast 0C); `135` reg (`Tstep_Q` one-hot, `6` FFs), `1,152` memory bits, `12` pins ([lab5 sta.summary](../../results/quartus/lab5_top_sys__top_sys_v2.sta.summary)).
 
-## Giả định & Giới hạn
+## Assumptions & limits
 
-- Chi tiết A1–A7 (lệch đề `ram128x9` thay IP Catalog, chứng minh bỏ `T5` vẫn ghi đúng cho `st` và lý do giữ `T5`, `mvnz` trước `add/sub`, white-box `dut.u_ram.mem`) tại [docs/notes_and_assumptions.md](docs/notes_and_assumptions.md).
-- `top_sys.sdc` chỉ ràng buộc `CLOCK_50` (`2` in `Resetn`/`Run`, `9` out `LEDR` là unconstrained); chưa chụp RTL Viewer / chạy board.
+- Details A1–A7 (the deliberate deviation of using `ram128x9` instead of the IP Catalog, the proof that `st` still writes correctly without `T5` and why `T5` is kept, `mvnz` before `add/sub`, the white-box `dut.u_ram.mem` check) are in [docs/notes_and_assumptions.md](docs/notes_and_assumptions.md).
+- [`constraints/top_sys_50mhz.sdc`](../../constraints/top_sys_50mhz.sdc) only constrains `CLOCK_50` (the `2` inputs `Resetn`/`Run` and `9` outputs `LEDR` are unconstrained); no pin assignments, no RTL Viewer capture, no board run.
 
-Hỗ trợ AI: khung RTL ban đầu (`proc`, `ram128x9`, `top_sys.sdc`), testbench và hạ tầng kiểm thử (bản đầu), script tự động, sơ đồ. Phần hoàn thiện RTL, bảng micro-op, các quyết định thiết kế và việc đọc kết quả do tôi thực hiện; mọi kết quả được tôi chạy lại.
+AI assistance: initial RTL skeleton (`proc`, `ram128x9`) and the timing constraint file, testbench and test infrastructure (first version), automation scripts, diagrams. Completing the RTL, the micro-op table, the design decisions and the interpretation of results are mine; I re-ran every result myself.

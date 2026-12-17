@@ -1,18 +1,18 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Lab 6: kiểm fpu9_addsub (FPU 9 bit: [8] = S, [7:4] = E bias 7, [3:0] = F), mạch tổ hợp.
-// Cùng cấu trúc với tb_fpu8 (Lab 3):
-//   T01..T08: vector TÍNH TAY (đổi từ bảng Lab 3 sang định dạng 9 bit, xem README Lab 6).
-//   T09: vét cạn 512 x 512 x 2 = 524 288 tổ hợp, so với model common/fpu9_model.svh.
-// Chính sách là tham số (ASSUMPTION, phải khớp RTL): đổi bằng -G hoặc sửa ở đây, KHÔNG sửa model để PASS.
+// Lab 6: checks fpu9_addsub (9-bit FPU: [8] = S, [7:4] = E bias 7, [3:0] = F), combinational.
+// Same structure as tb_fpu8 (Lab 3):
+//   T01..T08: HAND-CALCULATED vectors (converted from the Lab 3 table to the 9-bit format, see the Lab 6 README).
+//   T09: exhaustive 512 x 512 x 2 = 524 288 combinations against the model in common/fpu9_model.svh.
+// The policy is parameterized (ASSUMPTION, must match the RTL): change it with -G or here; do NOT edit the model to PASS.
 module tb_fpu9;
   parameter int         GUARD     = 0;
   parameter bit         UF_FLUSH  = 1;
   parameter logic [8:0] ZERO_CODE    = 9'h000;
   parameter logic [8:0] OV_CODE      = 9'h000;
   parameter bit         CHECK_OV_CPU = 1;
-  parameter int         E_MAX        = 14;     // mũ lớn nhất của kết quả hợp lệ (Lab 3: 6 với E 3 bit)
+  parameter int         E_MAX        = 14;     // largest exponent of a valid result (Lab 3: 6 with a 3-bit E)
 
   logic [8:0] a = '0, b = '0;
   logic       s = 1'b0;
@@ -66,7 +66,7 @@ module tb_fpu9;
 
   initial begin
     // 1.0 = 070, 2.0 = 080, 1.5 = 078, 0.75 = 068, -0.75 = 168, -3.375 = 18B, -2.625 = 185,
-    // 8.0 = 0A0, 1.0625 = 071, 9.0 = 0A2, 248 (lớn nhất, E = 14) = 0EF
+    // 8.0 = 0A0, 1.0625 = 071, 9.0 = 0A2, 248 (largest, E = 14) = 0EF
     hand("T01_add_1_1_eq_2",          9'h070, 9'h070, 1'b0, 9'h080, 1'b0, 1'b0);
     hand("T02_sub_1_1_zero",          9'h070, 9'h070, 1'b1, ZERO_CODE, 1'b1, 1'b0);
     hand("T03_add_0.75_neg0.75_zero", 9'h068, 9'h168, 1'b0, ZERO_CODE, 1'b1, 1'b0);
@@ -74,7 +74,7 @@ module tb_fpu9;
     hand("T05_sub_0.75_neg0.75",      9'h068, 9'h168, 1'b1, 9'h078, 1'b0, 1'b0);
     hand("T06_add_248_248_ov",        9'h0EF, 9'h0EF, 1'b0, 9'h000, 1'b0, 1'b1, 0);
     hand("T07_add_8_1.0625_trunc",    9'h0A0, 9'h071, 1'b0, 9'h0A2, 1'b0, 1'b0);
-    // 8 - 1.0625 = 6.9375; GUARD = 0 ra 7.0 (09C), giữ đủ bit ra 6.75 (09B)
+    // 8 - 1.0625 = 6.9375; GUARD = 0 gives 7.0 (09C), keeping all bits gives 6.75 (09B)
     hand("T08_sub_8_1.0625_guard",    9'h0A0, 9'h071, 1'b1, (GUARD == 0) ? 9'h09C : 9'h09B, 1'b0, 1'b0);
 
     mism = 0; shown = 0;

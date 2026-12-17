@@ -1,16 +1,16 @@
 PASS SYS_first_led_is_0
 PASS SYS_led_step1
-INFO LEDR = 1 sau 96 chu kỳ
+INFO LEDR = 1 after 96 cycles
 PASS SYS_led_step2
-INFO LEDR = 2 sau 64 chu kỳ
+INFO LEDR = 2 after 64 cycles
 PASS SYS_led_step3
-INFO LEDR = 3 sau 64 chu kỳ
+INFO LEDR = 3 after 64 cycles
 PASS SYS_led_step4
-INFO LEDR = 4 sau 64 chu kỳ
+INFO LEDR = 4 after 64 cycles
 PASS SYS_led_step5
-INFO LEDR = 5 sau 64 chu kỳ
+INFO LEDR = 5 after 64 cycles
 PASS SYS_led_step6
-INFO LEDR = 6 sau 64 chu kỳ
+INFO LEDR = 6 after 64 cycles
 PASS SYS_ram_07F_boundary
 PASS SYS_run0_holds_led
 ALL PASS

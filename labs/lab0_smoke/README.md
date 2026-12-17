@@ -1,21 +1,21 @@
 # Lab 0: Smoke test `counter4` (Gate G0)
 
-Kiểm tra nhanh toolchain (Verilator 5.020, `make`, `common/check.svh`, `scripts/regress.sh`) trước khi vào chuỗi datapath/CPU.
+Quick check of the toolchain (Verilator 5.020, `make`, `common/check.svh`, `scripts/regress.sh`) before the datapath/CPU labs.
 
-## Thiết kế
+## Design
 
-- `rtl/counter4.sv`: thanh ghi đếm 4 bit (`clk`, `rst_n` đồng bộ tích cực thấp ưu tiên hơn `en`, `en = 1` tăng `q + 1`, tràn `F → 0`).
-- **Điều rút ra:** dùng `always_ff` với `<=` cho thanh ghi; Verilator khởi tạo FF bằng `0` nên ca reset `t=0` chỉ có giá trị khi đi kèm ca hạ `rst_n` giữa lúc đang đếm (`T05b`).
+- `rtl/counter4.sv`: 4-bit counter register (`clk`, synchronous active-low `rst_n` with priority over `en`, `en = 1` increments `q + 1`, wraps `F → 0`).
+- **Takeaway:** use `always_ff` with `<=` for registers; Verilator initializes FFs to `0`, so a reset check at `t=0` only means something when paired with a reset asserted in the middle of counting (`T05b`).
 
-## Kiểm chứng & Kết quả
+## Verification & results
 
-| Hạng mục | Lệnh / Testbench | Kết quả | Bằng chứng |
+| Item | Command / testbench | Result | Evidence |
 |---|---|---|---|
-| Mô phỏng `tb_counter4` (T01–T05) | `make sim D=labs/lab0_smoke T=tb_counter4` | PASS (`5/5` kiểm) | `results/labs_lab0_smoke__tb_counter4.log` |
-| Lint `-Wall` | `make lint D=labs/lab0_smoke` | PASS (`0` cảnh báo) | `results/labs_lab0_smoke__lint.log` |
+| Simulation `tb_counter4` (T01–T05) | `make sim D=labs/lab0_smoke T=tb_counter4` | PASS (`5/5` checks) | `results/labs_lab0_smoke__tb_counter4.log` |
+| Lint `-Wall` | `make lint D=labs/lab0_smoke` | PASS (`0` warnings) | `results/labs_lab0_smoke__lint.log` |
 
-## Giả định & Giới hạn
+## Assumptions & limits
 
-- Reset đồng bộ tích cực thấp (`rst_n`); không có cờ carry; chỉ mô phỏng chức năng (chưa chạy board hay `SIM=questa`).
+- Synchronous active-low reset (`rst_n`); no carry flag; functional simulation only (no board run, no `SIM=questa` run).
 
-Hỗ trợ AI: testbench và hạ tầng kiểm thử (bản đầu), script tự động. RTL tham khảo bản mẫu, tự đọc hiểu và kiểm chứng; mọi kết quả được tôi chạy lại.
+AI assistance: testbench and test infrastructure (first version), automation scripts. The RTL follows a reference template that I read, understood and verified; I re-ran every result myself.

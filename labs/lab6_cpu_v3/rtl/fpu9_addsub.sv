@@ -1,5 +1,5 @@
-// fpu9_addsub — FPU cộng/trừ 9 bit cho Lab 6: [8]=S, [7:4]=E (bias 7), [3:0]=F.
-// Chính sách: GUARD=0, truncate, UF_FLUSH=1 (underflow -> 9'h000, z=1), E_MAX=14 (ov khi E > 14).
+// fpu9_addsub: 9-bit add/subtract FPU for Lab 6: [8]=S, [7:4]=E (bias 7), [3:0]=F.
+// Policy: GUARD=0, truncate, UF_FLUSH=1 (underflow -> 9'h000, z=1), E_MAX=14 (ov when E > 14).
 module fpu9_addsub (
   input  logic [8:0] a,
   input  logic [8:0] b,

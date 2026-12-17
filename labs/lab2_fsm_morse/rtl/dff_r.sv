@@ -1,5 +1,5 @@
-// dff_r — D flip-flop dùng cho FSM one-hot (Exp1). Reset nằm trong phương trình D, nên không có chân reset.
-// Đổi tên từ dff sang dff_r để tránh trùng tên primitive DFF của Quartus (Warning 12018).
+// dff_r: D flip-flop for the one-hot FSM (Exp1). The reset is part of the D equations, so there is no reset pin.
+// Renamed from dff to dff_r to avoid the Quartus DFF primitive name (Warning 12018).
 module dff_r (
   input  logic clk,
   input  logic d,

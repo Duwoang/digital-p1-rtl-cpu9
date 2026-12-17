@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Chỉ kiểm bảng mã 16 giá trị (active-low {g..a}). Bảng kỳ vọng do mình ghi tay,
-// CHƯA đối chiếu với hình HEX trong manual DE10-Standard -> chỉ là kiểm tra nhất quán, không phải kiểm board.
+// Only checks the 16-entry code table (active-low {g..a}). The expected table was written by hand and
+// NOT cross-checked with the HEX figure in the DE10-Standard manual -> a consistency check, not a board test.
 module tb_hex7seg;
   logic [3:0] d;
   logic [6:0] seg;

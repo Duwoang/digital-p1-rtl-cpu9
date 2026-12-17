@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Kiểm adder_n N=4 và N=8: duyệt VÉT CẠN mọi (a, b, cin), so với model độc lập
-// (cộng bằng toán tử +, overflow bằng cách so dấu — khác cách DUT dùng so sánh carry).
+// Checks adder_n with N=4 and N=8: EXHAUSTIVE sweep of every (a, b, cin) against an independent model
+// (sum with the + operator, overflow by comparing signs, unlike the carry comparison used by the DUT).
 module tb_adder_n;
   int errors = 0;
 
@@ -25,7 +25,7 @@ module tb_adder_n;
   initial begin
     bad4 = 0; bad8 = 0;
 
-    // Vét cạn 4 bit: 16*16*2 = 512 tổ hợp
+    // Exhaustive 4-bit: 16*16*2 = 512 combinations
     for (int x = 0; x < 16; x++)
       for (int y = 0; y < 16; y++)
         for (int c = 0; c < 2; c++) begin
@@ -41,7 +41,7 @@ module tb_adder_n;
         end
     `CHECK("T01_adder4_exhaustive_mismatch", 0, bad4)
 
-    // Vét cạn 8 bit: 256*256*2 = 131072 tổ hợp
+    // Exhaustive 8-bit: 256*256*2 = 131072 combinations
     for (int x = 0; x < 256; x++)
       for (int y = 0; y < 256; y++)
         for (int c = 0; c < 2; c++) begin
@@ -58,7 +58,7 @@ module tb_adder_n;
         end
     `CHECK("T02_adder8_exhaustive_mismatch", 0, bad8)
 
-    // Ca overflow cụ thể (ví dụ trong báo cáo)
+    // Specific overflow cases (examples from the report)
     a8 = 8'h7F; b8 = 8'h01; ci8 = 1'b0; #1;
     `CHECK("T03_7F_plus_01_sum80", 8'h80, s8)
     `CHECK("T03_7F_plus_01_ovf1",  1'b1,  ov8)

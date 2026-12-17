@@ -1,6 +1,6 @@
 \documentclass[border=10pt]{standalone}
 \input{common.tex}
-% \ff{name}{pos}{nhãn}
+% \ff{name}{pos}{label}
 \newcommand{\ff}[3]{
   \node[draw, line width=0.9pt, fill=blue!4, minimum width=1.15cm, minimum height=1.45cm] (#1) at (#2) {};
   \node[lbl, anchor=mid west] at ($(#1.west)+(0.03,0.3)$) {D};
@@ -19,7 +19,7 @@
   \node[font=\small, anchor=south west] at ($(a1.north west)+(-0.1,1.02)$) {\textbf{SR1} \; reset $=$ \texttt{0000}};
   \node[font=\small, anchor=south west] at ($(b1.north west)+(-0.1,1.02)$) {\textbf{SR0} \; reset $=$ \texttt{1111}};
 
-  % ngõ vào w tách đôi
+  % input w splits in two
   \coordinate (W) at ($(a1.west)+(-2.0,-2.1)$);
   \node[sig, anchor=east] at (W) {$w$};
   \draw[wire] (W) -- ++(0.8,0) coordinate (ws);
@@ -27,13 +27,13 @@
   \draw[wire] (ws) |- ($(a1.west)+(0,0.3)$);
   \draw[wire] (ws) |- ($(b1.west)+(0,0.3)$);
 
-  % chuỗi dịch
+  % shift chain
   \foreach \p/\n in {1/2,2/3,3/4} {
     \draw[wire] ($(a\p.east)+(0,0.3)$) -- ($(a\n.west)+(0,0.3)$);
     \draw[wire] ($(b\p.east)+(0,0.3)$) -- ($(b\n.west)+(0,0.3)$);
   }
 
-  % rẽ nhánh Q lên bus phía trên mỗi hàng
+  % tap Q up to the bus above each row
   \foreach \r/\y in {a/4.2,b/0} {
     \foreach \i in {1,2,3,4} {
       \coordinate (t\r\i) at ($(\r\i.east)+(0.42,0.3)$);
@@ -47,7 +47,7 @@
   \draw[wire] ($(a4.east)+(0,0.3)$) -- (ta4);
   \draw[wire] ($(b4.east)+(0,0.3)$) -- (tb4);
 
-  % cổng
+  % gates
   \node[and port, number inputs=4] (G1) at ($(benda)+(2.2,-1.13)$) {};
   \node[nor port, number inputs=4] (G0) at ($(bendb)+(2.2,-1.13)$) {};
   \foreach \r/\G in {a/G1,b/G0} {
@@ -66,7 +66,7 @@
   \draw[wire] (G0.out) -| ($(G.in 2)+(-0.55,0)$) -- (G.in 2);
   \draw[wire] (G.out) -- ++(0.7,0) node[sig, right] {$z$};
 
-  % clock + reset dùng chung
+  % shared clock + reset
   \coordinate (C) at ($(b1.south)+(-2.0,-0.85)$);
   \node[sig, anchor=east] at (C) {clk};
   \draw[wire] (C) -- ($(b4.south)+(0,-0.85)$);

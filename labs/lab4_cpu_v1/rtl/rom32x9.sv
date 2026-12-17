@@ -1,11 +1,11 @@
-// rom32x9 — ROM 32 x 9 có thanh ghi địa chỉ (Lab 4 Exp2, Figure 4; code gốc ở Pre-Lab 4 Exercise 3).
-// Viết theo kiểu "thanh ghi địa chỉ + đọc tổ hợp": tương đương "đọc rồi chốt ngõ ra" của Pre-Lab
-// (cả hai đều trễ đúng 1 cạnh MClock), nhưng khớp hình vẽ trong Lab 4 hơn.
+// rom32x9: 32 x 9 ROM with an address register (Lab 4 Exp2, Figure 4; original code in Pre-Lab 4 Exercise 3).
+// Written as "address register + combinational read": equivalent to the Pre-Lab's "read then register the output"
+// (both have exactly 1 MClock edge of latency), but closer to the Lab 4 figure.
 //
-// ASSUMPTION: Pre-Lab 4 ghi lẫn "32 four-bit words" và "32 x 9"; chọn 32 x 9 theo Lab 4 Figure 4.
-// Nội dung: $readmemh(INIT_FILE). Với `make sim` (chạy từ gốc repo) đường dẫn tính từ gốc repo.
-// Với Quartus: tạo .mif bằng scripts/asm9.py --mif ... --depth 32, hoặc đổi INIT_FILE cho đúng
-// thư mục project Quartus (Quartus hỗ trợ $readmemh trong initial cho ROM suy diễn).
+// ASSUMPTION: Pre-Lab 4 mentions both "32 four-bit words" and "32 x 9"; 32 x 9 is used, following Lab 4 Figure 4.
+// Content: $readmemh(INIT_FILE). With `make sim` (run from the repository root) the path is relative to the root.
+// For Quartus: create a .mif with scripts/asm9.py --mif ... --depth 32, or point INIT_FILE to the
+// Quartus project folder (Quartus supports $readmemh in initial for an inferred ROM).
 module rom32x9 #(
 `ifdef VERILATOR
   parameter string INIT_FILE = "labs/lab4_cpu_v1/mem/prog_e2.hex"

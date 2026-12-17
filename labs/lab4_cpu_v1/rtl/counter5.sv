@@ -1,4 +1,4 @@
-// counter5 — bộ đếm 5 bit tăng theo cạnh lên MClock, Resetn tích cực thấp.
+// counter5: 5-bit counter incremented on rising MClock edges, active-low Resetn.
 module counter5 (
   input  logic       Clock,
   input  logic       Resetn,

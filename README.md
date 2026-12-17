@@ -34,7 +34,8 @@ My goal was to practice cycle-accurate RTL design and structured verification wh
 
 ```text
 common/      shared assertions (check.svh), ISA/FPU reference headers, CPU harness
-labs/        lab0_smoke .. lab6_cpu_v3 (rtl/, tb/, docs/, mem/, quartus/, README.md)
+labs/        lab0_smoke .. lab6_cpu_v3 (rtl/, tb/, docs/, mem/, README.md)
+constraints/ Quartus timing constraints (top_sys_50mhz.sdc, shared by Lab 5 and Lab 6)
 docs/        toolchain notes (TOOLCHAIN.md) and TikZ diagram sources (diagrams_src/)
 results/     committed simulation logs, mutation logs, and Quartus .map/.sta reports
 notes/       debug bug log (notes/bugs.md)

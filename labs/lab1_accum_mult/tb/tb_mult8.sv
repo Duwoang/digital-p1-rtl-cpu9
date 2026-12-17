@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// mult8 (tổ hợp): duyệt VÉT CẠN 256*256 = 65536 cặp so với toán tử * của SystemVerilog (tb được dùng *).
+// mult8 (combinational): EXHAUSTIVE sweep of 256*256 = 65536 pairs against the SystemVerilog * operator (allowed in the TB).
 module tb_mult8;
   logic [7:0]  a, b;
   logic [15:0] p;

@@ -1,10 +1,10 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Lab 5: kiểm top_sys = proc + ram128x9 + thanh ghi LED + giải mã A8A7, chạy mem/led_count.hex.
-// Kỳ vọng: LEDR lần lượt 0, 1, 2, ... (mỗi lần đổi tăng đúng 1).
-// Run được đổi LỆCH pha clock (bất đồng bộ) để có ý nghĩa với sync2. Cần tạo lại led_count.hex
-// (scripts/asm9.py) nếu sửa chương trình; DELAY nhỏ để mô phỏng nhanh.
+// Lab 5: checks top_sys = proc + ram128x9 + LED register + A8A7 decode, running mem/led_count.hex.
+// Expected: LEDR shows 0, 1, 2, ... in turn (each change increments by exactly 1).
+// Run changes OUT OF phase with the clock (asynchronously) so that sync2 matters. Regenerate led_count.hex
+// (scripts/asm9.py) after changing the program; DELAY is small for fast simulation.
 module tb_v2_system;
   parameter string INIT_FILE = "labs/lab5_cpu_v2/mem/led_count.hex";
   parameter int    N_STEPS   = 6;
@@ -35,10 +35,10 @@ module tb_v2_system;
   int         c;
 
   initial begin
-    #53 Resetn = 1'b1;          // nhả reset lệch pha
-    #37 Run    = 1'b1;          // Run bất đồng bộ
+    #53 Resetn = 1'b1;          // release reset out of phase
+    #37 Run    = 1'b1;          // asynchronous Run
 
-    c = 0;                      // chờ lần ghi LED đầu tiên (LEDR = 0)
+    c = 0;                      // wait for the first LED write (LEDR = 0)
     while (LEDR !== 9'd0 && c < 2000) begin
       @(negedge Clock);
       c++;
@@ -52,17 +52,17 @@ module tb_v2_system;
         c++;
       end
       `CHECK($sformatf("SYS_led_step%0d", k), 9'(k), LEDR)
-      $display("INFO LEDR = %0d sau %0d chu kỳ", LEDR, c);
+      $display("INFO LEDR = %0d after %0d cycles", LEDR, c);
       prev = LEDR;
     end
 
-    // Kiểm trắng (white-box) mảng RAM biên 07F đã được led_count.asm ghi đúng 07F;
-    // nếu sau này thay ram128x9 bằng IP Catalog (altsyncram) thì cần bỏ dòng white-box này.
+    // White-box check that RAM boundary word 07F was written with 07F by led_count.asm;
+    // if ram128x9 is later replaced by the IP Catalog RAM (altsyncram), this white-box line must be removed.
     `CHECK("SYS_ram_07F_boundary", 9'h07F, dut.u_ram.mem[7'h7F])
 
-    // Run = 0: CPU phải dừng (LEDR không đổi)
+    // Run = 0: the CPU must stop (LEDR unchanged)
     Run = 1'b0;
-    repeat (20) @(negedge Clock);    // sync2 + lệnh đang chạy dở hoàn tất
+    repeat (20) @(negedge Clock);    // sync2 + the instruction in flight completes
     prev = LEDR;
     repeat (500) @(negedge Clock);
     `CHECK("SYS_run0_holds_led", prev, LEDR)

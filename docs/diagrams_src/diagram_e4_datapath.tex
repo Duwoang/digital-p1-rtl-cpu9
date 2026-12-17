@@ -4,9 +4,9 @@
 \begin{tikzpicture}[>={Stealth[length=2.3mm]}, font=\small]
   \tikzset{b/.style={blk, minimum width=2.7cm, minimum height=1.5cm},
            net/.style={font=\scriptsize\ttfamily, fill=yellow!15, draw=black!40, inner sep=1.5pt, rounded corners=1pt}}
-  \node[b] (lut) at (-1.0,0.1) {Bảng chọn chữ};
-  \node[b] (sr)  at (5.0,1.6) {Thanh ghi dịch\\\texttt{data[3:0]}};
-  \node[b] (cnt) at (5.0,-1.4) {Bộ đếm độ dài\\\texttt{size[2:0]}};
+  \node[b] (lut) at (-1.0,0.1) {Letter table};
+  \node[b] (sr)  at (5.0,1.6) {Shift register\\\texttt{data[3:0]}};
+  \node[b] (cnt) at (5.0,-1.4) {Length counter\\\texttt{size[2:0]}};
   \node[draw, line width=0.9pt, fill=blue!4, circle, inner sep=0.5pt, font=\scriptsize, minimum size=0.75cm] (eq) at (8.1,-1.4) {$\le 1$};
   \node[b, fill=orange!10, minimum width=2.9cm, minimum height=2.0cm] (fsm) at (11.4,-1.4) {\textbf{FSM}};
   \node[b] (led) at (11.4,1.6) {Logic LED};
@@ -26,7 +26,7 @@
   \draw[wire, ->] (mod.east) -| node[pos=0.75, right, font=\scriptsize\ttfamily] {tick} ($(fsm.south)+(-0.6,0)$);
   \draw[wire, ->] (15.2,-1.0) node[right] {KEY1} -- node[above, font=\scriptsize\ttfamily] {start} ($(fsm.east)+(0,0.4)$);
 
-  % tín hiệu điều khiển: nối theo tên
+  % control signals: connected by name
   \draw[wire, <-] ($(sr.south)+(-0.5,0)$) -- ++(0,-0.45) node[net, below left, xshift=0.35cm] {load\_regs};
   \draw[wire, <-] ($(sr.south)+(0.5,0)$) -- ++(0,-0.45) node[net, below right, xshift=-0.35cm] {shift\_and\_count};
   \draw[wire, <-] ($(cnt.south)+(-0.5,0)$) -- ++(0,-0.45) node[net, below left, xshift=0.35cm] {load\_regs};

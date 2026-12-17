@@ -1,4 +1,4 @@
-// fpu9_normalize — chuẩn hóa định trị 6 bit và tính mũ 6 bit có dấu (E_MAX = 14).
+// fpu9_normalize: normalizes the 6-bit mantissa and computes the 6-bit signed exponent (E_MAX = 14).
 module fpu9_normalize (
   input  logic        [3:0] eb,
   input  logic        [5:0] sum,

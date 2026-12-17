@@ -1,5 +1,5 @@
 // top_sys — processor + RAM 128x9 + thanh ghi LED (Lab 5 Figure 2).
-// Giải mã địa chỉ: A8A7 = 00 -> RAM (A6..A0); A8A7 = 01 -> thanh ghi LED.
+// Address decode: A8A7 = 00 -> RAM (A6..A0); A8A7 = 01 -> LED register.
 module top_sys #(
 `ifdef VERILATOR
   parameter string INIT_FILE = "labs/lab5_cpu_v2/mem/led_count.hex"

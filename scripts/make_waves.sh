@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Tạo lại waveform PNG của Lab 2–6 từ VCD (chạy trong WSL, từ gốc repo).
-# Cần: verilator, make, python3 + matplotlib.
+# Regenerates the Lab 2–6 waveform PNGs from VCD (run in WSL, from the repository root).
+# Requires: verilator, make, python3 + matplotlib.
 set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
@@ -48,4 +48,4 @@ $P "$tmp/tb_fpu9.vcd" $D6/wave_fpu9.png 0 8 \
 $P "$tmp/tb_v3_system.vcd" $D6/wave_v3_system.png 0 6600 \
   "tb_v3_system.Clock|Clock" "tb_v3_system.Resetn|Resetn" "tb_v3_system.Run|Run" "tb_v3_system.dut.W|W" "tb_v3_system.LEDR|LEDR[8:0]"
 rm -rf "$tmp"
-echo "Đã tạo lại 10 waveform."
+echo "Regenerated 10 waveforms."

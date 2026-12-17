@@ -1,9 +1,9 @@
-// accum8 — Lab 1 Exp 1 + Exp 2: accumulator 8 bit, S <= S +/- A mỗi cạnh lên clk.
-// add_sub = 0: S + A ; add_sub = 1: S - A  (Exp 1 = nối add_sub = 0).
-// Reset: bất đồng bộ, tích cực thấp (theo đề: KEY0).
-// Thanh ghi: a_q (A đã đăng ký, để hiển thị), s_q, c_q (carry), v_q (overflow signed).
-// ASSUMPTION: adder dùng A trực tiếp từ input, a_q chỉ là bản đăng ký để hiển thị HEX3-2.
-// Với phép trừ: c_q = 1 nghĩa là không mượn (A <= S), v_q tính trên b = ~A, cin = 1.
+// accum8: Lab 1 Exp 1 + Exp 2: 8-bit accumulator, S <= S +/- A on every rising clk edge.
+// add_sub = 0: S + A ; add_sub = 1: S - A  (Exp 1 = add_sub tied to 0).
+// Reset: asynchronous, active-low (per the handout: KEY0).
+// Registers: a_q (registered A, for display), s_q, c_q (carry), v_q (signed overflow).
+// ASSUMPTION: the adder takes A directly from the input; a_q is only a registered copy for display on HEX3-2.
+// For subtraction: c_q = 1 means no borrow (A <= S); v_q is computed with b = ~A, cin = 1.
 module accum8 (
   input  logic       clk,
   input  logic       rst_n,

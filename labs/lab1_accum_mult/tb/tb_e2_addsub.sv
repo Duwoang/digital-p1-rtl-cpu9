@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `include "check.svh"
 
-// Lab 1 Exp 2 — accumulator có add_sub (1 = S - A). Carry khi trừ: 1 = không mượn (A <= S).
+// Lab 1 Exp 2: accumulator with add_sub (1 = S - A). Carry on subtraction: 1 = no borrow (A <= S).
 module tb_e2_addsub;
   logic       clk = 1'b0;
   logic       rst_n = 1'b0;
@@ -59,20 +59,20 @@ module tb_e2_addsub;
     @(negedge clk);
     rst_n = 1'b1;
 
-    //                A     sub  tên                      S      C    V
-    step(8'h01, 1'b1, "T01_0_minus_1",           8'hFF, 1'b0, 1'b0);  // mượn -> carry = 0
+    //                A     sub  name                     S      C    V
+    step(8'h01, 1'b1, "T01_0_minus_1",           8'hFF, 1'b0, 1'b0);  // borrow -> carry = 0
     step(8'h01, 1'b1, "T02_minus1_minus_1",      8'hFE, 1'b1, 1'b0);
 
     async_reset();
     step(8'h80, 1'b0, "T03_load_80",             8'h80, 1'b0, 1'b0);
-    step(8'h01, 1'b1, "T04_80_minus_01_ovf",     8'h7F, 1'b1, 1'b1);  // -128-1 -> tràn
-    step(8'hFF, 1'b1, "T05_7F_minus_FF_ovf",     8'h80, 1'b0, 1'b1);  // 127-(-1)=128 -> tràn
+    step(8'h01, 1'b1, "T04_80_minus_01_ovf",     8'h7F, 1'b1, 1'b1);  // -128-1 -> overflow
+    step(8'hFF, 1'b1, "T05_7F_minus_FF_ovf",     8'h80, 1'b0, 1'b1);  // 127-(-1)=128 -> overflow
     step(8'h80, 1'b1, "T06_80_minus_80",         8'h00, 1'b1, 1'b0);
-    step(8'h80, 1'b1, "T07_0_minus_80_ovf",      8'h80, 1'b0, 1'b1);  // 0-(-128)=128 -> tràn
-    step(8'h00, 1'b1, "T08_sub_zero",            8'h80, 1'b1, 1'b0);  // trừ 0: giữ nguyên, carry=1
-    step(8'h80, 1'b0, "T09_add_after_sub",       8'h00, 1'b1, 1'b1);  // 80+80, quay lại chế độ cộng
+    step(8'h80, 1'b1, "T07_0_minus_80_ovf",      8'h80, 1'b0, 1'b1);  // 0-(-128)=128 -> overflow
+    step(8'h00, 1'b1, "T08_sub_zero",            8'h80, 1'b1, 1'b0);  // subtract 0: unchanged, carry=1
+    step(8'h80, 1'b0, "T09_add_after_sub",       8'h00, 1'b1, 1'b1);  // 80+80, back to add mode
 
-    // Random trộn add/sub 400 chu kỳ so với model
+    // Random mixed add/sub, 400 cycles against the model
     async_reset();
     m_s = 8'h00; m_c = 1'b0; m_v = 1'b0; mism = 0;
     for (int i = 0; i < 400; i++) begin

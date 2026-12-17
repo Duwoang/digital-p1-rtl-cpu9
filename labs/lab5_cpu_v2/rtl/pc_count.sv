@@ -1,5 +1,5 @@
-// pc_count — R7 (Program Counter) 9 bit: reset về 0, nạp song song (R7in), hoặc tăng 1 (incr_PC).
-// Ưu tiên R7in trước incr_PC.
+// pc_count: 9-bit R7 (Program Counter): reset to 0, parallel load (R7in), or increment by 1 (incr_PC).
+// R7in has priority over incr_PC.
 module pc_count (
   input  logic [8:0] R,
   input  logic       Resetn,

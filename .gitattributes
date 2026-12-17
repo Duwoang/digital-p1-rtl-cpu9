@@ -1,4 +1,4 @@
-# Ép LF mặc định trong repo để script/RTL chạy sạch trong WSL; giữ nguyên bản báo cáo Quartus.
+# Force LF in the repository so scripts/RTL run cleanly in WSL; keep Quartus reports byte-for-byte.
 * text=auto eol=lf
 .gitattributes text eol=lf
 *.sh text eol=lf

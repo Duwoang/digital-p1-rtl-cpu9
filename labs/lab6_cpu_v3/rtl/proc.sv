@@ -1,4 +1,4 @@
-// proc — CPU 9-bit V3, tích hợp FPU 9 bit và lệnh addf (Lab 6).
+// proc: 9-bit CPU V3 with the integrated 9-bit FPU and the addf instruction (Lab 6).
 module proc (
   input  logic [8:0] DIN,
   input  logic       Resetn,
