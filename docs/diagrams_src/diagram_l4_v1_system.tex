@@ -1,0 +1,22 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=2.3mm]}, font=\small]
+  \regblk{CNT}{0,0}{\texttt{counter5}}{2.1cm}{1.1cm}
+  \regblk{ROM}{3.9,0}{\texttt{rom32x9}}{2.1cm}{1.1cm}
+  \node[blk, fill=orange!10, minimum width=2.4cm, minimum height=1.6cm] (P) at (8.2,0) {\texttt{proc} (V1)};
+  \draw[bus,->] (CNT.east) -- (ROM.west); \buswidth{1.95,0}{5}
+  \draw[bus,->] (ROM.east) -- node[below, font=\scriptsize] {\texttt{DIN}} (P.west); \buswidth{5.95,0}{9}
+  \draw[bus,->] ($(P.east)+(0,0.3)$) -- ++(1.4,0) node[right] {\texttt{BusWires[8:0]}};
+  \draw[wire,->] ($(P.east)+(0,-0.3)$) -- ++(1.4,0) node[right] {\texttt{Done}};
+  \draw[wire,->] (8.2,1.6) node[above] {\texttt{Run}} -- (P.north);
+  % clocks / reset
+  \draw[wire] (-1.6,-1.4) node[left] {\texttt{MClock}} -- (3.9,-1.4);
+  \draw[wire,->] (0,-1.4) -- (CNT.south); \draw[wire,->] (3.9,-1.4) -- (ROM.south); \node[dot] at (0,-1.4) {};
+  \draw[wire] (-1.6,-2.0) node[left] {\texttt{PClock}} -- (7.8,-2.0);
+  \draw[wire,->] (7.8,-2.0) -- ($(P.south)+(-0.4,0)$);
+  \draw[wire] (-1.6,-2.6) node[left] {\texttt{Resetn}} -- (8.6,-2.6);
+  \draw[wire,->] (8.6,-2.6) -- ($(P.south)+(0.4,0)$);
+  \draw[wire,->] (-0.6,-2.6) -- ($(CNT.south)+(-0.6,0)$); \node[dot] at (-0.6,-2.6) {};
+\end{tikzpicture}
+\end{document}

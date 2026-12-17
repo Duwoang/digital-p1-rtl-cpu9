@@ -1,0 +1,8 @@
+PASS SYS3_led_0
+PASS SYS3_led_1
+PASS SYS3_led_2
+PASS SYS3_led_3
+PASS SYS3_led_4
+PASS SYS3_led_5
+ALL PASS
+- labs/lab6_cpu_v3/tb/tb_v3_system.sv:49: Verilog $finish

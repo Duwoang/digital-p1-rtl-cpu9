@@ -1,0 +1,121 @@
+PASS V3reg_v1_regress_reached_halt
+PASS V3reg_v1_regress_no_unexpected_write
+INFO V3reg_v1_regress: 139 chu kỳ tới HALT, 7 lần ghi
+PASS V3reg_v1_mvi_R0
+PASS V3reg_v1_sub_neg
+PASS V3reg_v1_mv_add
+PASS V3reg_v1_add_wrap
+PASS V3reg_v1_mvi_R4
+PASS V3reg_v1_mv_R5_R7_is_next_pc
+PASS V3reg_v1_regress_iss_halted
+PASS V3reg_v1_regress_iss_cycles
+PASS V3reg_v1_regress_iss_mem_512_match
+PASS V3reg_ldst_reached_halt
+PASS V3reg_ldst_no_unexpected_write
+INFO V3reg_ldst: 107 chu kỳ tới HALT, 6 lần ghi
+PASS V3reg_st_mem40
+PASS V3reg_st_mem41
+PASS V3reg_preload_untouched
+PASS V3reg_ld_after_st
+PASS V3reg_ld_R5
+PASS V3reg_ld_RxRy_same
+PASS V3reg_ldst_iss_halted
+PASS V3reg_ldst_iss_cycles
+PASS V3reg_ldst_iss_mem_512_match
+PASS V3reg_mvnz_reached_halt
+PASS V3reg_mvnz_no_unexpected_write
+INFO V3reg_mvnz: 175 chu kỳ tới HALT, 4 lần ghi
+PASS V3reg_loop_5_iterations
+PASS V3reg_mvnz_not_taken
+PASS V3reg_mvnz_taken
+PASS V3reg_mvnz_iss_halted
+PASS V3reg_mvnz_iss_cycles
+PASS V3reg_mvnz_iss_mem_512_match
+PASS V3reg_jump_reached_halt
+PASS V3reg_jump_no_unexpected_write
+INFO V3reg_jump: 81 chu kỳ tới HALT, 4 lần ghi
+PASS V3reg_jump_mvi_R7_skips
+PASS V3reg_jump_mv_R7_skips
+PASS V3reg_jump_target_runs
+PASS V3reg_jump_iss_halted
+PASS V3reg_jump_iss_cycles
+PASS V3reg_jump_iss_mem_512_match
+PASS V3reg_boundary_reached_halt
+PASS V3reg_boundary_no_unexpected_write
+INFO V3reg_boundary: 71 chu kỳ tới HALT, 4 lần ghi
+PASS V3reg_ld_addr_000
+PASS V3reg_ld_addr_1FE
+PASS V3reg_st_addr_1FE
+PASS V3reg_boundary_iss_halted
+PASS V3reg_boundary_iss_cycles
+PASS V3reg_boundary_iss_mem_512_match
+PASS V3reg_rst_v1_regress_W_low_in_reset
+PASS V3reg_rst_v1_regress_reached_halt
+PASS V3reg_rst_v1_regress_no_unexpected_write
+INFO V3reg_rst_v1_regress: 139 chu kỳ tới HALT, 7 lần ghi
+PASS V3reg_rst_rst_cycles_match_clean
+PASS V3reg_rst_v1_mvi_R0
+PASS V3reg_rst_v1_sub_neg
+PASS V3reg_rst_v1_mv_add
+PASS V3reg_rst_v1_add_wrap
+PASS V3reg_rst_v1_mvi_R4
+PASS V3reg_rst_v1_mv_R5_R7_is_next_pc
+PASS V3reg_rst_v1_regress_iss_halted
+PASS V3reg_rst_v1_regress_iss_cycles
+PASS V3reg_rst_v1_regress_iss_mem_512_match
+PASS V3reg_idle_v1_regress_no_write_while_run0
+PASS V3reg_idle_v1_regress_ADDR_still_while_run0
+PASS V3reg_idle_v1_regress_reached_halt
+PASS V3reg_idle_v1_regress_no_unexpected_write
+INFO V3reg_idle_v1_regress: 139 chu kỳ tới HALT, 7 lần ghi
+PASS V3reg_idle_v1_mvi_R0
+PASS V3reg_idle_v1_sub_neg
+PASS V3reg_idle_v1_mv_add
+PASS V3reg_idle_v1_add_wrap
+PASS V3reg_idle_v1_mvi_R4
+PASS V3reg_idle_v1_mv_R5_R7_is_next_pc
+PASS V3reg_idle_v1_regress_iss_halted
+PASS V3reg_idle_v1_regress_iss_cycles
+PASS V3reg_idle_v1_regress_iss_mem_512_match
+PASS V3_addf_vectors_reached_halt
+PASS V3_addf_vectors_no_unexpected_write
+INFO V3_addf_vectors: 713 chu kỳ tới HALT, 24 lần ghi
+PASS V3_addf_0_070_plus_070
+PASS V3_addf_1_068_plus_168
+PASS V3_addf_2_18b_plus_068
+PASS V3_addf_3_0a0_plus_071
+PASS V3_addf_4_0a0_plus_171
+PASS V3_addf_5_068_plus_068
+PASS V3_addf_6_0ef_plus_0ef
+PASS V3_addf_7_1c4_plus_19c
+PASS V3_addf_8_102_plus_0e4
+PASS V3_addf_9_178_plus_0bc
+PASS V3_addf_10_0b6_plus_1e4
+PASS V3_addf_11_1b7_plus_153
+PASS V3_addf_12_121_plus_1e1
+PASS V3_addf_13_1c5_plus_182
+PASS V3_addf_14_162_plus_035
+PASS V3_addf_15_112_plus_156
+PASS V3_addf_16_1fd_plus_1f4
+PASS V3_addf_17_13b_plus_158
+PASS V3_addf_18_0b2_plus_05c
+PASS V3_addf_19_11e_plus_19e
+PASS V3_addf_20_19e_plus_0ee
+PASS V3_addf_21_110_plus_176
+PASS V3_addf_22_163_plus_0c0
+PASS V3_addf_vectors_iss_halted
+PASS V3_addf_vectors_iss_cycles
+PASS V3_addf_vectors_iss_mem_512_match
+PASS V3_addf_mix_reached_halt
+PASS V3_addf_mix_no_unexpected_write
+INFO V3_addf_mix: 123 chu kỳ tới HALT, 5 lần ghi
+PASS V3_addf_RxRx_1_1
+PASS V3_add_after_addf
+PASS V3_addf_1.5_1
+PASS V3_mvnz_ignores_fpu
+PASS V3_addf_mix_iss_halted
+PASS V3_addf_mix_iss_cycles
+PASS V3_addf_mix_iss_mem_512_match
+INFO V3 coverage: mv=8 mvi=111 add=54 sub=9 ld=5 st=68 mvnz=8(taken=5,not=3) addf=25 | Rx=R7:7 Rx=Ry:48
+ALL PASS
+- labs/lab6_cpu_v3/tb/tb_v3_proc.sv:114: Verilog $finish

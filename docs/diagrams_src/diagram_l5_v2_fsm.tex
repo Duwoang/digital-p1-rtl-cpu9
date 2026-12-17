@@ -1,0 +1,22 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\input{fsm_style.tex}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+  \node[st] (T0) at (0,0)    {T0};
+  \node[st] (T1) at (2.9,0)  {T1};
+  \node[st] (T2) at (5.8,0)  {T2};
+  \node[st] (T3) at (8.7,0)  {T3};
+  \node[st] (T4) at (13.0,0) {T4};
+  \node[st] (T5) at (15.9,0) {T5};
+  \draw[tr] (-2.4,0) -- node[cond, above, pos=0.4] {Resetn=0} (T0);
+  \draw[tr] (T0) to[out=120, in=60, looseness=6] node[cond, above] {Run=0} (T0);
+  \draw[tr] (T0) -- node[cond, above] {Run=1} (T1);
+  \draw[tr] (T1) -- (T2);
+  \draw[tr] (T2) -- (T3);
+  \draw[tr] (T3) -- node[cond, above, align=center] {mvi, add, sub,\\ld, st} (T4);
+  \draw[tr] (T4) -- (T5);
+  \draw[tr] (T3) to[bend right=38] node[cond, above] {mv, mvnz, 111} (T0);
+  \draw[tr] (T5) to[bend left=24] (T0);
+\end{tikzpicture}
+\end{document}

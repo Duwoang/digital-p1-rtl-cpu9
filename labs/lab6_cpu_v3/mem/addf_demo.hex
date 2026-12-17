@@ -1,0 +1,18 @@
+// sinh bởi scripts/asm9.py từ labs/lab6_cpu_v3/mem/addf_demo.asm — đừng sửa tay
+040  //   0: mvi  R0,#0x070
+070  //   1:   (immediate)
+048  //   2: mvi  R1,#0x068
+068  //   3:   (immediate)
+058  //   4: mvi  R3,#1
+001  //   5:   (immediate)
+070  //   6: mvi  R6,#LEDS
+080  //   7:   (immediate)
+1c1  //   8: addf R0,R1
+146  //   9: st   R0,[R6]
+050  //  10: mvi  R2,#DELAY
+003  //  11:   (immediate)
+02f  //  12: mv   R5,R7
+0d3  //  13: sub  R2,R3
+1bd  //  14: mvnz R7,R5
+078  //  15: mvi  R7,#main
+008  //  16:   (immediate)

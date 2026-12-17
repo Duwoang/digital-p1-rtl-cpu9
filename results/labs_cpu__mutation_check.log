@@ -1,0 +1,19 @@
+BASELINE labs/lab4_cpu_v1/tb_e1_proc: ALL PASS
+BASELINE labs/lab5_cpu_v2/tb_v2_proc: ALL PASS
+BASELINE labs/lab5_cpu_v2/tb_v2_system: ALL PASS
+BASELINE labs/lab6_cpu_v3/tb_fpu9: ALL PASS
+BASELINE labs/lab6_cpu_v3/tb_v3_proc: ALL PASS
+MUTANT [opcode] L4 sub dung AddSub=0 (labs/lab4_cpu_v1/proc.sv, tb_e1_proc): bi bat, 5 dong FAIL
+MUTANT [opcode] L5 mvnz luon thuc hien (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 10 dong FAIL
+MUTANT [bus] L4 mvi tat DINout (labs/lab4_cpu_v1/proc.sv, tb_e1_proc): bi bat, 33 dong FAIL
+MUTANT [bus] L6 addf chon nham Gout=10 (labs/lab6_cpu_v3/proc.sv, tb_v3_proc): bi bat, 34 dong FAIL
+MUTANT [timing] L5 bo T1 cho fetch RAM (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 95 dong FAIL
+MUTANT [timing] L4 add nham Done o T2 (labs/lab4_cpu_v1/proc.sv, tb_e1_proc): bi bat, 36 dong FAIL
+MUTANT [memory] L5 bo giai ma A8A7 RAM (labs/lab5_cpu_v2/top_sys.sv, tb_v2_system): bi bat, 6 dong FAIL
+MUTANT [memory] L5 st lay nham Ry vao DOUT (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 79 dong FAIL
+MUTANT [fpu] L6 fpu9 tat co ov (labs/lab6_cpu_v3/fpu9_addsub.sv, tb_fpu9): bi bat, 22 dong FAIL
+MUTANT [fpu] L6 fpu9 bo chuan hoa trai (labs/lab6_cpu_v3/fpu9_normalize.sv, tb_fpu9): bi bat, 22 dong FAIL
+MUTANT [reset] L5 bo reset FSM Tstep_Q (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 2 dong FAIL
+MUTANT [reset] L5 bo reset FF W (labs/lab5_cpu_v2/proc.sv, tb_v2_proc): bi bat, 24 dong FAIL
+EQUIV_CHECK [timing] L5 st bo T5 (T4->T0) (labs/lab5_cpu_v2/proc.sv, tb_v2_proc+sys): dat ky vong (8 dong _iss_cycles lech, 512 tu & tb_v2_system van PASS)
+== 12/12 loi co y bi bat (6 lop loi) + 1 ca kiem tuong duong A7 (st bo T5) dat ==

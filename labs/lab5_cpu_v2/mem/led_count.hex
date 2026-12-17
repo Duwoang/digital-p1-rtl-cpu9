@@ -1,0 +1,19 @@
+// sinh bởi scripts/asm9.py từ labs/lab5_cpu_v2/mem/led_count.asm — đừng sửa tay
+040  //   0: mvi  R0,#0
+000  //   1:   (immediate)
+048  //   2: mvi  R1,#1
+001  //   3:   (immediate)
+070  //   4: mvi  R6,#LEDS+main
+088  //   5:   (immediate)
+060  //   6: mvi  R4,#0x07F
+07f  //   7:   (immediate)
+146  //   8: st   R0,[R6]
+164  //   9: st   R4,[R4]
+050  //  10: mvi  R2,#DELAY
+003  //  11:   (immediate)
+02f  //  12: mv   R5,R7
+0d1  //  13: sub  R2,R1
+1bd  //  14: mvnz R7,R5
+081  //  15: add  R0,R1
+078  //  16: mvi  R7,#main
+008  //  17:   (immediate)

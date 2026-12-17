@@ -1,0 +1,27 @@
+// sinh bởi scripts/asm9.py từ labs/lab4_cpu_v1/mem/prog_e2.asm — đừng sửa tay
+040  //   0: mvi R0,#3
+003  //   1:   (immediate)
+050  //   2: mvi R2,#0x10
+010  //   3:   (immediate)
+060  //   4: mvi R4,#100
+064  //   5:   (immediate)
+068  //   6: mvi R5,#-1
+1ff  //   7:   (immediate)
+070  //   8: mvi R6,#2
+002  //   9:   (immediate)
+078  //  10: mvi R7,#0x0FF
+0ff  //  11:   (immediate)
+00c  //  12: mv  R1,R4
+01a  //  13: mv  R3,R2
+050  //  14: mvi R2,#5
+005  //  15:   (immediate)
+060  //  16: mvi R4,#-6
+1fa  //  17:   (immediate)
+09f  //  18: add R3,R7
+090  //  19: add R2,R0
+0ee  //  20: sub R5,R6
+009  //  21: mv  R1,R1
+012  //  22: mv  R2,R2
+01b  //  23: mv  R3,R3
+024  //  24: mv  R4,R4
+02d  //  25: mv  R5,R5

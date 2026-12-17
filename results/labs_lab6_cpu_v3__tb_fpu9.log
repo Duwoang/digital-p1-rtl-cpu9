@@ -1,0 +1,13 @@
+PASS T01_add_1_1_eq_2
+PASS T02_sub_1_1_zero
+PASS T03_add_0.75_neg0.75_zero
+PASS T04_add_neg3.375_0.75
+PASS T05_sub_0.75_neg0.75
+PASS T06_add_248_248_ov
+PASS T07_add_8_1.0625_trunc
+PASS T08_sub_8_1.0625_guard
+INFO exhaustive (GUARD=0, UF_FLUSH=1, E_MAX=14): ok=457128 zero=1024 ov=63488 uf=2648 mismatch=0
+PASS T09a_exhaustive_524288_mismatch
+PASS T09b_all_classes_seen
+ALL PASS
+- labs/lab6_cpu_v3/tb/tb_fpu9.sv:101: Verilog $finish

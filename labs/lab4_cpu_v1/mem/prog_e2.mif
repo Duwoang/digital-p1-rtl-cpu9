@@ -1,0 +1,35 @@
+-- sinh bởi scripts/asm9.py từ labs/lab4_cpu_v1/mem/prog_e2.asm
+WIDTH=9;
+DEPTH=32;
+ADDRESS_RADIX=UNS;
+DATA_RADIX=BIN;
+
+CONTENT BEGIN
+	[0..31] : 000000000;
+	0 : 001000000;  -- mvi R0,#3
+	1 : 000000011;  --   (immediate)
+	2 : 001010000;  -- mvi R2,#0x10
+	3 : 000010000;  --   (immediate)
+	4 : 001100000;  -- mvi R4,#100
+	5 : 001100100;  --   (immediate)
+	6 : 001101000;  -- mvi R5,#-1
+	7 : 111111111;  --   (immediate)
+	8 : 001110000;  -- mvi R6,#2
+	9 : 000000010;  --   (immediate)
+	10 : 001111000;  -- mvi R7,#0x0FF
+	11 : 011111111;  --   (immediate)
+	12 : 000001100;  -- mv  R1,R4
+	13 : 000011010;  -- mv  R3,R2
+	14 : 001010000;  -- mvi R2,#5
+	15 : 000000101;  --   (immediate)
+	16 : 001100000;  -- mvi R4,#-6
+	17 : 111111010;  --   (immediate)
+	18 : 010011111;  -- add R3,R7
+	19 : 010010000;  -- add R2,R0
+	20 : 011101110;  -- sub R5,R6
+	21 : 000001001;  -- mv  R1,R1
+	22 : 000010010;  -- mv  R2,R2
+	23 : 000011011;  -- mv  R3,R3
+	24 : 000100100;  -- mv  R4,R4
+	25 : 000101101;  -- mv  R5,R5
+END;

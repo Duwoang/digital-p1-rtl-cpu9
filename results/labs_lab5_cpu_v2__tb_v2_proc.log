@@ -1,0 +1,94 @@
+PASS V2_v1_regress_reached_halt
+PASS V2_v1_regress_no_unexpected_write
+INFO V2_v1_regress: 139 chu kỳ tới HALT, 7 lần ghi
+PASS V2_v1_mvi_R0
+PASS V2_v1_sub_neg
+PASS V2_v1_mv_add
+PASS V2_v1_add_wrap
+PASS V2_v1_mvi_R4
+PASS V2_v1_mv_R5_R7_is_next_pc
+PASS V2_v1_regress_iss_halted
+PASS V2_v1_regress_iss_cycles
+PASS V2_v1_regress_iss_mem_512_match
+PASS V2_ldst_reached_halt
+PASS V2_ldst_no_unexpected_write
+INFO V2_ldst: 107 chu kỳ tới HALT, 6 lần ghi
+PASS V2_st_mem40
+PASS V2_st_mem41
+PASS V2_preload_untouched
+PASS V2_ld_after_st
+PASS V2_ld_R5
+PASS V2_ld_RxRy_same
+PASS V2_ldst_iss_halted
+PASS V2_ldst_iss_cycles
+PASS V2_ldst_iss_mem_512_match
+PASS V2_mvnz_reached_halt
+PASS V2_mvnz_no_unexpected_write
+INFO V2_mvnz: 175 chu kỳ tới HALT, 4 lần ghi
+PASS V2_loop_5_iterations
+PASS V2_mvnz_not_taken
+PASS V2_mvnz_taken
+PASS V2_mvnz_iss_halted
+PASS V2_mvnz_iss_cycles
+PASS V2_mvnz_iss_mem_512_match
+PASS V2_jump_reached_halt
+PASS V2_jump_no_unexpected_write
+INFO V2_jump: 81 chu kỳ tới HALT, 4 lần ghi
+PASS V2_jump_mvi_R7_skips
+PASS V2_jump_mv_R7_skips
+PASS V2_jump_target_runs
+PASS V2_jump_iss_halted
+PASS V2_jump_iss_cycles
+PASS V2_jump_iss_mem_512_match
+PASS V2_boundary_reached_halt
+PASS V2_boundary_no_unexpected_write
+INFO V2_boundary: 75 chu kỳ tới HALT, 4 lần ghi
+PASS V2_ld_addr_000
+PASS V2_ld_addr_1FE
+PASS V2_st_addr_1FE
+PASS V2_boundary_iss_halted
+PASS V2_boundary_iss_cycles
+PASS V2_boundary_iss_mem_512_match
+PASS V2_rst_v1_regress_W_low_in_reset
+PASS V2_rst_v1_regress_reached_halt
+PASS V2_rst_v1_regress_no_unexpected_write
+INFO V2_rst_v1_regress: 139 chu kỳ tới HALT, 7 lần ghi
+PASS V2_rst_rst_cycles_match_clean
+PASS V2_rst_v1_mvi_R0
+PASS V2_rst_v1_sub_neg
+PASS V2_rst_v1_mv_add
+PASS V2_rst_v1_add_wrap
+PASS V2_rst_v1_mvi_R4
+PASS V2_rst_v1_mv_R5_R7_is_next_pc
+PASS V2_rst_v1_regress_iss_halted
+PASS V2_rst_v1_regress_iss_cycles
+PASS V2_rst_v1_regress_iss_mem_512_match
+PASS V2_idle_v1_regress_no_write_while_run0
+PASS V2_idle_v1_regress_ADDR_still_while_run0
+PASS V2_idle_v1_regress_reached_halt
+PASS V2_idle_v1_regress_no_unexpected_write
+INFO V2_idle_v1_regress: 139 chu kỳ tới HALT, 7 lần ghi
+PASS V2_idle_v1_mvi_R0
+PASS V2_idle_v1_sub_neg
+PASS V2_idle_v1_mv_add
+PASS V2_idle_v1_add_wrap
+PASS V2_idle_v1_mvi_R4
+PASS V2_idle_v1_mv_R5_R7_is_next_pc
+PASS V2_idle_v1_regress_iss_halted
+PASS V2_idle_v1_regress_iss_cycles
+PASS V2_idle_v1_regress_iss_mem_512_match
+PASS V2_cross_patch_is_mvi_R7
+PASS V2_cross_v1_reached_halt
+PASS V2_cross_v1_no_unexpected_write
+INFO V2_cross_v1: 179 chu kỳ tới HALT, 7 lần ghi
+PASS V2_cross_R0
+PASS V2_cross_R1
+PASS V2_cross_R2
+PASS V2_cross_R4
+PASS V2_cross_R5
+PASS V2_cross_v1_iss_halted
+PASS V2_cross_v1_iss_cycles
+PASS V2_cross_v1_iss_mem_512_match
+INFO V2 coverage: mv=17 mvi=65 add=32 sub=9 ld=5 st=46 mvnz=7(taken=5,not=2) op111=1 | Rx=R7:7 Rx=Ry:27
+ALL PASS
+- labs/lab5_cpu_v2/tb/tb_v2_proc.sv:57: Verilog $finish

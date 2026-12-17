@@ -1,0 +1,52 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=2.3mm]}, font=\small]
+  \tikzset{net/.style={font=\scriptsize\ttfamily, fill=yellow!15, draw=black!40, inner sep=1.5pt, rounded corners=1pt}}
+  % ---- bus multiplexer ----
+  \draw[line width=0.9pt, fill=orange!8] (0.6,1.7) -- (1.6,1.1) -- (1.6,-1.1) -- (0.6,-1.7) -- cycle;
+  \node[font=\scriptsize, anchor=west] at (0.62, 1.0) {\texttt{DIN}};
+  \node[font=\scriptsize, anchor=west] at (0.62, 0.0) {\texttt{G}};
+  \node[font=\scriptsize, anchor=west] at (0.62,-1.0) {\texttt{R}};
+  \draw[wire,<-] (1.1,1.4) -- ++(0,0.75) node[net, above] {DINout, Gout, Rout[7:0]};
+
+  % ---- BusWires ----
+  \draw[bus,->] (1.6,0) -- (13.6,0) node[right] {\texttt{BusWires[8:0]}};
+  \buswidth{2.3,0}{9}
+
+  % ---- R0..R7 ----
+  \regblk{R}{3.8,-1.6}{\texttt{R0..R7}}{1.7cm}{0.9cm}
+  \draw[bus,->] (3.8,0) -- (R.north); \node[dot] at (3.8,0) {};
+  \draw[wire,<-] (R.west) -- ++(-0.45,0) node[net, left] {Rin[7:0]};
+  \draw[bus] (R.east) -- (4.95,-1.6) -- (4.95,-3.6) -- (-0.4,-3.6) -- (-0.4,-1.0);
+  \draw[bus,->] (-0.4,-1.0) -- (0.6,-1.0);
+  \buswidth{2.0,-3.6}{8$\times$9}
+
+  % ---- A, addsub9, G ----
+  \regblk{A}{7.4,-1.6}{\texttt{A}}{1.2cm}{0.9cm}
+  \draw[bus,->] (7.4,0) -- (A.north); \node[dot] at (7.4,0) {};
+  \draw[wire,<-] (A.west) -- ++(-0.45,0) node[net, left] {Ain};
+  \node[blk, minimum width=2.0cm, minimum height=0.9cm] (AS) at (8.5,-3.3) {\texttt{addsub9}};
+  \draw[bus,->] (A.east) -- (8.1,-1.6) -- (8.1,-2.85);
+  \draw[bus,->] (9.0,0) -- (9.0,-2.85); \node[dot] at (9.0,0) {};
+  \draw[wire,<-] (AS.south) -- ++(0,-0.4) node[net, below] {AddSub};
+  \regblk{G}{11.0,-1.6}{\texttt{G}}{1.2cm}{0.9cm}
+  \draw[bus,->] (AS.east) -- (10.0,-3.3) -- (10.0,-1.6) -- (G.west);
+  \draw[wire,<-] (G.north) -- ++(0,0.45) node[net, above] {Gin};
+  \draw[bus] (G.east) -- (11.9,-1.6) -- (11.9,-4.8) -- (-0.8,-4.8) -- (-0.8,0);
+  \draw[bus,->] (-0.8,0) -- (0.6,0);
+
+  % ---- DIN, IR, control FSM ----
+  \draw[bus,->] (-1.8,1.0) node[left] {\texttt{DIN[8:0]}} -- (0.6,1.0);
+  \draw[bus] (-1.2,1.0) -- (-1.2,2.9) -- (9.0,2.9); \node[dot] at (-1.2,1.0) {};
+  \regblk{IR}{9.0,1.6}{\texttt{IR}}{1.2cm}{0.9cm}
+  \draw[bus,->] (9.0,2.9) -- (IR.north);
+  \draw[wire,<-] (IR.west) -- ++(-0.45,0) node[net, left] {IRin};
+  \node[blk, fill=orange!10, minimum width=2.3cm, minimum height=1.3cm] (FSM) at (12.3,1.6) {Control FSM\\\scriptsize\texttt{T0..T3}};
+  \draw[bus,->] (IR.east) -- node[above, font=\scriptsize] {\texttt{IR}} (FSM.west);
+  \draw[wire,<-] ($(FSM.north)+(-0.5,0)$) -- ++(0,0.5) node[above] {\texttt{Run}};
+  \draw[wire,<-] ($(FSM.north)+(0.5,0)$) -- ++(0,0.5) node[above] {\texttt{Resetn}};
+  \draw[wire,->] ($(FSM.east)+(0,0.3)$) -- ++(0.9,0) node[right] {\texttt{Done}};
+  \draw[wire,->] ($(FSM.east)+(0,-0.3)$) -- ++(0.9,0) node[net, right, align=left] {IRin, Rin, Rout, Ain, Gin,\\Gout, DINout, AddSub};
+\end{tikzpicture}
+\end{document}

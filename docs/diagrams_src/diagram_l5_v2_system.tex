@@ -1,0 +1,42 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=2.3mm]}, font=\small]
+  \tikzset{net/.style={font=\scriptsize\ttfamily, fill=yellow!15, draw=black!40, inner sep=1.5pt, rounded corners=1pt}}
+  % sync2 + proc
+  \regblk{SY}{0,0}{\texttt{sync2}}{1.6cm}{0.9cm}
+  \node[blk, fill=orange!10, minimum width=2.6cm, minimum height=2.8cm] (P) at (3.6,0.7) {\texttt{proc} (V2)};
+  \draw[wire,->] (-1.9,0) node[left] {\texttt{Run}} -- (SY.west);
+  \draw[wire,->] (SY.east) -- node[above, font=\scriptsize\ttfamily] {run\_sync} (SY.east -| P.west);
+  % proc -> RAM
+  \node[blk, minimum width=2.8cm, minimum height=2.4cm] (RAM) at (10.6,0.8) {};
+  \node[anchor=east] at ($(RAM.east)+(-0.15,-0.2)$) {\texttt{ram128x9}};
+  \draw[line width=0.8pt] ($(RAM.south)+(-0.16,0)$) -- ($(RAM.south)+(0,0.22)$) -- ($(RAM.south)+(0.16,0)$);
+  \node[font=\scriptsize, anchor=west] at ($(RAM.west)+(0,0.8)$) {\texttt{address}};
+  \node[font=\scriptsize, anchor=west] at ($(RAM.west)+(0,-0.2)$) {\texttt{data}};
+  \node[font=\scriptsize, anchor=west] at ($(RAM.west)+(0,-0.8)$) {\texttt{wren}};
+  \node[font=\scriptsize, anchor=east] at ($(RAM.east)+(0,0.8)$) {\texttt{q}};
+  \draw[bus,->] ($(P.east)+(0,0.9)$) -- node[above, font=\scriptsize, pos=0.3] {\texttt{ADDR[8:0]}} ($(RAM.west)+(0,0.8)$);
+  \node[font=\scriptsize, anchor=south] at (8.4,1.62) {\texttt{[6:0]}};
+  \draw[bus,->] ($(P.east)+(0,-0.1)$) -- node[above, font=\scriptsize, pos=0.3] {\texttt{DOUT[8:0]}} ($(RAM.west)+(0,-0.2)$);
+  \draw[wire,<-] ($(RAM.west)+(0,-0.8)$) -- ++(-0.5,0) node[net, left] {W$\cdot$(A8A7=00)};
+  \draw[wire,->] ($(P.east)+(0,-1.0)$) -- ++(0.8,0) node[right] {\texttt{W}};
+  % q -> DIN
+  \draw[bus] ($(RAM.east)+(0,0.8)$) -- (12.6,1.6) -- (12.6,2.8) -- (1.6,2.8) -- (1.6,1.6);
+  \draw[bus,->] (1.6,1.6) -- (P.west |- 0,1.6);
+  \node[font=\scriptsize, anchor=south] at (7.0,2.8) {\texttt{DIN[8:0]}};
+  % LEDR
+  \regblk{LED}{10.6,-2.1}{\texttt{LEDR}}{1.6cm}{0.9cm}
+  \draw[bus,->] (6.6,0.6) -- (6.6,-2.3) -- ($(LED.west)+(0,-0.2)$); \node[dot] at (6.6,0.6) {};
+  \draw[wire,<-] ($(LED.north)$) -- ++(0,0.45) node[net, above] {W$\cdot$(A8A7=01)};
+  \draw[bus,->] (LED.east) -- ++(1.2,0) node[right] {\texttt{LEDR[8:0]}};
+  \draw[wire,<-] ($(LED.south)+(0.5,0)$) -- ++(0,-0.4) node[net, below] {Resetn};
+  % clock / reset
+  \draw[wire] (-1.9,-1.4) node[left] {\texttt{Clock}} -- (0,-1.4);
+  \draw[wire,->] (0,-1.4) -- (SY.south);
+  \draw[wire] (0,-1.4) -- (3.0,-1.4); \draw[wire,->] (3.0,-1.4) -- ($(P.south)+(-0.6,0)$); \node[dot] at (0,-1.4) {};
+  \draw[wire] (-1.9,-2.0) node[left] {\texttt{Resetn}} -- (4.2,-2.0);
+  \draw[wire,->] (4.2,-2.0) -- ($(P.south)+(0.6,0)$);
+  \draw[wire,->] (0.5,-2.0) -- ($(SY.south)+(0.5,0)$); \node[dot] at (0.5,-2.0) {};
+\end{tikzpicture}
+\end{document}

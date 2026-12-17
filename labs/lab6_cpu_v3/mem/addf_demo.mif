@@ -1,0 +1,26 @@
+-- sinh bởi scripts/asm9.py từ labs/lab6_cpu_v3/mem/addf_demo.asm
+WIDTH=9;
+DEPTH=128;
+ADDRESS_RADIX=UNS;
+DATA_RADIX=BIN;
+
+CONTENT BEGIN
+	[0..127] : 000000000;
+	0 : 001000000;  -- mvi  R0,#0x070
+	1 : 001110000;  --   (immediate)
+	2 : 001001000;  -- mvi  R1,#0x068
+	3 : 001101000;  --   (immediate)
+	4 : 001011000;  -- mvi  R3,#1
+	5 : 000000001;  --   (immediate)
+	6 : 001110000;  -- mvi  R6,#LEDS
+	7 : 010000000;  --   (immediate)
+	8 : 111000001;  -- addf R0,R1
+	9 : 101000110;  -- st   R0,[R6]
+	10 : 001010000;  -- mvi  R2,#DELAY
+	11 : 000000011;  --   (immediate)
+	12 : 000101111;  -- mv   R5,R7
+	13 : 011010011;  -- sub  R2,R3
+	14 : 110111101;  -- mvnz R7,R5
+	15 : 001111000;  -- mvi  R7,#main
+	16 : 000001000;  --   (immediate)
+END;
