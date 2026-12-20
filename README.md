@@ -1,65 +1,96 @@
 # 9-bit Multi-Cycle Processor in SystemVerilog (V1 → V3)
 
-Course-based RTL project (HCMUT digital design labs, adapted from the Intel FPGA University Program processor exercises) taken further on the verification side. It moves from 8-bit datapaths and FSMs (Labs 1–3) to a 9-bit multi-cycle processor built in three versions (**V1 shared bus → V2 PC + RAM → V3 FPU integration**), where every upgrade must keep the previous instruction suites passing.
+Course-based RTL project (HCMUT digital design labs, adapted from the Intel FPGA University Program processor exercises), taken further on the verification and timing side. It goes from 8-bit datapaths and FSMs (Labs 1–3) to a 9-bit multi-cycle processor built in three versions (**V1 shared bus → V2 PC + RAM → V3 FPU**); every version must keep passing the previous instruction suites.
 
-What this repository adds beyond the handouts (see AI Assistance below for who wrote what): an independent instruction-set simulator (ISS) that checks all `512` memory words and the cycle count of every program, exhaustive FPU sweeps, mutation (fault-injection) checks, X-randomized reset runs, and Quartus timing analysis of each CPU version. Every `PASS` below is backed by a committed log.
+Author: **DungHoang**, Electronics & Telecommunications student at HCMUT.
 
-## Architecture Evolution (`V1 → V2 → V3`)
+## At a Glance
 
-| Step | What was added | Core engineering takeaway | Where |
-|---|---|---|---|
-| **Lab 1–2** | 8-bit datapaths (`adder_n`, `mult8`, `alu8`), 9-state FSM (`one-hot`, `one-hot0`, `binary`), shift-reg detector, Morse encoder | Carry vs signed overflow; `User-Encoded` (`4` reg, `5` ALUT) vs `One-Hot` (`8` reg, `12` ALUT) trade-offs in Cyclone V | [`labs/lab1_accum_mult`](labs/lab1_accum_mult), [`labs/lab2_fsm_morse`](labs/lab2_fsm_morse) |
-| **Lab 3** | Combinational 8-bit floating-point adder/subtractor (`fpu8_addsub`) | Bit-level arithmetic policies (`GUARD`, truncation, underflow flush, overflow) must be locked before coding RTL | [`labs/lab3_fpu8`](labs/lab3_fpu8) |
-| **Lab 4 → V1** | 9-bit shared-bus CPU (`proc`), `T0–T3` FSM, `counter5` + `rom32x9` | Every instruction maps deterministically to cycle-by-cycle micro-operations | [`labs/lab4_cpu_v1`](labs/lab4_cpu_v1) |
-| **Lab 5 → V2** | `R7` as PC (`pc_count`), synchronous `ram128x9`, `ld`/`st`/`mvnz`, 2-FF `sync2`, `LEDR` | Synchronous RAM read latency forces dedicated wait cycles in the fetch FSM (`T0–T2`) | [`labs/lab5_cpu_v2`](labs/lab5_cpu_v2) |
-| **Lab 6 → V3** | Combinational 9-bit FPU (`fpu9_addsub`), `AF`/`BF`/`GF` regs, 2-bit `Gout`, `addf` | Registering `BF` in `T4` breaks `IR → BusWires → fpu9_addsub → GF` (`v1.0: 58.52 MHz → v1.1: 93.23 MHz`, `+59.3%`; `~1.37×` net on `addf` despite `6→7` cycles, `~1.59×` on other ops) | [`labs/lab6_cpu_v3`](labs/lab6_cpu_v3) |
+| | |
+| :--- | :--- |
+| **Design** | Labs 1–3: 8-bit adder / multiplier / ALU, 9-state FSM in 3 encodings, Morse encoder, 8-bit floating-point adder. Labs 4–6: 9-bit CPU with 8 instructions (`mv`, `mvi`, `add`, `sub`, `ld`, `st`, `mvnz`, `addf`), PC in `R7`, synchronous RAM, memory-mapped LEDs, 9-bit FPU |
+| **Verification** | 21 / 21 testbenches pass (Verilator 5.020); an independent instruction-set simulator (ISS) checks all 512 memory words and the cycle count of every CPU program; exhaustive FPU sweeps; 12 / 12 CPU mutants + 4 / 4 FSM mutants caught; 18 / 18 X-randomized reset runs; lint clean on all 7 labs |
+| **FPGA** (Quartus 18.1, Cyclone V `5CSXFC6D6F31C6`) | 15 targets synthesize; 50 MHz STA for the V2 and V3 systems |
 
-![CPU V3 Datapath](labs/lab6_cpu_v3/docs/diagram_v3_datapath.png)
+Status per lab: [STATUS.md](STATUS.md) · bug log: [notes/bugs.md](notes/bugs.md) · tool versions: [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md)
 
-## Verification Methodology & Key Results
+## Key Results
 
-- **Two-layer self-checking testbenches:** hand-computed directed cases paired with exhaustive sweeps (`131,072` cases on 8-bit FPU; `524,288` on 9-bit FPU) or an independent ISS checking all `512` memory words and cycle counts.
-- **Mutation / fault injection:** `12/12` intentional RTL mutations caught across `6` fault classes (`opcode`, `bus`, `timing`, `memory`, `fpu`, `reset`), plus `1` equivalence check confirming `st` skipping `T5` via [`scripts/mutation_check_cpu.sh`](scripts/mutation_check_cpu.sh), alongside `4/4` mutants in [`scripts/mutation_check_lab2.sh`](scripts/mutation_check_lab2.sh).
-- **X-randomization (`XRAND=1`):** `18/18` passes (`6` CPU/system TBs × `3` Verilator seeds with `+verilator+rand+reset+2`) via [`scripts/xrand_check_cpu.sh`](scripts/xrand_check_cpu.sh).
-- **Lint & FPGA STA:** `0` Verilator `-Wall` warnings across all `7` labs; Quartus Prime 18.1 Cyclone V (`5CSXFC6D6F31C6`) synthesis across `15` targets + `50 MHz` STA for Lab 5–6.
+| Result | Value | Evidence |
+| :--- | :--- | :--- |
+| FPU exhaustive sweeps | 8-bit: 131,072 cases, 9-bit: 524,288 cases, 0 mismatches | [fpu8 log](results/labs_lab3_fpu8__tb_fpu8.log) · [fpu9 log](results/labs_lab6_cpu_v3__tb_fpu9.log) |
+| CPU V2 system | 119.69 MHz `Fmax`, 135 registers, 1,152 memory bits | [Quartus notes](results/quartus/README.md) |
+| CPU V3 system, timing fix | 58.52 → 93.23 MHz `Fmax` (+59%), 163 registers | [critical path](results/quartus/lab6_top_sys__critical_path.txt) · [Quartus notes](results/quartus/README.md) |
+| FSM encoding (Lab 2) | user-encoded: 4 registers, 5 ALUTs vs one-hot: 8 registers, 12 ALUTs | [user-encoded](results/quartus/lab2_fsm_bin_user__fsm_binary_user.map.rpt) · [one-hot](results/quartus/lab2_fsm_bin_onehot__fsm_binary_onehot.map.rpt) |
+| Mutation / X-randomization | 12 / 12 + 4 / 4 mutants caught; 18 / 18 X-random runs pass | [mutation log](results/labs_cpu__mutation_check.log) · [X-random log](results/labs_cpu__xrand_check.log) |
 
-| Metric | Result | Evidence |
-|---|---|---|
-| Full regression (`bash scripts/regress.sh`) | `21 pass, 0 fail, 0 skip` | [`STATUS.md`](STATUS.md), [`results/`](results) |
-| Verilator lint (`-Wall`) | `7/7` labs PASS (`0` warnings) | [`results/labs_*__lint.log`](results) |
-| FPU 8-bit / 9-bit exhaustive | `131,072` / `524,288` vectors (`0` mismatch) | `results/labs_lab3_fpu8__tb_fpu8.log`, `results/labs_lab6_cpu_v3__tb_fpu9.log` |
-| CPU V2 (`top_sys`, `5CSXFC6D6F31C6`) | `135` reg, `1,152` mem bits, `Fmax = 119.69 MHz` (setup `+11.645 ns`, hold `+0.155 ns`) | [`results/quartus/README.md`](results/quartus/README.md) |
-| CPU V3 (`top_sys`, `5CSXFC6D6F31C6`) | `163` reg, `1,152` mem bits, `Fmax` `v1.0: 58.52 MHz → v1.1: 93.23 MHz` (setup `+9.274 ns`, hold `+0.183 ns`) | [`results/quartus/lab6_top_sys__critical_path.txt`](results/quartus/lab6_top_sys__critical_path.txt) |
+The V3 timing fix: v1.0 fed the FPU's second operand straight from the bus, so one cycle held `IR → decoder → bus → FPU → GF`. v1.1 registers that operand in `BF` first. `addf` takes 7 cycles instead of 6, and the whole CPU runs 1.59× faster (about 1.37× net for `addf` itself).
 
-## Repository Layout & How to Run
+## Architecture Evolution
 
-```text
-common/      shared assertions (check.svh), ISA/FPU reference headers, CPU harness
-labs/        lab0_smoke .. lab6_cpu_v3 (rtl/, tb/, docs/, mem/, README.md)
-constraints/ Quartus timing constraints (top_sys_50mhz.sdc, shared by Lab 5 and Lab 6)
-docs/        toolchain notes (TOOLCHAIN.md) and TikZ diagram sources (diagrams_src/)
-results/     committed simulation logs, mutation logs, and Quartus .map/.sta reports
-notes/       debug bug log (notes/bugs.md)
-scripts/     regress.sh, mutation_check_*.sh, make_waves.sh, asm9.py, quartus_map_all.ps1
-```
+| Step | What was added | Takeaway | Where |
+| :--- | :--- | :--- | :--- |
+| **Labs 1–2** | 8-bit datapaths, 9-state FSM (one-hot, modified one-hot, binary), shift-register detector, Morse encoder | Carry vs signed overflow; FSM encoding changes area | [lab1](labs/lab1_accum_mult) · [lab2](labs/lab2_fsm_morse) |
+| **Lab 3** | Combinational 8-bit floating-point adder / subtractor | Rounding, overflow and underflow rules must be fixed before writing RTL | [lab3](labs/lab3_fpu8) |
+| **Lab 4 → V1** | Shared-bus CPU, `T0–T3` FSM, counter + 32×9 ROM | Each instruction maps to fixed cycle-by-cycle micro-operations | [lab4](labs/lab4_cpu_v1) |
+| **Lab 5 → V2** | `R7` as PC, synchronous 128×9 RAM, `ld` / `st` / `mvnz`, 2-flip-flop `Run` synchronizer, LED register | Synchronous RAM forces a wait cycle in the fetch (`T0–T2`) | [lab5](labs/lab5_cpu_v2) |
+| **Lab 6 → V3** | Combinational 9-bit FPU, `AF` / `BF` / `GF` registers, `addf` | Registering both FPU operands takes the bus off the critical path | [lab6](labs/lab6_cpu_v3) |
+
+![CPU V3 datapath](labs/lab6_cpu_v3/docs/diagram_v3_datapath.png)
+
+## Verification Approach
+
+- **Two layers per testbench:** hand-computed directed cases, plus an exhaustive sweep (FPUs), a 20,000-cycle random run against a model (FSMs) or the ISS (CPUs).
+- **ISS for the CPU:** each program runs on the RTL and on an independent instruction-set simulator; all 512 memory words and the total cycle count must match, so timing bugs fail even when the final data is right.
+- **Regression across versions:** V2 reruns the V1 suite and Lab 4's program; V3 reruns the whole V2 suite.
+- **Mutation checks:** `scripts/mutation_check_cpu.sh` injects 12 known bugs in 6 classes (opcode, bus, timing, memory, FPU, reset) and expects each to fail; one extra mutant (`st` skipping `T5`) is shown to be harmless.
+- **X-randomization:** 6 CPU / system testbenches × 3 seeds with `+verilator+rand+reset+2`, so no test depends on registers starting at 0.
+- `scripts/regress.sh` counts a testbench as PASS only with exit code 0, `ALL PASS` and no `FAIL` line.
+
+## Specifications & Assumptions
+
+- **Instruction format:** 9-bit `IIIXXXYYY` (opcode, `Rx`, `Ry`); in V2 / V3, `mvi` takes its immediate from the next memory word.
+- **Cycles per instruction (V2 / V3, including the 3-cycle fetch):** `mv`, `mvnz`: 4; `mvi`, `add`, `sub`, `ld`, `st`: 6; `addf` (V3 v1.1): 7.
+- **Memory map (V2 / V3):** address bits `A8A7 = 00` → RAM, `01` → LED register.
+- **9-bit FPU policy:** `[8]` sign, `[7:4]` exponent (bias 7), `[3:0]` fraction; no guard bits, truncation, underflow flushed to 0, overflow above exponent 14. The handout does not specify this policy, so it is an assumption documented per lab.
+- **Reset and port names:** repository modules use `rst_n`; Lab 2 keeps `resetn` and Labs 4–6 keep `Resetn` to match the handout port names.
+
+## Limitations
+
+- Functional simulation and Cyclone V synthesis + STA only: no board run (no kit), no Quartus RTL Viewer captures.
+- V3 `Fmax` (93.23 MHz) is still below 100 MHz; the critical path now lies inside the combinational FPU (`BF → FPU → GF`).
+- The FPU policy (truncation, underflow flush) is a documented assumption, not IEEE-754 behavior.
+
+## What I Learned
+
+1. **Synchronous memory changes the control FSM.** A RAM that registers its address needs a wait cycle before the instruction can be latched, which is why fetch takes 3 cycles.
+2. **Check timing, not just final data.** Removing the FSM reset still passed when tests compared only final memory; adding the ISS cycle-count check (and X-randomized reset) made the bug fail.
+3. **Read the critical path before changing the design.** V3's path ran through instruction decode and the bus into the FPU; registering one operand (`BF`) raised `Fmax` by 59% for one extra cycle on `addf`.
+4. **Tools disagree on SystemVerilog.** Code that Verilator accepted failed in Quartus 18.1 (`for (genvar ...)` outside `generate`, `foreach` in `initial`), and a module named `dff` was silently replaced by a Quartus primitive.
+5. **A regression script can lie.** `regress.sh` once ignored the simulator's exit code; a crash after the `ALL PASS` line would have counted as a pass.
+
+## Sources & AI Assistance
+
+- **Sources:** F. Vahid, *Digital Design* (chapters 3–5); course Pre-Labs and Labs 1–6 (HCMUT), not redistributed here. Labs 4–6 follow the course adaptation of the Intel FPGA University Program processor exercises; code given in the handouts (`regn`, `dec3to8`, the ROM template) is marked as such in the source comments.
+- **AI assistance:** AI tools (Claude) helped write the initial testbenches, the ISS / reference models, the automation scripts, starter RTL skeletons and diagrams. The v1.1 V3 timing fix (`BF` register, `T6` step) was implemented with AI assistance and re-verified with the full regression, mutation and X-randomization suites. The micro-operation tables, design assumptions, completion of the RTL from the skeletons, and the simulation and STA analysis are the author's own work, re-run end to end.
+
+## Quick Start
 
 ```bash
-make sim D=labs/lab5_cpu_v2 T=tb_v2_proc          # run one testbench (add WAVE=1 for VCD)
-make regress                                       # run all 21 simulations + 7 lints -> results/
-make sim D=labs/lab4_cpu_v1 T=tb_e1_proc XRAND=1 SEED=1   # randomized X-init (+verilator+rand+reset+2)
-bash scripts/xrand_check_cpu.sh                            # 18-run X-randomization suite -> results/
-bash scripts/mutation_check_cpu.sh                         # fault-injection check (6 fault classes)
+make regress                                         # all 21 testbenches + 7 lints, logs in results/
+make sim D=labs/lab5_cpu_v2 T=tb_v2_proc             # one testbench (add WAVE=1 for a VCD)
+bash scripts/mutation_check_cpu.sh                   # CPU fault-injection check
+bash scripts/xrand_check_cpu.sh                      # X-randomized reset runs
 ```
 
-## Conventions & Limits
+Quartus: `powershell -ExecutionPolicy Bypass -File scripts\quartus_map_all.ps1` ([details](results/quartus/README.md)).
 
-- **Conventions:** `rst_n` in repository modules; Lab 2 keeps `resetn` and Lab 4–6 keep `Resetn` to match course handout port names.
-- **Limits:** Functional simulation (Verilator 5.020) and Cyclone V FPGA A&S/STA (Quartus 18.1) only; no physical DE10-Standard board run and no Quartus GUI RTL Viewer captures. After registering `BF` (`v1.1`), V3 `Fmax` reaches `93.23 MHz` (still below `100 MHz`) because the critical path now lies inside combinational `fpu9_addsub` (`u_bf → u_fpu → u_gf`). P1 serves as the RTL and verification foundation before multi-clock protocols, CDC, and FIFOs (planned in P2–P4).
-- **Next steps (if extended):** Pipeline the 9-bit FPU itself (between align/add and normalize) to push V3 `Fmax` above 100 MHz, complete pin assignments for DE10-Standard board bring-up, and add the standalone FSM mini-system (Gate G2).
-- **AI Assistance:** Initial testbenches, reference verification harnesses/models, automation scripts, and starter templates/diagrams were AI-assisted; RTL design (Lab 2–3; Labs 0–1, 4–6 completed from starter skeletons), micro-op tables, design assumptions, simulations, and STA analysis are my own work re-run end-to-end.
-
-## Sources
-
-- F. Vahid, *Digital Design* (chapters 3–5): FSM, datapath components, RTL design.
-- Course Pre-Labs and Labs 1–6 (HCMUT); handouts are not redistributed here. Parts derived from lab templates are marked in each lab's README.
-- Labs 4–6 follow the course adaptation of the Intel FPGA University Program processor exercises (simple processor → enhanced processor). Code given in the handouts (`regn`, `dec3to8`, the ROM template) is marked as such in the source comments; everything else was written for this repository.
+```text
+common/       shared check macros, ISA / FPU reference models, CPU test harness with the ISS
+labs/         lab0_smoke .. lab6_cpu_v3 (rtl/, tb/, docs/, mem/, README.md)
+constraints/  Quartus timing constraints (50 MHz, shared by Labs 5 and 6)
+docs/         toolchain notes and TikZ diagram sources
+results/      simulation, mutation and X-random logs; Quartus reports
+notes/        bug log
+scripts/      regress, mutation and X-random checks, assembler (asm9.py), Quartus script
+```
