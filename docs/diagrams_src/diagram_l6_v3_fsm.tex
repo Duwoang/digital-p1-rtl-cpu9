@@ -9,6 +9,7 @@
   \node[st] (T3) at (8.7,0)  {T3};
   \node[st] (T4) at (13.0,0) {T4};
   \node[st] (T5) at (15.9,0) {T5};
+  \node[st] (T6) at (18.8,0) {T6};
   \draw[tr] (-2.4,0) -- node[cond, above, pos=0.4] {Resetn=0} (T0);
   \draw[tr] (T0) to[out=120, in=60, looseness=6] node[cond, above] {Run=0} (T0);
   \draw[tr] (T0) -- node[cond, above] {Run=1} (T1);
@@ -17,6 +18,8 @@
   \draw[tr] (T3) -- node[cond, above, align=center] {mvi, add, sub,\\ld, st, addf} (T4);
   \draw[tr] (T4) -- (T5);
   \draw[tr] (T3) to[bend right=38] node[cond, above] {mv, mvnz} (T0);
-  \draw[tr] (T5) to[bend left=24] (T0);
+  \draw[tr] (T5) -- node[cond, above] {addf} (T6);
+  \draw[tr] (T5) to[bend left=24] node[cond, above, pos=0.5] {others} (T0);
+  \draw[tr] (T6) to[bend left=30] (T0);
 \end{tikzpicture}
 \end{document}

@@ -19,7 +19,7 @@ Regenerate everything: `powershell -ExecutionPolicy Bypass -File scripts\quartus
 | Lab 4 Exp2 | `top_e2` (V1) | Auto (4-state one-hot) | 113 | 0 | 14 | 0 errors |
 | Lab 5 | `top_sys` (V2) | Auto (6-state one-hot) | 135 | 1,152 | 12 | 0 errors; `Fmax = 119.69 MHz` (Slow 85C), setup `+11.645 ns` (Slow 85C), hold `+0.155 ns` (Fast 0C) |
 | Lab 6 | `fpu9_addsub` | Auto | 0 | 0 | 30 | 0 errors |
-| Lab 6 | `top_sys` (V3) | Auto (6-state one-hot) | 153 | 1,152 | 12 | 0 errors; `Fmax = 58.52 MHz` (Slow 85C), setup `+2.913 ns` (Slow 85C), hold `+0.171 ns` (Fast 0C) |
+| Lab 6 | `top_sys` (V3) | Auto (7-state one-hot) | 163 | 1,152 | 12 | 0 errors; `Fmax` `v1.0: 58.52 MHz → v1.1: 93.23 MHz` (Slow 85C), setup `+9.274 ns` (Slow 85C), hold `+0.183 ns` (Fast 0C) |
 
 ## Warnings in `.map.rpt`
 
@@ -35,10 +35,12 @@ Regenerate everything: `powershell -ExecutionPolicy Bypass -File scripts\quartus
 - **Lab 2 Exp1 (`fsm_onehot`, `fsm_onehot0`):** `dff` was renamed to `dff_r` to avoid the Quartus `DFF` primitive (Warning 12018 gone); 9 registers.
 - **Lab 2 Exp2, State Machines:** `User-Encoded` keeps the Table 3 codes (`A=0000` … `I=1000`); `One-Hot` re-encodes to a modified one-hot (8 FFs + inverted `state.A`).
 - **Lab 2 Exp4 (`part4`):** Auto re-encodes `state` to 4-bit one-hot and removes `data[3]` (always 0) → 35 = `state` 4 + `data` 3 + `size` 3 + 25-bit counter.
-- **Labs 4–6, State Machines & register counts:** Quartus recognizes the `Tstep_Q` FSM in `proc` and re-encodes it to one-hot (the `T0` bit is inverted so reset is all-zero): `4` FFs (`T0..T3`) in V1, `6` FFs (`T0..T5`) in V2 and V3:
+- **Labs 4–6, State Machines & register counts:** Quartus recognizes the `Tstep_Q` FSM in `proc` and re-encodes it to one-hot (the `T0` bit is inverted so reset is all-zero): `4` FFs (`T0..T3`) in V1, `6` FFs (`T0..T5`) in V2 and V3 `v1.0`, and `7` FFs (`T0..T6`) in V3 `v1.1`:
   - V1 `proc`: `R0..R7` (72) + `IR` (9) + `A` (9) + `G` (9) + `Tstep_Q` (4) = **103**. `top_e2`: 103 + `counter5` (5) + `rom32x9 addr_q` (5) = **113**.
   - V2 `top_sys`: `R0..R6` (63) + `R7/PC` (9) + `IR` (9) + `A` (9) + `G` (9) + `Tstep_Q` (6) + `ADDR` (9) + `DOUT` (9) + `W` (1) + `sync2` (2) + `LEDR` (9) = **135**.
-  - V3 `top_sys`: V2 (`135`) + `AF` (9) + `GF` (9) = **153**.
+  - V3 `top_sys`: `v1.0`: V2 (`135`) + `AF` (9) + `GF` (9) = **153**; `v1.1`: `153` + `BF` (9) + `Tstep_Q.T6` (1) = **163**.
 - **Unconstrained paths (`top_sys` V2 & V3 `.sta.rpt`):** `2` inputs (`Resetn`, `Run`; 29 paths) and `9` outputs (`LEDR[8:0]`; 9 paths) have no I/O delay or false-path constraint in `top_sys_50mhz.sdc`. The constraint covers register-to-register timing only.
-- **Lab 6 critical path (`lab6_top_sys__critical_path.txt`):** adding `fpu9_addsub` lowers `Fmax` from `119.69 MHz` (V2) to `58.52 MHz` (V3). The longest path (Slow 1100mV 85C) runs from `proc:u_proc|regn:u_ir|Q[4]` → `decY` / `Rout` decode → `BusWires` → combinational `fpu9_addsub` → `proc:u_proc|regn:u_gf|Q[8]` (`Data Delay = 16.823 ns`, `Setup Slack = +2.913 ns`).
+- **Lab 6 critical path (`lab6_top_sys__critical_path.txt`):**
+  - `v1.0` (`58.52 MHz`, `Data Delay = 16.823 ns`, `Setup Slack = +2.913 ns`): `proc:u_proc|regn:u_ir|Q[4]` → `decY` / `Rout` decode → `BusWires` → combinational `fpu9_addsub` → `proc:u_proc|regn:u_gf|Q[8]`.
+  - `v1.1` (**`93.23 MHz`**, `Data Delay = 10.433 ns`, `10` logic levels, `Setup Slack = +9.274 ns`, Slow 1100mV 85C): `proc:u_proc|regn:u_bf|Q[2]` → `u_fpu|u_cmp` (`LessThan0`) → `u_fpu|u_alu` (`ShiftRight0` → `ms_aligned` → `Add0`) → `u_fpu|u_norm` (`Add1`) → `u_fpu|result[4]` → `proc:u_proc|regn:u_gf|Q[4]`. Adding `BF`/`T6` removes the IR/bus hop (`+59.3%` `Fmax`), leaving the critical path entirely inside `fpu9_addsub` (still below `100 MHz` / V2 `119.69 MHz`).
 - **RTL Viewer:** no GUI captures yet; run `scripts/quartus_map_all.ps1`, open the `.qpf` under `%TEMP%\p1_quartus\` in Quartus Prime → **Tools → Netlist Viewers → RTL Viewer**.

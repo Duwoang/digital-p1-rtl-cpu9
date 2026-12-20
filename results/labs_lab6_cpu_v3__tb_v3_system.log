@@ -1,3 +1,4 @@
+Archive ar -rcs Vtb_v3_system__ALL.a Vtb_v3_system__ALL.o
 PASS SYS3_led_0
 PASS SYS3_led_1
 PASS SYS3_led_2

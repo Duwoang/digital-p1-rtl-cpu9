@@ -1,4 +1,6 @@
 // proc: 9-bit CPU V3 with the integrated 9-bit FPU and the addf instruction (Lab 6).
+// v1.1 timing fix: both FPU operands are registered (AF at T3, BF at T4) and GF is loaded at T5,
+// so the FPU path starts at AF/BF instead of IR -> decoder -> bus mux; addf takes one extra step (T6).
 module proc (
   input  logic [8:0] DIN,
   input  logic       Resetn,
@@ -8,7 +10,7 @@ module proc (
   output logic [8:0] ADDR,
   output logic       W
 );
-  typedef enum logic [2:0] {T0 = 3'd0, T1 = 3'd1, T2 = 3'd2, T3 = 3'd3, T4 = 3'd4, T5 = 3'd5} state_t;
+  typedef enum logic [2:0] {T0 = 3'd0, T1 = 3'd1, T2 = 3'd2, T3 = 3'd3, T4 = 3'd4, T5 = 3'd5, T6 = 3'd6} state_t;
   state_t Tstep_Q, Tstep_D;
 
   localparam logic [2:0] OP_MV = 3'b000, OP_MVI = 3'b001, OP_ADD  = 3'b010, OP_SUB  = 3'b011,
@@ -17,11 +19,11 @@ module proc (
   logic [8:0] IR;
   logic [2:0] I;
   logic [7:0] Xreg, Yreg, Rin, Rout;
-  logic       IRin, Ain, Gin, AFin, GFin, DINout, AddSub, AddSubF;
+  logic       IRin, Ain, Gin, AFin, BFin, GFin, DINout, AddSub, AddSubF;
   logic [1:0] Gout;     // 10 = G (Addsub), 01 = GF (FPU)
   logic       incr_PC, ADDRin, DOUTin, W_D;
   logic [8:0] R [0:7];
-  logic [8:0] A, G, Sum, AF, GF, SumF, BusWires;
+  logic [8:0] A, G, Sum, AF, BF, GF, SumF, BusWires;
 
   assign I = IR[8:6];
   dec3to8 decX (.W(IR[5:3]), .En(1'b1), .Y(Xreg));
@@ -42,14 +44,15 @@ module proc (
         endcase
       end
       T4:      Tstep_D = T5;
-      T5:      Tstep_D = T0;
+      T5:      Tstep_D = (I == OP_ADDF) ? T6 : T0;
+      T6:      Tstep_D = T0;
       default: Tstep_D = T0;
     endcase
   end
 
   // Control FSM: outputs
   always_comb begin
-    {IRin, Ain, Gin, AFin, GFin, DINout, AddSub, AddSubF, incr_PC, ADDRin, DOUTin, W_D} = '0;
+    {IRin, Ain, Gin, AFin, BFin, GFin, DINout, AddSub, AddSubF, incr_PC, ADDRin, DOUTin, W_D} = '0;
     Gout = 2'b00;
     Rin  = '0;
     Rout = '0;
@@ -111,7 +114,7 @@ module proc (
           end
           OP_ADDF: begin
             Rout = Yreg;
-            GFin = 1'b1;
+            BFin = 1'b1;
           end
           OP_ST: begin
             Rout   = Xreg;
@@ -132,12 +135,17 @@ module proc (
             Rin  = Xreg;
           end
           OP_ADDF: begin
-            Gout = 2'b01;
-            Rin  = Xreg;
+            GFin = 1'b1;   // FPU inputs are now the registers AF and BF
           end
           OP_ST: ;
           default: ;
         endcase
+      end
+      T6: begin
+        if (I == OP_ADDF) begin
+          Gout = 2'b01;
+          Rin  = Xreg;
+        end
       end
       default: ;
     endcase
@@ -154,7 +162,7 @@ module proc (
     end
   end
 
-  // Datapath: R0..R6, R7 (PC), IR, A, G, AF, GF, ADDR, DOUT
+  // Datapath: R0..R6, R7 (PC), IR, A, G, AF, BF, GF, ADDR, DOUT
   genvar i;
   generate
     for (i = 0; i < 7; i++) begin : g_reg
@@ -175,6 +183,7 @@ module proc (
   regn u_a    (.R(BusWires), .Rin(Ain),    .Clock(Clock), .Q(A));
   regn u_g    (.R(Sum),      .Rin(Gin),    .Clock(Clock), .Q(G));
   regn u_af   (.R(BusWires), .Rin(AFin),   .Clock(Clock), .Q(AF));
+  regn u_bf   (.R(BusWires), .Rin(BFin),   .Clock(Clock), .Q(BF));
   regn u_gf   (.R(SumF),     .Rin(GFin),   .Clock(Clock), .Q(GF));
   regn u_addr (.R(BusWires), .Rin(ADDRin), .Clock(Clock), .Q(ADDR));
   regn u_dout (.R(BusWires), .Rin(DOUTin), .Clock(Clock), .Q(DOUT));
@@ -184,7 +193,7 @@ module proc (
   // verilator lint_on UNUSEDSIGNAL
 
   addsub9     u_as  (.A(A),  .B(BusWires), .AddSub(AddSub),  .Sum(Sum));
-  fpu9_addsub u_fpu (.a(AF), .b(BusWires), .s(AddSubF),      .result(SumF), .z(fpu_z), .ov(fpu_ov));
+  fpu9_addsub u_fpu (.a(AF), .b(BF),       .s(AddSubF),      .result(SumF), .z(fpu_z), .ov(fpu_ov));
 
   // Bus multiplexer
   always_comb begin

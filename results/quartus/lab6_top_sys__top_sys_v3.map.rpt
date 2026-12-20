@@ -1,5 +1,5 @@
 Analysis & Synthesis report for top_sys_v3
-Wed Dec 16 18:31:20 2026
+Sun Dec 20 17:20:18 2026
 Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 
 
@@ -32,19 +32,20 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
  24. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_a
  25. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_g
  26. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_af
- 27. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_gf
- 28. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_addr
- 29. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_dout
- 30. Parameter Settings for User Entity Instance: ram128x9:u_ram
- 31. Parameter Settings for Inferred Entity Instance: ram128x9:u_ram|altsyncram:mem_rtl_0
- 32. altsyncram Parameter Settings by Entity Instance
- 33. Port Connectivity Checks: "proc:u_proc|fpu9_addsub:u_fpu"
- 34. Port Connectivity Checks: "proc:u_proc|dec3to8:decY"
- 35. Port Connectivity Checks: "proc:u_proc|dec3to8:decX"
- 36. Post-Synthesis Netlist Statistics for Top Partition
- 37. Elapsed Time Per Partition
- 38. Analysis & Synthesis Messages
- 39. Analysis & Synthesis Suppressed Messages
+ 27. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_bf
+ 28. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_gf
+ 29. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_addr
+ 30. Parameter Settings for User Entity Instance: proc:u_proc|regn:u_dout
+ 31. Parameter Settings for User Entity Instance: ram128x9:u_ram
+ 32. Parameter Settings for Inferred Entity Instance: ram128x9:u_ram|altsyncram:mem_rtl_0
+ 33. altsyncram Parameter Settings by Entity Instance
+ 34. Port Connectivity Checks: "proc:u_proc|fpu9_addsub:u_fpu"
+ 35. Port Connectivity Checks: "proc:u_proc|dec3to8:decY"
+ 36. Port Connectivity Checks: "proc:u_proc|dec3to8:decX"
+ 37. Post-Synthesis Netlist Statistics for Top Partition
+ 38. Elapsed Time Per Partition
+ 39. Analysis & Synthesis Messages
+ 40. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -70,13 +71,13 @@ refer to the applicable agreement for further details.
 +-------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                  ;
 +---------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Wed Dec 16 18:31:19 2026       ;
+; Analysis & Synthesis Status     ; Successful - Sun Dec 20 17:20:18 2026       ;
 ; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
 ; Revision Name                   ; top_sys_v3                                  ;
 ; Top-level Entity Name           ; top_sys                                     ;
 ; Family                          ; Cyclone V                                   ;
 ; Logic utilization (in ALMs)     ; N/A                                         ;
-; Total registers                 ; 153                                         ;
+; Total registers                 ; 163                                         ;
 ; Total pins                      ; 12                                          ;
 ; Total virtual pins              ; 0                                           ;
 ; Total block memory bits         ; 1,152                                       ;
@@ -230,16 +231,16 @@ refer to the applicable agreement for further details.
 +---------------------------------------------+-------------+
 ; Resource                                    ; Usage       ;
 +---------------------------------------------+-------------+
-; Estimate of Logic utilization (ALMs needed) ; 153         ;
+; Estimate of Logic utilization (ALMs needed) ; 152         ;
 ;                                             ;             ;
-; Combinational ALUT usage for logic          ; 223         ;
+; Combinational ALUT usage for logic          ; 220         ;
 ;     -- 7 input functions                    ; 3           ;
-;     -- 6 input functions                    ; 61          ;
-;     -- 5 input functions                    ; 45          ;
-;     -- 4 input functions                    ; 33          ;
-;     -- <=3 input functions                  ; 81          ;
+;     -- 6 input functions                    ; 58          ;
+;     -- 5 input functions                    ; 44          ;
+;     -- 4 input functions                    ; 47          ;
+;     -- <=3 input functions                  ; 68          ;
 ;                                             ;             ;
-; Dedicated logic registers                   ; 153         ;
+; Dedicated logic registers                   ; 163         ;
 ;                                             ;             ;
 ; I/O pins                                    ; 12          ;
 ; Total MLAB memory bits                      ; 0           ;
@@ -248,9 +249,9 @@ refer to the applicable agreement for further details.
 ; Total DSP Blocks                            ; 0           ;
 ;                                             ;             ;
 ; Maximum fan-out node                        ; Clock~input ;
-; Maximum fan-out                             ; 162         ;
-; Total fan-out                               ; 1576        ;
-; Average fan-out                             ; 3.85        ;
+; Maximum fan-out                             ; 172         ;
+; Total fan-out                               ; 1595        ;
+; Average fan-out                             ; 3.83        ;
 +---------------------------------------------+-------------+
 
 
@@ -259,14 +260,13 @@ refer to the applicable agreement for further details.
 +-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------+-------------------+--------------+
 ; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                         ; Entity Name       ; Library Name ;
 +-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-----------------------------------------------------------------------------+-------------------+--------------+
-; |top_sys                                  ; 223 (2)             ; 153 (9)                   ; 1152              ; 0          ; 12   ; 0            ; |top_sys                                                                    ; top_sys           ; work         ;
-;    |proc:u_proc|                          ; 221 (117)           ; 142 (7)                   ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc                                                        ; proc              ; work         ;
+; |top_sys                                  ; 220 (2)             ; 163 (9)                   ; 1152              ; 0          ; 12   ; 0            ; |top_sys                                                                    ; top_sys           ; work         ;
+;    |proc:u_proc|                          ; 218 (114)           ; 152 (8)                   ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc                                                        ; proc              ; work         ;
 ;       |addsub9:u_as|                      ; 13 (13)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|addsub9:u_as                                           ; addsub9           ; work         ;
-;       |dec3to8:decX|                      ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|dec3to8:decX                                           ; dec3to8           ; work         ;
 ;       |fpu9_addsub:u_fpu|                 ; 74 (16)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|fpu9_addsub:u_fpu                                      ; fpu9_addsub       ; work         ;
 ;          |fpu9_align_addsub:u_alu|        ; 16 (16)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|fpu9_addsub:u_fpu|fpu9_align_addsub:u_alu              ; fpu9_align_addsub ; work         ;
-;          |fpu9_compare:u_cmp|             ; 29 (29)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|fpu9_addsub:u_fpu|fpu9_compare:u_cmp                   ; fpu9_compare      ; work         ;
-;          |fpu9_normalize:u_norm|          ; 13 (13)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|fpu9_addsub:u_fpu|fpu9_normalize:u_norm                ; fpu9_normalize    ; work         ;
+;          |fpu9_compare:u_cmp|             ; 28 (28)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|fpu9_addsub:u_fpu|fpu9_compare:u_cmp                   ; fpu9_compare      ; work         ;
+;          |fpu9_normalize:u_norm|          ; 14 (14)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|fpu9_addsub:u_fpu|fpu9_normalize:u_norm                ; fpu9_normalize    ; work         ;
 ;       |pc_count:u_pc|                     ; 10 (10)             ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|pc_count:u_pc                                          ; pc_count          ; work         ;
 ;       |regn:g_reg[0].u_r|                 ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:g_reg[0].u_r                                      ; regn              ; work         ;
 ;       |regn:g_reg[1].u_r|                 ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:g_reg[1].u_r                                      ; regn              ; work         ;
@@ -278,8 +278,9 @@ refer to the applicable agreement for further details.
 ;       |regn:u_addr|                       ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:u_addr                                            ; regn              ; work         ;
 ;       |regn:u_af|                         ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:u_af                                              ; regn              ; work         ;
 ;       |regn:u_a|                          ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:u_a                                               ; regn              ; work         ;
+;       |regn:u_bf|                         ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:u_bf                                              ; regn              ; work         ;
 ;       |regn:u_dout|                       ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:u_dout                                            ; regn              ; work         ;
-;       |regn:u_gf|                         ; 6 (6)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:u_gf                                              ; regn              ; work         ;
+;       |regn:u_gf|                         ; 7 (7)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:u_gf                                              ; regn              ; work         ;
 ;       |regn:u_g|                          ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:u_g                                               ; regn              ; work         ;
 ;       |regn:u_ir|                         ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top_sys|proc:u_proc|regn:u_ir                                              ; regn              ; work         ;
 ;    |ram128x9:u_ram|                       ; 0 (0)               ; 0 (0)                     ; 1152              ; 0          ; 0    ; 0            ; |top_sys|ram128x9:u_ram                                                     ; ram128x9          ; work         ;
@@ -300,18 +301,19 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 
 
 Encoding Type:  One-Hot
-+------------------------------------------------------------------------------------------+
-; State Machine - |top_sys|proc:u_proc|Tstep_Q                                             ;
-+------------+------------+------------+------------+------------+------------+------------+
-; Name       ; Tstep_Q.T5 ; Tstep_Q.T4 ; Tstep_Q.T3 ; Tstep_Q.T2 ; Tstep_Q.T1 ; Tstep_Q.T0 ;
-+------------+------------+------------+------------+------------+------------+------------+
-; Tstep_Q.T0 ; 0          ; 0          ; 0          ; 0          ; 0          ; 0          ;
-; Tstep_Q.T1 ; 0          ; 0          ; 0          ; 0          ; 1          ; 1          ;
-; Tstep_Q.T2 ; 0          ; 0          ; 0          ; 1          ; 0          ; 1          ;
-; Tstep_Q.T3 ; 0          ; 0          ; 1          ; 0          ; 0          ; 1          ;
-; Tstep_Q.T4 ; 0          ; 1          ; 0          ; 0          ; 0          ; 1          ;
-; Tstep_Q.T5 ; 1          ; 0          ; 0          ; 0          ; 0          ; 1          ;
-+------------+------------+------------+------------+------------+------------+------------+
++-------------------------------------------------------------------------------------------------------+
+; State Machine - |top_sys|proc:u_proc|Tstep_Q                                                          ;
++------------+------------+------------+------------+------------+------------+------------+------------+
+; Name       ; Tstep_Q.T6 ; Tstep_Q.T5 ; Tstep_Q.T4 ; Tstep_Q.T3 ; Tstep_Q.T2 ; Tstep_Q.T1 ; Tstep_Q.T0 ;
++------------+------------+------------+------------+------------+------------+------------+------------+
+; Tstep_Q.T0 ; 0          ; 0          ; 0          ; 0          ; 0          ; 0          ; 0          ;
+; Tstep_Q.T1 ; 0          ; 0          ; 0          ; 0          ; 0          ; 1          ; 1          ;
+; Tstep_Q.T2 ; 0          ; 0          ; 0          ; 0          ; 1          ; 0          ; 1          ;
+; Tstep_Q.T3 ; 0          ; 0          ; 0          ; 1          ; 0          ; 0          ; 1          ;
+; Tstep_Q.T4 ; 0          ; 0          ; 1          ; 0          ; 0          ; 0          ; 1          ;
+; Tstep_Q.T5 ; 0          ; 1          ; 0          ; 0          ; 0          ; 0          ; 1          ;
+; Tstep_Q.T6 ; 1          ; 0          ; 0          ; 0          ; 0          ; 0          ; 1          ;
++------------+------------+------------+------------+------------+------------+------------+------------+
 
 
 +------------------------------------------------------------+
@@ -331,12 +333,12 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 153   ;
+; Total registers                              ; 163   ;
 ; Number of registers using Synchronous Clear  ; 0     ;
 ; Number of registers using Synchronous Load   ; 9     ;
-; Number of registers using Asynchronous Clear ; 27    ;
+; Number of registers using Asynchronous Clear ; 28    ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 144   ;
+; Number of registers using Clock Enable       ; 153   ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
@@ -355,14 +357,14 @@ Encoding Type:  One-Hot
 +--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                             ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------+
-; 3:1                ; 9 bits    ; 18 LEs        ; 0 LEs                ; 18 LEs                 ; Yes        ; |top_sys|proc:u_proc|pc_count:u_pc|Q[5]                                ;
-; 3:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |top_sys|proc:u_proc|regn:u_gf|Q[7]                                    ;
+; 3:1                ; 9 bits    ; 18 LEs        ; 0 LEs                ; 18 LEs                 ; Yes        ; |top_sys|proc:u_proc|pc_count:u_pc|Q[6]                                ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |top_sys|proc:u_proc|regn:u_gf|Q[5]                                    ;
 ; 3:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; No         ; |top_sys|proc:u_proc|fpu9_addsub:u_fpu|fpu9_normalize:u_norm|e_calc[3] ;
 ; 4:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |top_sys|proc:u_proc|fpu9_addsub:u_fpu|fpu9_normalize:u_norm|lz        ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 14 LEs               ; 7 LEs                  ; No         ; |top_sys|proc:u_proc|Mux17                                             ;
-; 7:1                ; 8 bits    ; 32 LEs        ; 24 LEs               ; 8 LEs                  ; No         ; |top_sys|proc:u_proc|Mux15                                             ;
-; 7:1                ; 7 bits    ; 28 LEs        ; 14 LEs               ; 14 LEs                 ; No         ; |top_sys|proc:u_proc|Mux7                                              ;
-; 12:1               ; 9 bits    ; 72 LEs        ; 72 LEs               ; 0 LEs                  ; No         ; |top_sys|proc:u_proc|BusWires[6]                                       ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 14 LEs               ; 7 LEs                  ; No         ; |top_sys|proc:u_proc|Mux22                                             ;
+; 7:1                ; 7 bits    ; 28 LEs        ; 14 LEs               ; 14 LEs                 ; No         ; |top_sys|proc:u_proc|Mux3                                              ;
+; 12:1               ; 8 bits    ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; No         ; |top_sys|proc:u_proc|Selector15                                        ;
+; 12:1               ; 9 bits    ; 72 LEs        ; 72 LEs               ; 0 LEs                  ; No         ; |top_sys|proc:u_proc|BusWires[3]                                       ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------+
 
 
@@ -487,6 +489,16 @@ Note: In order to hide this table in the UI and the text report file, please set
 
 +--------------------------------------------------------------------+
 ; Parameter Settings for User Entity Instance: proc:u_proc|regn:u_af ;
++----------------+-------+-------------------------------------------+
+; Parameter Name ; Value ; Type                                      ;
++----------------+-------+-------------------------------------------+
+; n              ; 9     ; Signed Integer                            ;
++----------------+-------+-------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: proc:u_proc|regn:u_bf ;
 +----------------+-------+-------------------------------------------+
 ; Parameter Name ; Value ; Type                                      ;
 +----------------+-------+-------------------------------------------+
@@ -650,36 +662,36 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 153                         ;
-;     CLR               ; 9                           ;
-;     ENA               ; 126                         ;
+; arriav_ff             ; 163                         ;
+;     CLR               ; 10                          ;
+;     ENA               ; 135                         ;
 ;     ENA CLR           ; 9                           ;
 ;     ENA CLR SLD       ; 9                           ;
-; arriav_lcell_comb     ; 223                         ;
-;     arith             ; 32                          ;
-;         0 data inputs ; 4                           ;
+; arriav_lcell_comb     ; 220                         ;
+;     arith             ; 22                          ;
+;         0 data inputs ; 2                           ;
 ;         1 data inputs ; 9                           ;
-;         2 data inputs ; 1                           ;
+;         2 data inputs ; 3                           ;
 ;         3 data inputs ; 1                           ;
-;         4 data inputs ; 4                           ;
-;         5 data inputs ; 13                          ;
+;         4 data inputs ; 1                           ;
+;         5 data inputs ; 6                           ;
 ;     extend            ; 3                           ;
 ;         7 data inputs ; 3                           ;
-;     normal            ; 179                         ;
-;         1 data inputs ; 1                           ;
-;         2 data inputs ; 15                          ;
-;         3 data inputs ; 46                          ;
-;         4 data inputs ; 24                          ;
-;         5 data inputs ; 32                          ;
-;         6 data inputs ; 61                          ;
-;     shared            ; 9                           ;
-;         2 data inputs ; 4                           ;
+;     normal            ; 178                         ;
+;         1 data inputs ; 2                           ;
+;         2 data inputs ; 12                          ;
+;         3 data inputs ; 27                          ;
+;         4 data inputs ; 41                          ;
+;         5 data inputs ; 38                          ;
+;         6 data inputs ; 58                          ;
+;     shared            ; 17                          ;
+;         2 data inputs ; 12                          ;
 ;         4 data inputs ; 5                           ;
 ; boundary_port         ; 12                          ;
 ; stratixv_ram_block    ; 9                           ;
 ;                       ;                             ;
-; Max LUT depth         ; 18.70                       ;
-; Average LUT depth     ; 12.73                       ;
+; Max LUT depth         ; 10.70                       ;
+; Average LUT depth     ; 6.67                        ;
 +-----------------------+-----------------------------+
 
 
@@ -688,7 +700,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:02     ;
+; Top            ; 00:00:01     ;
 +----------------+--------------+
 
 
@@ -711,7 +723,7 @@ Info: Running Quartus Prime Analysis & Synthesis
     Info: the sole purpose of programming logic devices manufactured by
     Info: Intel and sold by Intel or its authorized distributors.  Please
     Info: refer to the applicable agreement for further details.
-    Info: Processing started: Wed Dec 16 18:30:56 2026
+    Info: Processing started: Sun Dec 20 17:20:05 2026
 Info: Command: quartus_map top_sys_v3
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 14 of the 14 processors detected
@@ -732,7 +744,7 @@ Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/
 Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/project/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/fpu9_addsub.sv
     Info (12023): Found entity 1: fpu9_addsub File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/fpu9_addsub.sv Line: 3
 Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/project/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv
-    Info (12023): Found entity 1: proc File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 2
+    Info (12023): Found entity 1: proc File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 4
 Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/project/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/sync2.sv
     Info (12023): Found entity 1: sync2 File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/sync2.sv Line: 2
 Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/project/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/ram128x9.sv
@@ -742,11 +754,11 @@ Info (12021): Found 1 design units, including 1 entities, in source file d:/dev/
 Info (12127): Elaborating entity "top_sys" for the top level hierarchy
 Info (12128): Elaborating entity "sync2" for hierarchy "sync2:u_sync" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/top_sys.sv Line: 23
 Info (12128): Elaborating entity "proc" for hierarchy "proc:u_proc" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/top_sys.sv Line: 33
-Info (12128): Elaborating entity "dec3to8" for hierarchy "proc:u_proc|dec3to8:decX" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 27
-Info (12128): Elaborating entity "regn" for hierarchy "proc:u_proc|regn:g_reg[0].u_r" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 161
-Info (12128): Elaborating entity "pc_count" for hierarchy "proc:u_proc|pc_count:u_pc" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 172
-Info (12128): Elaborating entity "addsub9" for hierarchy "proc:u_proc|addsub9:u_as" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 186
-Info (12128): Elaborating entity "fpu9_addsub" for hierarchy "proc:u_proc|fpu9_addsub:u_fpu" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 187
+Info (12128): Elaborating entity "dec3to8" for hierarchy "proc:u_proc|dec3to8:decX" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 29
+Info (12128): Elaborating entity "regn" for hierarchy "proc:u_proc|regn:g_reg[0].u_r" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 169
+Info (12128): Elaborating entity "pc_count" for hierarchy "proc:u_proc|pc_count:u_pc" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 180
+Info (12128): Elaborating entity "addsub9" for hierarchy "proc:u_proc|addsub9:u_as" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 195
+Info (12128): Elaborating entity "fpu9_addsub" for hierarchy "proc:u_proc|fpu9_addsub:u_fpu" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/proc.sv Line: 196
 Info (12128): Elaborating entity "fpu9_compare" for hierarchy "proc:u_proc|fpu9_addsub:u_fpu|fpu9_compare:u_cmp" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/fpu9_addsub.sv Line: 22
 Info (12128): Elaborating entity "fpu9_align_addsub" for hierarchy "proc:u_proc|fpu9_addsub:u_fpu|fpu9_align_addsub:u_alu" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/fpu9_addsub.sv Line: 29
 Info (12128): Elaborating entity "fpu9_normalize" for hierarchy "proc:u_proc|fpu9_addsub:u_fpu|fpu9_normalize:u_norm" File: D:/Dev/PROJECT/digital-p1-rtl-cpu9/labs/lab6_cpu_v3/rtl/fpu9_addsub.sv Line: 34
@@ -801,16 +813,16 @@ Info (17049): 3 registers lost all their fanouts during netlist optimizations.
 Info (144001): Generated suppressed messages file C:/Users/DELL/AppData/Local/Temp/p1_quartus/lab6_top_sys/top_sys_v3.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 368 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 375 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 3 input pins
     Info (21059): Implemented 9 output pins
-    Info (21061): Implemented 347 logic cells
+    Info (21061): Implemented 354 logic cells
     Info (21064): Implemented 9 RAM segments
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 20 warnings
-    Info: Peak virtual memory: 4911 megabytes
-    Info: Processing ended: Wed Dec 16 18:31:20 2026
-    Info: Elapsed time: 00:00:24
-    Info: Total CPU time (on all processors): 00:00:48
+    Info: Peak virtual memory: 4900 megabytes
+    Info: Processing ended: Sun Dec 20 17:20:18 2026
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:24
 
 
 +------------------------------------------+

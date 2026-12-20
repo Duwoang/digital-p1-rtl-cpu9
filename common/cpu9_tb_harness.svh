@@ -12,7 +12,8 @@
 // Latency table (cycles, from T0 to the edge ending the last step):
 //   LAT_FETCH = 3 (T0..T2: ADDRin, wait for RAM, IRin)
 //   LAT_SHORT = 1 (T3: mv, mvnz, opcode 111 NOP in V2) -> 4 cycles in total
-//   LAT_LONG  = 3 (T3..T5: mvi, add, sub, ld, st, addf in V3) -> 6 cycles in total
+//   LAT_LONG  = 3 (T3..T5: mvi, add, sub, ld, st) -> 6 cycles in total
+//   LAT_ADDF  = 4 (T3..T6: addf in V3, operands registered in AF/BF before the FPU) -> 7 cycles in total
 
   logic       Clock  = 1'b0;
   logic       Resetn = 1'b0;
@@ -26,6 +27,7 @@
   localparam int         LAT_FETCH = 3;
   localparam int         LAT_SHORT = 1;
   localparam int         LAT_LONG  = 3;
+  localparam int         LAT_ADDF  = 4;
 
   logic [8:0] mem      [0:511];
   logic [8:0] init_mem [0:511];
@@ -150,7 +152,7 @@
           if (has_fpu) begin
             void'(fpu9_cpu_result(ir_r[rx], ir_r[ry], f_res));
             ir_r[rx] = f_res;
-            iss_cyc += LAT_LONG;
+            iss_cyc += LAT_ADDF;
           end else begin
             iss_cyc += LAT_SHORT;
           end

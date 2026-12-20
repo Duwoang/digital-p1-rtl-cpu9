@@ -1,3 +1,4 @@
+Archive ar -rcs Vtb_v3_proc__ALL.a Vtb_v3_proc.o Vtb_v3_proc___024root__DepSet_h28a65496__0.o Vtb_v3_proc___024root__DepSet_h7838da08__0.o Vtb_v3_proc___024root__DepSet_h7838da08__1.o Vtb_v3_proc__main.o Vtb_v3_proc__ConstPool_0.o Vtb_v3_proc___024root__Slow.o Vtb_v3_proc___024root__DepSet_h28a65496__0__Slow.o Vtb_v3_proc___024root__DepSet_h7838da08__0__Slow.o Vtb_v3_proc__Syms.o
 PASS V3reg_v1_regress_reached_halt
 PASS V3reg_v1_regress_no_unexpected_write
 INFO V3reg_v1_regress: 139 cycles to HALT, 7 writes
@@ -79,7 +80,7 @@ PASS V3reg_idle_v1_regress_iss_cycles
 PASS V3reg_idle_v1_regress_iss_mem_512_match
 PASS V3_addf_vectors_reached_halt
 PASS V3_addf_vectors_no_unexpected_write
-INFO V3_addf_vectors: 713 cycles to HALT, 24 writes
+INFO V3_addf_vectors: 736 cycles to HALT, 24 writes
 PASS V3_addf_0_070_plus_070
 PASS V3_addf_1_068_plus_168
 PASS V3_addf_2_18b_plus_068
@@ -108,7 +109,7 @@ PASS V3_addf_vectors_iss_cycles
 PASS V3_addf_vectors_iss_mem_512_match
 PASS V3_addf_mix_reached_halt
 PASS V3_addf_mix_no_unexpected_write
-INFO V3_addf_mix: 123 cycles to HALT, 5 writes
+INFO V3_addf_mix: 125 cycles to HALT, 5 writes
 PASS V3_addf_RxRx_1_1
 PASS V3_add_after_addf
 PASS V3_addf_1.5_1

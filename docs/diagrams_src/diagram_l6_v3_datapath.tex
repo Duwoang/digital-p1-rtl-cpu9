@@ -39,13 +39,16 @@
   \draw[bus] (G.east) -- (14.5,-1.6) -- (14.5,-4.8) -- (-0.8,-4.8) -- (-0.8,0.4);
   \draw[bus,->] (-0.8,0.4) -- (0.6,0.4); \node[dot] at (14.5,-1.6) {};
 
-  % ---- AF, fpu9_addsub, GF ----
+  % ---- AF, BF, fpu9_addsub, GF (v1.1: both FPU operands registered) ----
   \regblk{AF}{16.1,-1.6}{\texttt{AF}}{1.2cm}{0.9cm}
   \draw[bus,->] (16.1,0) -- (AF.north); \node[dot] at (16.1,0) {};
   \draw[wire,<-] ($(AF.south)+(-0.4,0)$) -- ++(0,-0.4) node[net, below] {AFin};
   \node[blk, minimum width=2.4cm, minimum height=0.9cm] (FP) at (17.5,-3.6) {\texttt{fpu9\_addsub}};
   \draw[bus,->] (AF.east) -- (16.9,-1.6) -- (16.9,-3.15);
-  \draw[bus,->] (18.1,0) -- (18.1,-3.15); \node[dot] at (18.1,0) {};
+  \regblk{BF}{18.1,-1.6}{\texttt{BF}}{1.0cm}{0.9cm}
+  \draw[bus,->] (18.1,0) -- (BF.north); \node[dot] at (18.1,0) {};
+  \draw[bus,->] (BF.south) -- (18.1,-3.15);
+  \draw[wire,<-] ($(BF.south)+(0.3,0)$) -- ++(0,-0.4) node[net, below] {BFin};
   \draw[wire,<-] (FP.south) -- ++(0,-0.4) node[net, below] {AddSubF};
   \regblk{GF}{20.0,-1.6}{\texttt{GF}}{1.2cm}{0.9cm}
   \draw[bus,->] (FP.east) -- (19.1,-3.6) -- (19.1,-1.6) -- (GF.west);
@@ -71,7 +74,7 @@
   \draw[wire,<-] (IR.west) -- ++(-0.45,0) node[net, left] {IRin};
   \node[draw, line width=0.9pt, fill=blue!4, circle, inner sep=0.5pt, minimum size=0.7cm, font=\scriptsize] (NZ) at (14.5,0.75) {$\neq 0$};
   \draw[bus,->] (14.5,-1.6) -- (NZ.south);
-  \node[blk, fill=orange!10, minimum width=2.6cm, minimum height=1.6cm] (FSM) at (15.4,2.4) {Control FSM\\\scriptsize\texttt{T0..T5}};
+  \node[blk, fill=orange!10, minimum width=2.6cm, minimum height=1.6cm] (FSM) at (15.4,2.4) {Control FSM\\\scriptsize\texttt{T0..T6}};
   \draw[wire,->] (NZ.north) -- (NZ.north |- FSM.south);
   \draw[bus,->] (IR.east) -- node[above, font=\scriptsize] {\texttt{IR}} (FSM.west |- IR.east);
   \draw[wire,<-] ($(FSM.north)+(-0.5,0)$) -- ++(0,0.5) node[above] {\texttt{Run}};
@@ -79,6 +82,6 @@
   \regblk{W}{18.8,2.8}{\texttt{W}}{1.0cm}{0.8cm}
   \draw[wire,->] ($(FSM.east)+(0,0.4)$) -- node[above, font=\scriptsize\ttfamily] {W\_D} (W.west);
   \draw[wire,->] (W.east) -- ++(0.9,0) node[right] {\texttt{W}};
-  \draw[wire,->] ($(FSM.east)+(0,-0.4)$) -- ++(0.6,0) node[net, right, align=left] {IRin, Rin, Rout, Ain, Gin, AFin, GFin, Gout, DINout,\\AddSub, AddSubF, incr\_PC, ADDRin, DOUTin};
+  \draw[wire,->] ($(FSM.east)+(0,-0.4)$) -- ++(0.6,0) node[net, right, align=left] {IRin, Rin, Rout, Ain, Gin, AFin, BFin, GFin, Gout, DINout,\\AddSub, AddSubF, incr\_PC, ADDRin, DOUTin};
 \end{tikzpicture}
 \end{document}
