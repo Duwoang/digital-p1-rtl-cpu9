@@ -1,8 +1,10 @@
 # 9-bit Multi-Cycle Processor in SystemVerilog (V1 → V3)
 
+[![ci](https://github.com/Duwoang/digital-p1-rtl-cpu9/actions/workflows/ci.yml/badge.svg)](https://github.com/Duwoang/digital-p1-rtl-cpu9/actions/workflows/ci.yml)
+
 Course-based RTL project (HCMUT digital design labs, adapted from the Intel FPGA University Program processor exercises), taken further on the verification and timing side. It goes from 8-bit datapaths and FSMs (Labs 1–3) to a 9-bit multi-cycle processor built in three versions (**V1 shared bus → V2 PC + RAM → V3 FPU**); every version must keep passing the previous instruction suites.
 
-Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Companion projects: [verilog-datapath-arithmetic](https://github.com/Duwoang/verilog-datapath-arithmetic) (architecture comparison), [digital-p2-uart-fifo-ip](https://github.com/Duwoang/digital-p2-uart-fifo-ip) (UART IP, verification), [digital-p3-apb3-timer-pwm](https://github.com/Duwoang/digital-p3-apb3-timer-pwm) (bus peripheral, timing constraints and STA).
+Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Companion projects: [verilog-datapath-arithmetic](https://github.com/Duwoang/verilog-datapath-arithmetic) (architecture comparison), [digital-p2-uart-fifo-ip](https://github.com/Duwoang/digital-p2-uart-fifo-ip) (UART IP, verification), [digital-p3-apb3-timer-pwm](https://github.com/Duwoang/digital-p3-apb3-timer-pwm) (bus peripheral, timing constraints and STA), [digital-p4-async-fifo-cdc](https://github.com/Duwoang/digital-p4-async-fifo-cdc) (async FIFO, CDC).
 
 ## At a Glance
 
