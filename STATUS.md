@@ -10,7 +10,7 @@ Last updated: 2026-12-17
 |---|---|---|---|
 | G0 | Scope + toolchain: simulator runs, lab handouts inventoried | PASS (toolchain) | results/labs_lab0_smoke__tb_counter4.log |
 | G1 | FSM / datapath: Labs 1–2 | PASS (sim) | results/labs_lab1_accum_mult__tb_*.log; results/labs_lab2_fsm_morse__tb_*.log; results/labs_lab2_fsm_morse__mutation_check.log |
-| G2 | RTL methodology: Soda/Laser mini-system | PLANNED (later, outside Labs 0–6) | — |
+| G2 | RTL methodology: Soda/Laser mini-system | NOT DONE (out of scope for v1.x) | — |
 | G3 | CPU V1 (Lab 4): V1-T01..T08 | PASS (sim + Quartus A&S) | results/labs_lab4_cpu_v1__tb_e1_proc.log, results/labs_lab4_cpu_v1__tb_e2_system.log, results/quartus/lab4_* |
 | G4 | CPU V2 (Lab 5): V2-T01..T09 | PASS (sim + STA 50 MHz) | results/labs_lab5_cpu_v2__tb_v2_*.log, results/labs_cpu__mutation_check.log, results/quartus/lab5_top_sys__top_sys_v2.sta.summary |
 | G5 | FPU 8-bit / 9-bit (Lab 3 & Lab 6): V3 unit tests | PASS (sim, 8-bit & 9-bit) | results/labs_lab3_fpu8__tb_fpu8.log, results/labs_lab6_cpu_v3__tb_fpu9.log |
