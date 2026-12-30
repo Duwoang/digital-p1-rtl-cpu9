@@ -59,7 +59,7 @@ The V3 timing fix: v1.0 fed the FPU's second operand straight from the bus, so o
 
 ## Limitations
 
-- Functional simulation and Cyclone V synthesis + STA only: no board run (no kit), no Quartus RTL Viewer captures.
+- Functional simulation and Cyclone V synthesis + STA only: no board run (no kit).
 - V3 `Fmax` (93.23 MHz) is still below 100 MHz; the critical path now lies inside the combinational FPU (`BF → FPU → GF`).
 - The FPU policy (truncation, underflow flush) is a documented assumption, not IEEE-754 behavior.
 

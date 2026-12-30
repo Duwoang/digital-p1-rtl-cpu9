@@ -2,7 +2,7 @@
 
 **Rule:** an item is marked `PASS` only when the matching log exists in `results/` (Evidence column).
 States: `PLANNED` → `IN PROGRESS` → `PASS` | `OPEN` (attempted but not passing; reason recorded).
-Last updated: 2026-12-17
+Last updated: 2026-12-30
 
 ## Gates (P1 plan, section 4.9)
 
